@@ -1,0 +1,22 @@
+{
+  "gates": [
+    "cargo_test"
+  ],
+  "id": "publish-boe-025",
+  "is_archived": false,
+  "is_held": false,
+  "last_event_seq": 7,
+  "objective": "Add build-utils changeset, re-version to 0.2.5, build-verify, and publish @boe/* (plugin-model, plugin-tiny-ui, build-utils) to the internal registry.",
+  "phase": "completed",
+  "read_scope": [
+    ".changeset",
+    "packages"
+  ],
+  "risk_triggers": [],
+  "schema": "control.task-view.v1",
+  "write_allow": [
+    ".changeset",
+    "packages"
+  ],
+  "write_deny": []
+}

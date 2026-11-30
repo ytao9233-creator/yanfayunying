@@ -1,0 +1,24 @@
+---
+description: 所有界面设计与颜色修改必须遵循 BOE UIKIT v3 设计规范
+alwaysApply: true
+---
+
+# BOE 设计规范约束
+
+- 设计规范唯一来源：`/Users/qiaolijuan/Desktop/数字化项目/DESIGN.md`。进行任何 UI、样式、布局或颜色修改前，必须先读取该文件。
+- 所有颜色必须直接引用规范 `colors` 中已有的 Token 对应色值；禁止新增规范外的十六进制、RGB、HSL 或具名颜色。
+- 透明色仅在规范已明确定义，或实现规范规定的投影时使用；禁止通过任意透明度制造新的颜色。
+- 品牌识别使用 `brand`，主操作、链接和选中态使用 `primary`；不可互相混用。
+- 成功、警告、错误仅使用对应的 `success`、`warning`、`danger` 色组，不能把语义色用于普通装饰。
+- 普通卡片使用 `canvas`、`hairline` 和规范圆角；页面背景使用 `surface` 或 `surface-soft`，不添加重投影。
+- 字体、字号、圆角、间距、阴影同样必须从 DESIGN.md 的 Token 和说明中选择。
+- 修改前列出涉及的设计 Token；修改后检查代码中的所有色值，确认均可映射回 DESIGN.md。
+- 如现有样式与规范冲突，以 DESIGN.md 为准并同步修正；若规范没有所需 Token，先向用户确认，不得自行创造。
+
+常用示例：
+- 主色：`#0081ff`（primary）
+- 品牌色：`#005eba`（brand）
+- 卡片底：`#ffffff`（canvas）
+- 页面底：`#f0f2f5`（surface-soft）
+- 主文字：`#303133`（ink）
+- 描边：`#e1e4eb`（hairline）

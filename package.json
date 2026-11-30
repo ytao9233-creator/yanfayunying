@@ -1,0 +1,36 @@
+{
+  "name": "all-in-boe-root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "build:test": "turbo run build:test",
+    "dev": "turbo run dev",
+    "clean": "pnpx rimraf -g **/node_modules **/dist **/.turbo",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run build && pnpm -r --filter=!./apps/** publish --no-git-checks --access public",
+    "lint": "eslint . --fix",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@changesets/changelog-git": "catalog:",
+    "@changesets/cli": "catalog:",
+    "@eslint/js": "catalog:",
+    "@playwright/test": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "@typescript-eslint/eslint-plugin": "catalog:",
+    "@typescript-eslint/parser": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-prettier": "catalog:",
+    "eslint-plugin-vue": "catalog:",
+    "playwright": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "turbo-linux-64": "catalog:",
+    "turbo-windows-64": "catalog:",
+    "vue-eslint-parser": "catalog:"
+  },
+  "packageManager": "pnpm@10.19.0"
+}

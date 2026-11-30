@@ -1,0 +1,336 @@
+.a-login-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+    'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.a-login-wrapper {
+  width: 100%;
+  max-width: calc(100% - 400px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.a-login-welcome-text {
+  color: #fff;
+  flex: 1;
+  padding-right: 80px;
+
+  .welcome-title {
+    font-size: 36px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-family: MicrosoftYaHei-Bold;
+  }
+
+  .welcome-sub-title {
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 56px;
+    letter-spacing: 2px;
+    font-family: HarmonyOS_Sans_SC-regular;
+    font-style: normal;
+  }
+}
+
+.a-login-logo {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  img {
+    height: 100%;
+  }
+}
+
+.a-login-box {
+  width: 344px;
+  height: 432px;
+  position: absolute; /* 你用了 top/left，必须加定位 */
+  border-radius: 16px; /* 圆角正常生效 */
+  padding: 40px 32px 0;
+
+  /* 核心：用伪元素做渐变边框，不破坏圆角 */
+  position: relative;
+  background: rgba(26, 110, 192, 0.2);
+  box-shadow: 0px 0px 112px 1px rgba(0, 24, 48, 0.8);
+  z-index: 1;
+}
+
+.a-login-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 3px; /* 边框宽度 = 3px */
+  background: linear-gradient(136deg, rgba(63, 91, 124, 0) 0%, rgba(66, 100, 141, 1) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.a-login-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 52px;
+  letter-spacing: 0.5px;
+
+  .a-login-title-prefix {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    color: #333;
+  }
+}
+
+// 标签页样式
+.a-login-tabs {
+  margin-bottom: 24px;
+}
+
+.a-login-tabs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  border-bottom: none;
+  margin-bottom: 10px;
+}
+
+.a-login-tab-item {
+  flex: 0 0 auto;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: #666;
+  }
+
+  &.active {
+    color: #333;
+    border-bottom-color: #0066ff;
+    font-weight: 500;
+  }
+}
+
+// 表单样式
+.a-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  // Light Theme Inputs
+  .tiny-input-display-only {
+    background: transparent !important;
+  }
+
+  .tiny-input__inner {
+    background: rgba(136, 194, 255, 0.2) !important;
+    border: 1px solid transparent !important;
+    color: #f5f7fa !important;
+    height: 40px;
+    border-radius: 4px;
+    box-shadow: none !important;
+    caret-color: #ffffff;
+
+    &:focus {
+      // background: #fff !important;
+      border: 1px solid #0081ff !important;
+    }
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  .tiny-input__suffix .tiny-input__suffix-inner {
+    svg {
+      color: rgba(255, 255, 255, 0.25); // 改成你想要的颜色
+      fill: rgba(255, 255, 255, 0.25);
+      &:hover {
+        color: #666; // hover 颜色
+        fill: rgba(255, 255, 255, 0.8);
+      }
+    }
+  }
+
+  // Icons
+  .tiny-input__prefix {
+    color: #f5f7fa;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    color: #f5f7fa;
+  }
+
+  .formily-opentiny-form-item-feedback-layout-loose {
+    margin-bottom: 0;
+  }
+}
+
+.a-login-form-group {
+  button {
+    font-family: Microsoft YaHei;
+  }
+}
+
+.a-login-form-item {
+  margin-bottom: 0;
+
+  .tiny-form-item__label {
+    display: none; // Hide labels
+  }
+}
+
+// 协议/链接
+.a-login-protocol {
+  display: flex;
+  font-size: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+  color: #666;
+
+  .tiny-checkbox__label {
+    color: #666;
+  }
+
+  a {
+    color: #0066ff;
+
+    &:hover {
+      color: #0056d9;
+    }
+  }
+}
+
+// 登录按钮
+.a-login-submit-btn {
+  width: 100%;
+  height: 40px;
+  background: #0081ff; // Bright Blue (Bootstrap-ish)
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+
+  .a-login-box :where(.a-login-submit-btn):hover:not(.is-disabled):not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .a-login-box :where(.a-login-submit-btn):active:not(.is-disabled):not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .a-login-box :where(.a-login-submit-btn):disabled,
+  .a-login-box :where(.a-login-submit-btn).is-disabled,
+  .a-login-box :where(.a-login-submit-btn).is-loading,
+  .a-login-box :where(.a-login-submit-btn).a-login-submit-btn-loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// 底部链接
+.a-login-footer-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #666;
+
+  .link-item {
+    cursor: pointer;
+    color: #c9cdd4;
+    &:hover {
+      color: #0081ff;
+    }
+
+    a {
+      color: #0081ff;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// 页脚
+.a-login-footer {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 40px;
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+}
+
+// 响应式
+@media (max-width: 800px) {
+  .a-login-wrapper {
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .a-login-welcome-text {
+    padding-right: 0;
+    margin-bottom: 40px;
+    text-align: center;
+
+    .welcome-title {
+      font-size: 24px;
+    }
+    .welcome-sub-title {
+      font-size: 36px;
+    }
+  }
+
+  .a-login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 20px;
+  }
+}

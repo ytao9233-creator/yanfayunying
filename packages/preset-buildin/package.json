@@ -1,0 +1,57 @@
+{
+  "name": "@boe/preset-buildin",
+  "version": "0.3.6",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./plugins/*": {
+      "import": "./dist/plugins/*.js",
+      "types": "./dist/plugins/*.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/preset-buildin"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/core": "workspace:*",
+    "@boe/plugin-router": "workspace:*",
+    "@boe/plugin-track": "workspace:*",
+    "@boe/plugin-access": "workspace:*",
+    "@boe/plugin-enums": "workspace:*",
+    "@boe/plugin-model": "workspace:*",
+    "@boe/plugin-icon": "workspace:*",
+    "@boe/plugin-theme": "workspace:*",
+    "@boe/plugin-tiny-ui": "workspace:*",
+    "@boe/plugin-request": "workspace:*",
+    "jiti": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@vitejs/plugin-vue-jsx": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

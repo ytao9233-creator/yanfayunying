@@ -1,0 +1,56 @@
+{
+  "name": "@boe/plugin-enums",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-enums"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "both",
+    "runtime": true,
+    "exports": [
+      "enums",
+      "useEnums"
+    ]
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/compiler": "workspace:*",
+    "@boe/runtime": "workspace:*",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@boe/cli": "workspace:*",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

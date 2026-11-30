@@ -1,0 +1,50 @@
+{
+  "name": "playground",
+  "private": true,
+  "version": "0.0.8",
+  "type": "module",
+  "scripts": {
+    "dev": "boe dev",
+    "build": "boe build",
+    "build:test": "boe build --mode test",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@boe/plugin-access": "workspace:*",
+    "@boe/plugin-enums": "workspace:*",
+    "@boe/plugin-icon": "workspace:*",
+    "@boe/plugin-model": "workspace:*",
+    "@boe/plugin-request": "workspace:*",
+    "@boe/plugin-router": "workspace:*",
+    "@boe/plugin-theme": "workspace:*",
+    "@boe/plugin-tiny-ui": "workspace:*",
+    "@boe/plugin-track": "workspace:*",
+    "@formily/core": "catalog:",
+    "@formily/reactive": "catalog:",
+    "@formily/reactive-vue": "catalog:",
+    "@formily/shared": "catalog:",
+    "@formily/vue": "catalog:",
+    "@opentiny/vue": "catalog:",
+    "@opentiny/vue-icon": "catalog:",
+    "@opentiny/vue-theme": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "@vue-flow/core": "catalog:",
+    "boe": "workspace:*",
+    "echarts": "catalog:",
+    "elkjs": "catalog:",
+    "pinia": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "vuedraggable-es": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/cli": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "postcss": "catalog:",
+    "stylus": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
