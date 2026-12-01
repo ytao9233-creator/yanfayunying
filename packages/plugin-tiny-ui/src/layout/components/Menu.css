@@ -524,7 +524,7 @@
 
 /* 收起状态下菜单宽度适配 */
 .menu-container.is-collapsed .tiny-tree-menu {
-  width: 56px !important;
+  width: 80px !important;
 }
 
 /* 收起状态下tiny-tree-node__content-left padding为0 */

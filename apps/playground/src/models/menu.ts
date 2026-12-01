@@ -31,24 +31,30 @@ const HIDDEN_GROUPS = new Set(['/task-list'])
 /** 隐藏的二级菜单路由 path */
 const HIDDEN_CHILD_ROUTES = new Set(['/setting/opTracker'])
 
-const TOP_LEVEL_LABEL = '一级导航事例'
-const SECOND_LEVEL_LABEL = '二级导航事例'
 const TOP_LEVEL_LABELS: Record<string, string> = {
   'performance-planning': '业绩目标规划',
   'center-weekly-report': '中心周报',
   'center-weekly-report-2': '中心周报 2',
+  'center-weekly-report-2/business-value': '业务价值',
+  'production-data': '生产数据',
+  'performance-compensation': '业绩补偿',
+  'data-warehouse': '数据仓库',
+  setting: '系统设置',
 }
 
 const getTopLevelLabel = (path?: string) => {
   const groupKey = (path || '').replace(/^\//, '')
-  return TOP_LEVEL_LABELS[groupKey] || TOP_LEVEL_LABEL
+  return TOP_LEVEL_LABELS[groupKey] || groupKey
 }
+
+const getRouteLabel = (path?: string) => path?.split('/').filter(Boolean).pop() || ''
 
 /** 一级菜单分组排序：未列出的按默认顺序追加 */
 const GROUP_ORDER: string[] = [
   '/performance-planning',
   '/center-weekly-report',
   '/center-weekly-report-2',
+  '/center-weekly-report-2/business-value',
   '/production-data',
   '/performance-compensation',
   '/data-warehouse',
@@ -135,7 +141,7 @@ function buildMenuFromRoutes(): IMenuNode[] {
       groupMap.set(groupKey, [])
     }
     groupMap.get(groupKey)!.push({
-      name: SECOND_LEVEL_LABEL,
+      name: meta.title || getRouteLabel(path),
       path,
       code: MENU_CODES[path] || '',
       visible: 1,
@@ -145,13 +151,16 @@ function buildMenuFromRoutes(): IMenuNode[] {
   const result: IMenuNode[] = []
   for (const [groupKey, items] of groupMap) {
     const groupPath = `/${groupKey}`
+    const children = items.some((item) => item.path === groupPath) && items.length > 1
+      ? items.filter((item) => item.path !== groupPath)
+      : items
 
     result.push({
-      name: TOP_LEVEL_LABEL,
+      name: getTopLevelLabel(groupPath),
       path: groupPath,
       code: MENU_CODES[groupPath] || '',
       visible: 1,
-      children: items,
+      children,
     })
   }
 
@@ -174,7 +183,16 @@ function mergeMenu(backendMenu: IMenuNode[], fallbackMenu: IMenuNode[]): IMenuNo
 
   const missingTopLevel: IMenuNode[] = []
   for (const fbNode of fallbackMenu) {
-    if (fbNode.path && existingPaths.has(fbNode.path)) continue
+    if (fbNode.path && existingPaths.has(fbNode.path)) {
+      const backendNode = backendMenu.find((node) => node.path === fbNode.path)
+      const missingChildren = fbNode.children?.filter(
+        (child) => !child.path || !existingPaths.has(child.path)
+      )
+      if (backendNode && missingChildren?.length) {
+        backendNode.children = [...(backendNode.children || []), ...missingChildren]
+      }
+      continue
+    }
     if (fbNode.children) {
       const missingChildren = fbNode.children.filter(
         (child) => !child.path || !existingPaths.has(child.path)
@@ -207,13 +225,36 @@ function flattenSingleChildGroups(nodes: IMenuNode[]): IMenuNode[] {
   })
 }
 
+function hoistMenuRoutes(nodes: IMenuNode[]): IMenuNode[] {
+  const hoisted: IMenuNode[] = []
+  const hoistedPaths = new Set(['/center-weekly-report-2/business-value'])
+
+  const removeHoisted = (items: IMenuNode[]): IMenuNode[] => items.flatMap((node) => {
+    if (node.path && hoistedPaths.has(node.path)) {
+      const { children: _children, ...leaf } = node
+      hoisted.push(leaf)
+      return []
+    }
+    if (!node.children) return [node]
+
+    const children = removeHoisted(node.children)
+    if (!children.length) {
+      const { children: _children, ...leaf } = node
+      return [leaf]
+    }
+    return [{ ...node, children }]
+  })
+
+  return [...removeHoisted(nodes), ...hoisted]
+}
+
 /**
- * 用模板文案覆盖后端和路由生成的菜单名称，保留原项目菜单树结构。
+ * 统一一级菜单名称，保留业务页面的真实名称和原菜单树结构。
  */
 function applyTemplateLabels(nodes: IMenuNode[], depth = 0): IMenuNode[] {
   return nodes.map((node) => ({
     ...node,
-    name: depth === 0 ? getTopLevelLabel(node.path) : SECOND_LEVEL_LABEL,
+    name: depth === 0 ? getTopLevelLabel(node.path) : node.name || getRouteLabel(node.path),
     ...(node.children?.length ? { children: applyTemplateLabels(node.children, depth + 1) } : {}),
   }))
 }
@@ -238,12 +279,14 @@ function filterHiddenGroups(nodes: IMenuNode[]): IMenuNode[] {
 }
 
 function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
-  return filterHiddenGroups(sortMenuTree(applyTemplateLabels(flattenSingleChildGroups(nodes))))
+  return filterHiddenGroups(
+    sortMenuTree(applyTemplateLabels(flattenSingleChildGroups(hoistMenuRoutes(nodes))))
+  )
 }
 
 export default function menu() {
   const state = reactive({
-    isMenuCollapsed: true,
+    isMenuCollapsed: false,
     currentTabPath: '',
     tabs: [] as ITab[],
     menuList: [] as IMenuNode[],

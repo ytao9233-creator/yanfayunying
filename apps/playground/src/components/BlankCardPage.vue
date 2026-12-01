@@ -19,8 +19,9 @@ const guideSteps = [
 
 <template>
   <div class="page-container">
-    <div class="blank-action-bar card-container" aria-hidden="true"></div>
+    <div class="blank-action-bar card-container"><slot name="actions" /></div>
     <div class="page-content card-container blank-content-card">
+      <slot />
       <div v-if="showGuide" class="blank-content-layout">
         <nav class="step-guide" aria-label="目标规划步骤">
           <div

@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@boe/core": "workspace:*",
+    "@boe/runtime": "workspace:*",
     "@boe/plugin-router": "workspace:*",
     "@boe/plugin-track": "workspace:*",
     "@boe/plugin-access": "workspace:*",
@@ -50,6 +51,7 @@
   },
   "devDependencies": {
     "@boe/build-utils": "workspace:*",
+    "@types/node": "catalog:",
     "@vitejs/plugin-vue-jsx": "catalog:",
     "tsup": "catalog:",
     "typescript": "catalog:"

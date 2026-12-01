@@ -163,6 +163,8 @@ const isCollapsed = computed(() => store.state.isMenuCollapsed)
 const ROOT_MENU_ICONS: Record<string, any> = {
   '/performance-planning': ChartLineIcon,
   '/center-weekly-report': IconRichTextTaskList(),
+  '/center-weekly-report-2': IconRichTextTaskList(),
+  '/center-weekly-report-2/business-value': ChartLineIcon,
   '/production-data': PivotTableIcon,
   '/performance-compensation': ChartLineIcon,
   '/data-warehouse': GarageIcon,
@@ -210,7 +212,7 @@ const isNodeActive = (data: any): boolean => {
   const sourceNode = findMenuNode(props.menuData, data.path) || data
   const hasChildren = sourceNode.children && sourceNode.children.length > 0
   return hasChildren
-    ? isChildActive(sourceNode.children, currentPath.value)
+    ? sourceNode.path === currentPath.value || isChildActive(sourceNode.children, currentPath.value)
     : sourceNode.path === currentPath.value
 }
 

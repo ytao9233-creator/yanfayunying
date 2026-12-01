@@ -50,7 +50,7 @@ import BlankCardPage from '../../../components/BlankCardPage.vue'
 - 二级导航文案统一由 `SECOND_LEVEL_LABEL` 控制。
 - 一级导航图标和展开/收起交互由 `packages/plugin-tiny-ui/src/layout/components/RenderMenu.vue` 管理。
 - 导航颜色、选中态、背景图和折叠态样式由 `packages/plugin-tiny-ui/src/layout/components/Menu.css` 管理。
-- 导航默认使用 `56px` 图标模式，悬停可查看名称；点击底部按钮展开至 `168px`。演示全屏时导航隐藏，退出后恢复。
+- 导航默认展开至 `192px`；点击底部按钮收起至 `80px` 图标模式，悬停可查看名称。演示全屏时导航隐藏，退出后恢复。
 - 顶部导航高度为 `44px`，演示全屏时为 `40px`。保留模板背景、颜色和树菜单交互。
 
 ## 4. 图片和资源

@@ -2,7 +2,7 @@
   <div
     class="menu-container h-full flex flex-col transition-all duration-300"
     :class="{ 'is-collapsed': isCollapsed, 'is-presentation-hidden': isPresentationHidden }"
-    :style="{ width: isPresentationHidden ? '0px' : isCollapsed ? '56px' : '168px' }"
+    :style="{ width: isPresentationHidden ? '0px' : isCollapsed ? '80px' : '192px' }"
     :aria-hidden="isPresentationHidden"
   >
     <!-- Header with Logo -->

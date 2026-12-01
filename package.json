@@ -14,6 +14,16 @@
     "format": "prettier --write ."
   },
   "devDependencies": {
+    "@boe/plugin-access": "workspace:*",
+    "@boe/plugin-enums": "workspace:*",
+    "@boe/plugin-icon": "workspace:*",
+    "@boe/plugin-model": "workspace:*",
+    "@boe/plugin-request": "workspace:*",
+    "@boe/plugin-router": "workspace:*",
+    "@boe/plugin-theme": "workspace:*",
+    "@boe/plugin-tiny-ui": "workspace:*",
+    "@boe/plugin-track": "workspace:*",
+    "@boe/preset-buildin": "workspace:*",
     "@changesets/changelog-git": "catalog:",
     "@changesets/cli": "catalog:",
     "@eslint/js": "catalog:",

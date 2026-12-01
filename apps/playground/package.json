@@ -10,15 +10,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@boe/core": "workspace:*",
     "@boe/plugin-access": "workspace:*",
     "@boe/plugin-enums": "workspace:*",
     "@boe/plugin-icon": "workspace:*",
     "@boe/plugin-model": "workspace:*",
+    "@boe/preset-buildin": "workspace:*",
     "@boe/plugin-request": "workspace:*",
     "@boe/plugin-router": "workspace:*",
     "@boe/plugin-theme": "workspace:*",
     "@boe/plugin-tiny-ui": "workspace:*",
     "@boe/plugin-track": "workspace:*",
+    "@boe/runtime": "workspace:*",
     "@formily/core": "catalog:",
     "@formily/reactive": "catalog:",
     "@formily/reactive-vue": "catalog:",

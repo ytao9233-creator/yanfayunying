@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@boe/build-utils": "workspace:*",
+    "@types/node": "catalog:",
     "tsup": "catalog:",
     "typescript": "catalog:"
   }
