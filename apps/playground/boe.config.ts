@@ -1,5 +1,5 @@
 export default {
-  title: '产供销协同智能体',
+  title: '研发运营一体化',
   maxTabs: 5,
   enums: {
     status: [

@@ -72,10 +72,10 @@ runtime.hook('onRouterCreated', ({ router }) => {
 })
 
 export default defineRuntimeConfig({
-  title: '产供销协同智能体',
+  title: '研发运营一体化',
   login: {
     isTitlePrefix: false,
-    title: '产供销协同智能体',
+    title: '研发运营一体化',
     welcomeTitle: '欢迎进入',
     logoSrc: loginLogoSrc,
     usernamePlaceholder: '请输入工号',
