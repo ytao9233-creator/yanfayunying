@@ -145,3 +145,8 @@
 :root[theme-mode='dark'] .tab-item-active .tab-close:hover {
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* 参考预览中的顶部标签状态 */
+.tab-item { padding: 0 12px; border-radius: 4px; background: #ffffff73; color: #909399; }
+.tab-item-active, .tab-item-active:hover { background: #0081ff26 !important; color: #0081ff !important; font-weight: 700; }
+.tab-item-active .tab-close:hover { background: #0081ff18; }

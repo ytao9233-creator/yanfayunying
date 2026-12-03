@@ -29,9 +29,16 @@
             :title="isCollapsed ? label : undefined"
             :aria-label="isCollapsed ? label : undefined"
           >
+            <img
+              v-if="data.path === '/center-weekly-report-2/business-value'"
+              :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
+              class="menu-icon mr-4 align-middle"
+              alt=""
+              aria-hidden="true"
+            />
             <component
               :is="getRootMenuIcon(data)"
-              v-if="getRootMenuIcon(data)"
+              v-else-if="getRootMenuIcon(data)"
               :class="[
                 'menu-root-icon',
                 'mr-4',
@@ -64,7 +71,7 @@
                 :class="{ 'collapsed-icon': isCollapsed }"
               />
             </template>
-            <span v-if="!isCollapsed" class="align-middle">{{ label }}</span>
+            <span class="align-middle" :class="{ 'collapsed-text': isCollapsed }">{{ isCollapsed && label.length > 4 ? label.slice(0, 4) + '…' : label }}</span>
           </span>
           <template #dropdown>
             <tiny-dropdown-menu placement="right-start" class="menu-submenu-dropdown">
@@ -88,9 +95,16 @@
           :title="isCollapsed ? label : undefined"
           :aria-label="isCollapsed ? label : undefined"
         >
+          <img
+            v-if="data.path === '/center-weekly-report-2/business-value'"
+            :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
+            class="menu-icon mr-4 align-middle"
+            alt=""
+            aria-hidden="true"
+          />
           <component
             :is="getRootMenuIcon(data)"
-            v-if="getRootMenuIcon(data)"
+            v-else-if="getRootMenuIcon(data)"
             :class="[
               'menu-root-icon',
               'mr-4',
@@ -123,7 +137,7 @@
               :class="{ 'collapsed-icon': isCollapsed }"
             />
           </template>
-          <span v-if="!isCollapsed" class="align-middle">{{ label }}</span>
+          <span class="align-middle" :class="{ 'collapsed-text': isCollapsed }">{{ isCollapsed && label.length > 4 ? label.slice(0, 4) + '…' : label }}</span>
         </span>
       </slot>
     </template>
@@ -143,6 +157,8 @@ import ChartLineIcon from './icons/ChartLineIcon.vue'
 import ConfigIcon from './icons/ConfigIcon.vue'
 import GarageIcon from './icons/GarageIcon.vue'
 import PivotTableIcon from './icons/PivotTableIcon.vue'
+import businessValueActiveIcon from './icons/business-value-active.svg'
+import businessValueInactiveIcon from './icons/business-value-inactive.svg'
 import { IconRichTextTaskList, IconStatistics } from '@opentiny/vue-icon'
 import { useStore } from '@boe/plugin-model'
 
@@ -164,7 +180,6 @@ const ROOT_MENU_ICONS: Record<string, any> = {
   '/performance-planning': ChartLineIcon,
   '/center-weekly-report': IconRichTextTaskList(),
   '/center-weekly-report-2': IconRichTextTaskList(),
-  '/center-weekly-report-2/business-value': ChartLineIcon,
   '/production-data': PivotTableIcon,
   '/performance-compensation': ChartLineIcon,
   '/data-warehouse': GarageIcon,

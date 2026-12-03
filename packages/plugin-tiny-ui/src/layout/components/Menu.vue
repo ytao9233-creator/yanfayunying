@@ -42,7 +42,7 @@
         :title="isCollapsed ? '展开导航' : '收起导航'"
         @click="toggleMenu"
       >
-        <component :is="isCollapsed ? IconMenuUnfold : IconMenuFold" class="text-xl text-white" />
+        <img :src="menuToggleIcon" alt="" width="24" height="24" />
       </button>
     </div>
   </div>
@@ -51,14 +51,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from '@boe/plugin-router'
-import { IconEditorMenuLeft, IconEditorMenuRight } from '@opentiny/vue-icon'
 import { useStore } from '@boe/plugin-model'
 import RenderMenu from './RenderMenu.vue'
+import menuToggleIcon from './menu-toggle.svg'
 
 import { pluginConfig } from '../../config'
 
-const IconMenuFold = IconEditorMenuLeft()
-const IconMenuUnfold = IconEditorMenuRight()
 
 const router = useRouter()
 const store = useStore('menu')

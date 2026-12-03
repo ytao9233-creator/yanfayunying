@@ -9,11 +9,11 @@ const inlineLayoutAssetsPlugin = () => ({
   name: 'inline-layout-assets',
   setup(build: any) {
     build.onLoad(
-      { filter: /[\\/]layout[\\/]components[\\/](logo|boe-manual)\.png$/ },
+      { filter: /[\\/]layout[\\/]components[\\/](?:(?:logo|boe-manual)\.png|(?:menu-toggle|navbar-ai)\.svg|icons[\\/]business-value-(?:active|inactive)\.svg)$/ },
       (args: any) => {
         const contents = readFileSync(args.path).toString('base64')
         return {
-          contents: `export default "data:image/png;base64,${contents}"`,
+          contents: `export default "data:${args.path.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${contents}"`,
           loader: 'js',
         }
       }

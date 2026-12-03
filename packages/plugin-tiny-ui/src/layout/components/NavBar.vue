@@ -4,13 +4,14 @@
     :class="{ 'is-presentation-mode': isPresentationMode }"
     :style="{
       height: isPresentationMode ? '40px' : '44px',
-      paddingInline: isPresentationMode ? '8px' : '12px',
+      paddingInline: isPresentationMode ? '8px' : '24px',
     }"
   >
     <!-- Left: System Title -->
     <div class="flex items-center gap-3 flex-shrink-0">
       <h2 class="navbar-title text-sm font-semibold whitespace-nowrap">
         {{ systemTitle }}
+        <img class="navbar-ai" :src="navbarAiIcon" alt="AI" width="16" height="16" />
       </h2>
     </div>
 
@@ -32,6 +33,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import UserHeader from './UserHeader.vue'
+import navbarAiIcon from './navbar-ai.svg'
 import { pluginConfig } from '../../config'
 import './NavBar.css'
 
