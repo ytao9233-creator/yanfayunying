@@ -1,0 +1,41 @@
+{
+  "name": "@boe/compiler",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/compiler"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "dependencies": {
+    "c12": "catalog:",
+    "chokidar": "catalog:",
+    "tapable": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@types/node": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

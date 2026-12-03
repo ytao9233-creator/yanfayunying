@@ -1,0 +1,152 @@
+/* 外层固定容器 - 固定高度和位置 */
+.tabs-container {
+  width: 100%;
+  position: relative;
+  /* 固定总高度：tabs 36px，滚动条不占用额外空间 */
+  height: 36px;
+  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 内层滚动容器 - Tabs 实际容器 */
+.tabs-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  /* 固定 tabs 高度 - 不会变化 */
+  height: 36px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  /* 关键：为滚动条预留固定空间，防止布局跳动 */
+  scrollbar-gutter: stable;
+  /* 滚动条始终显示空间，但只在需要时显示滚动条 */
+  padding-bottom: 8px;
+  box-sizing: content-box;
+}
+
+/* 自定义滚动条样式 - 细小且半透明 */
+.tabs-bar-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabs-bar-wrapper::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+}
+
+.tabs-bar-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.tabs-bar-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* 单个 Tab 项 */
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* 固定高度 - 永远是 36px */
+  height: 32px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.3);
+  color: rgba(48, 49, 51, 0.6);
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+:root[theme-mode='dark'] .tab-item {
+  background: var(--color-black-15);
+  color: var(--color-black-hue-6);
+}
+
+.tab-item:hover {
+  background: rgba(255, 255, 255, 0.5);
+  color: #303133;
+}
+
+:root[theme-mode='dark'] .tab-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-hue-1);
+}
+
+/* 激活状态的 Tab */
+.tab-item-active {
+  background: #ffffff !important;
+  color: #303133 !important;
+  font-weight: normal;
+}
+
+:root[theme-mode='dark'] .tab-item-active {
+  background: var(--color-black-45) !important;
+  color: var(--text-hue-1) !important;
+}
+
+.tab-item-active:hover {
+  background: #ffffff !important;
+}
+
+:root[theme-mode='dark'] .tab-item-active:hover {
+  background: var(--bg-card-hue-1) !important;
+}
+
+/* Tab 标签文字 */
+.tab-label {
+  line-height: 1;
+  font-size: 14px;
+}
+
+/* 关闭按钮 */
+.tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: currentColor;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 3px;
+}
+
+.tab-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+:root[theme-mode='dark'] .tab-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-item-active .tab-close {
+  opacity: 0.7;
+}
+
+.tab-item-active .tab-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+:root[theme-mode='dark'] .tab-item-active .tab-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 参考预览中的顶部标签状态 */
+.tab-item { padding: 0 12px; border-radius: 4px; background: #ffffff73; color: #909399; }
+.tab-item-active, .tab-item-active:hover { background: #0081ff26 !important; color: #0081ff !important; font-weight: 700; }
+.tab-item-active .tab-close:hover { background: #0081ff18; }

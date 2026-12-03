@@ -1,0 +1,436 @@
+/* 全局表格样式 - 统一应用到所有表格 */
+
+/* ==================== TinyVue Grid 样式 ==================== */
+
+/* 表格容器 - 移除默认边框 */
+.tiny-grid {
+  border: none;
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0.65) 0%, rgba(248, 251, 255, 0.85) 100%);
+}
+
+.tiny-grid__wrapper {
+  --tv-Grid-bg-color: var(--table-row-bg-color);
+}
+
+/* 表头样式 */
+.tiny-grid .tiny-grid__body .tiny-grid-header__column {
+  background-color: #f5f7fa;
+  /* box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1) ; */
+  font-family: MicrosoftYaHei-Bold, 'Microsoft YaHei', sans-serif;
+  color: #606266;
+  font-weight: 700;
+  height: 48px;
+  font-size: 14px;
+  line-height: 20px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tiny-grid .tiny-grid__body .tiny-grid-header__column:first-child {
+  border-left: 1px solid #e5e6eb;
+}
+
+[theme-mode='dark'] .tiny-grid .tiny-grid__body .tiny-grid-header__column:first-child {
+  border-left-color: #3d4454;
+}
+
+.tiny-grid-header__column .tiny-grid-thead-partition {
+  display: none;
+}
+
+/* 列表内容行样式 */
+.tiny-grid .tiny-grid-body__row {
+  height: 48px;
+  background-color: #fcfcfc;
+  /* box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1); */
+}
+
+/* 列表内容单元格样式 - 移除竖线 */
+.tiny-grid-body__column {
+  font-family: MicrosoftYaHei, 'Microsoft YaHei', sans-serif;
+  color: #303133;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  padding: 0 12px;
+}
+
+.tiny-grid-body__column:first-child {
+  border-left: 1px solid #e5e6eb;
+}
+
+[theme-mode='dark'] .tiny-grid-body__column:first-child {
+  border-left-color: #3d4454;
+}
+
+/* 单元格文本样式 */
+.tiny-grid-cell-text,
+.tiny-grid-cell {
+  font-family: MicrosoftYaHei;
+  color: #303133;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.tiny-grid-header__column .tiny-grid-cell .tiny-grid-cell-text {
+  color: #606266;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: MicrosoftYaHei-Bold;
+}
+
+/* 鼠标悬停效果 */
+.tiny-grid .tiny-grid-body__row:hover,
+.tiny-grid .tiny-grid-body__row:hover .fixed__column {
+  background-color: var(--bg-color-hue-4);
+}
+
+/* 固定列阴影 */
+.tiny-grid-fixed-left-wrapper {
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.tiny-grid-fixed-right-wrapper {
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 滚动条样式 - 默认隐藏，悬停时显示 */
+/* 覆盖所有可能的 TinyVue Grid 滚动容器 */
+.tiny-grid__body-wrapper::-webkit-scrollbar,
+.tiny-grid-body__x-space::-webkit-scrollbar,
+.tiny-grid__fixed-body-wrapper::-webkit-scrollbar,
+.tiny-grid .tiny-grid__body::-webkit-scrollbar,
+.tiny-grid-body__y-space::-webkit-scrollbar,
+.tiny-grid *::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+  background: transparent;
+}
+
+.tiny-grid__body-wrapper::-webkit-scrollbar-track,
+.tiny-grid-body__x-space::-webkit-scrollbar-track,
+.tiny-grid__fixed-body-wrapper::-webkit-scrollbar-track,
+.tiny-grid .tiny-grid__body::-webkit-scrollbar-track,
+.tiny-grid-body__y-space::-webkit-scrollbar-track,
+.tiny-grid *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tiny-grid__body-wrapper::-webkit-scrollbar-thumb,
+.tiny-grid-body__x-space::-webkit-scrollbar-thumb,
+.tiny-grid__fixed-body-wrapper::-webkit-scrollbar-thumb,
+.tiny-grid .tiny-grid__body::-webkit-scrollbar-thumb,
+.tiny-grid-body__y-space::-webkit-scrollbar-thumb,
+.tiny-grid *::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+/* 鼠标悬停在表格上时显示所有滚动条 */
+.tiny-grid:hover .tiny-grid__body-wrapper::-webkit-scrollbar-thumb,
+.tiny-grid:hover .tiny-grid-body__x-space::-webkit-scrollbar-thumb,
+.tiny-grid:hover .tiny-grid__fixed-body-wrapper::-webkit-scrollbar-thumb,
+.tiny-grid:hover .tiny-grid__body::-webkit-scrollbar-thumb,
+.tiny-grid:hover .tiny-grid-body__y-space::-webkit-scrollbar-thumb,
+.tiny-grid:hover *::-webkit-scrollbar-thumb,
+.tiny-grid__body-wrapper:hover::-webkit-scrollbar-thumb,
+.tiny-grid-body__x-space:hover::-webkit-scrollbar-thumb,
+.tiny-grid__fixed-body-wrapper:hover::-webkit-scrollbar-thumb,
+.tiny-grid .tiny-grid__body:hover::-webkit-scrollbar-thumb,
+.tiny-grid-body__y-space:hover::-webkit-scrollbar-thumb {
+  background: #d7dae0;
+}
+
+.tiny-grid__body-wrapper::-webkit-scrollbar-thumb:hover,
+.tiny-grid-body__x-space::-webkit-scrollbar-thumb:hover,
+.tiny-grid__fixed-body-wrapper::-webkit-scrollbar-thumb:hover,
+.tiny-grid .tiny-grid__body::-webkit-scrollbar-thumb:hover,
+.tiny-grid-body__y-space::-webkit-scrollbar-thumb:hover,
+.tiny-grid *::-webkit-scrollbar-thumb:hover {
+  background: #c0c4cc;
+}
+
+.tiny-grid__body-wrapper::-webkit-scrollbar-corner,
+.tiny-grid-body__x-space::-webkit-scrollbar-corner,
+.tiny-grid__fixed-body-wrapper::-webkit-scrollbar-corner,
+.tiny-grid .tiny-grid__body::-webkit-scrollbar-corner,
+.tiny-grid-body__y-space::-webkit-scrollbar-corner,
+.tiny-grid *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 移除表格内部所有边框线 */
+.tiny-grid__border-line {
+  display: none;
+}
+
+.tiny-grid-border .tiny-grid-header__column,
+.tiny-grid-border .tiny-grid-body__column {
+  border-left: none;
+  border-right: none;
+}
+
+.tiny-grid-border .tiny-grid-header__column:first-child,
+.tiny-grid-border .tiny-grid-body__column:first-child {
+  border-left: 1px solid #e5e6eb;
+}
+
+[theme-mode='dark'] .tiny-grid-border .tiny-grid-header__column:first-child,
+[theme-mode='dark'] .tiny-grid-border .tiny-grid-body__column:first-child {
+  border-left-color: #3d4454;
+}
+
+.tiny-grid.tiny-grid__stripe .tiny-grid-body__row:not(.row__hover):nth-child(2n) {
+  background-color: var(--table-row-striped-bg-color);
+}
+.tiny-pager {
+  color: #000000;
+  padding-bottom: 0;
+}
+.tiny-pager .tiny-pager__pages li {
+  color: #000000;
+  border-radius: 4px;
+}
+
+.tiny-grid.tiny-grid__border:before {
+  z-index: 30;
+}
+.tiny-pager .tiny-pager__pages li.is-active {
+  background-color: #0081ff;
+  border-color: #0081ff;
+  color: #fff;
+  border-radius: 4px;
+}
+.tiny-pager .tiny-pager__pages li:hover {
+  border-radius: 4px;
+}
+.tiny-pager__page-size,
+.tiny-pager__goto input[type='text'] {
+  background-color: #fff;
+}
+
+/* ==================== Arco Design Grid 样式 ==================== */
+
+/* 表格容器 */
+.arco-grid {
+  border: none;
+}
+
+/* 表头样式 */
+.arco-grid-header-cell {
+  background-color: #f5f7fa;
+  box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1);
+  font-family: MicrosoftYaHei-Bold, 'Microsoft YaHei', sans-serif;
+  color: #606266;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+/* 列表内容行样式 */
+.arco-grid-row {
+  height: 48px;
+  background-color: #fcfcfc;
+  box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1);
+}
+
+/* 列表内容单元格样式 */
+.arco-grid-cell {
+  font-family: MicrosoftYaHei, 'Microsoft YaHei', sans-serif;
+  color: #303133;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+/* 偶数行保持一致的背景色 */
+.arco-grid-row:nth-child(even) {
+  background-color: #fcfcfc;
+}
+
+/* 鼠标悬停效果 */
+.arco-grid-row:hover {
+  background-color: #f0f9ff;
+}
+
+/* ==================== Arco Design Table 样式 ==================== */
+
+/* 表格容器 */
+.arco-table {
+  border: none;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0.65) 0%, rgba(248, 251, 255, 0.85) 100%);
+}
+
+/* 表头样式 */
+.arco-table-th {
+  background-color: #f5f7fa;
+  box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1);
+  font-family: MicrosoftYaHei-Bold, 'Microsoft YaHei', sans-serif;
+  color: #909399;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+/* 列表内容行样式 */
+.arco-table-tr {
+  height: 48px;
+  background-color: #fcfcfc;
+  box-shadow: 0px 1px 0px 0px rgba(225, 228, 235, 1);
+}
+
+/* 列表内容单元格样式 */
+.arco-table-td {
+  font-family: MicrosoftYaHei, 'Microsoft YaHei', sans-serif;
+  color: #303133;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+/* 偶数行保持一致的背景色 */
+.arco-table-tr:nth-child(even) {
+  background-color: #fcfcfc;
+}
+
+/* 鼠标悬停效果 */
+.arco-table-tr:hover {
+  background-color: #f0f9ff;
+}
+
+/* 固定列阴影 */
+.arco-table-container-fixed-left {
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.arco-table-container-fixed-right {
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 滚动条样式 - 默认隐藏，悬停时显示 */
+.arco-table-body::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+  background: transparent;
+}
+
+.arco-table-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.arco-table-body::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.arco-table-body:hover::-webkit-scrollbar-thumb {
+  background: #d7dae0;
+}
+
+.arco-table-body::-webkit-scrollbar-thumb:hover {
+  background: #c0c4cc;
+}
+
+.arco-table-body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 滚动条样式 - 默认隐藏，悬停时显示 */
+.arco-table::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+  background: transparent;
+}
+
+.arco-table::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.arco-table::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.arco-table:hover::-webkit-scrollbar-thumb {
+  background: #d7dae0;
+}
+
+.arco-table::-webkit-scrollbar-thumb:hover {
+  background: #c0c4cc;
+}
+
+.arco-table::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+[theme-mode='dark'] /* 表头样式 */
+.tiny-grid .tiny-grid__body .tiny-grid-header__column {
+  background-color: var(--color-black-hue-2);
+  color: var(--color-black-65);
+}
+
+[theme-mode='dark'] .tiny-grid-header__column .tiny-grid-cell .tiny-grid-cell-text {
+  color: var(--color-black-85);
+}
+
+[theme-mode='dark'] .tiny-grid {
+  background: var(--bg-hue-1);
+}
+
+[theme-mode='dark'] .tiny-grid .tiny-grid-body__row {
+  background: var(--bg-hue-1);
+  box-shadow: none;
+}
+
+[theme-mode='dark'] .tiny-grid-cell-text,
+.tiny-grid-cell {
+  color: var(--color-black-80);
+}
+
+[theme-mode='dark']
+  .tiny-grid.tiny-grid__stripe
+  .tiny-grid-body__row:not(.row__hover):nth-child(2n) {
+  background: var(--table-row-striped-bg-color);
+}
+
+.tiny-grid.row__highlight .tiny-grid-body__row:not(.row__selected):hover,
+.tiny-grid.row__highlight .tiny-grid-body__row:not(.row__selected):hover .fixed__column,
+.tiny-grid.tiny-grid__stripe.row__highlight .tiny-grid-body__row:hover .fixed__column,
+.tiny-grid.row__highlight .tiny-grid-body__row:not(.row__selected):hover .fixed__column {
+  background-color: var(--bg-color-hue-4);
+}
+[theme-mode='dark'] .tiny-grid.row__highlight .tiny-grid-body__row:not(.row__selected):hover,
+[theme-mode='dark']
+  .tiny-grid.row__highlight
+  .tiny-grid-body__row:not(.row__selected):hover
+  .fixed__column,
+[theme-mode='dark']
+  .tiny-grid.tiny-grid__stripe.row__highlight
+  .tiny-grid-body__row:hover
+  .fixed__column,
+[theme-mode='dark']
+  .tiny-grid.row__highlight
+  .tiny-grid-body__row:not(.row__selected):hover
+  .fixed__column {
+  background-color: var(--bg-color-hue-4);
+}

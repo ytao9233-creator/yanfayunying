@@ -1,0 +1,1893 @@
+{
+  "provider": "trellis",
+  "source_root": ".trellis",
+  "archive_path": ".trellis.bak",
+  "mode": "import_then_archive",
+  "trust_level": "content_l0",
+  "canonical_ctl_history": false,
+  "active_control_plane": false,
+  "imported_files": 265,
+  "files": [
+    {
+      "source": ".trellis/spec/B20/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/directory-structure.md",
+      "source_hash": "sha256:60d3313366c1f3b0904245af33426c2b795cfe9417022007f6a43cd64d80320b",
+      "destination_hash": "sha256:60d3313366c1f3b0904245af33426c2b795cfe9417022007f6a43cd64d80320b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B20/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B20/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B7/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B7/frontend/directory-structure.md",
+      "source_hash": "sha256:2aab820e129050a8907c6589e80e3f5390d8cd820afbb2c9e1c9abe32119f408",
+      "destination_hash": "sha256:2aab820e129050a8907c6589e80e3f5390d8cd820afbb2c9e1c9abe32119f408",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B7/frontend/framework-integration.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B7/frontend/framework-integration.md",
+      "source_hash": "sha256:c14de19b25eb4ae71c0ebd7feaae292db8500920225f2469579894f4485ccf8f",
+      "destination_hash": "sha256:c14de19b25eb4ae71c0ebd7feaae292db8500920225f2469579894f4485ccf8f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B7/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B7/frontend/index.md",
+      "source_hash": "sha256:9e9aa91bab4f606fce0c4c9cea6248251ff6270d04ba5064ac1eb4a73aac1309",
+      "destination_hash": "sha256:9e9aa91bab4f606fce0c4c9cea6248251ff6270d04ba5064ac1eb4a73aac1309",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B7/frontend/route-conventions.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B7/frontend/route-conventions.md",
+      "source_hash": "sha256:d8116f8026001204e19ce66f296bcf85775ca53611370340f747f329539b13cc",
+      "destination_hash": "sha256:d8116f8026001204e19ce66f296bcf85775ca53611370340f747f329539b13cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B7/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B7/frontend/type-safety.md",
+      "source_hash": "sha256:d8e2fe878e7946ac11ca29d8d3c706df79f30bfe7e29513c36a0fed4b300cc6d",
+      "destination_hash": "sha256:d8e2fe878e7946ac11ca29d8d3c706df79f30bfe7e29513c36a0fed4b300cc6d",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/directory-structure.md",
+      "source_hash": "sha256:168cceb9c4fa629720f52e13da65e505d816fe40e9a7ab1134093367653a7b53",
+      "destination_hash": "sha256:168cceb9c4fa629720f52e13da65e505d816fe40e9a7ab1134093367653a7b53",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/tab-panel-visibility.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/tab-panel-visibility.md",
+      "source_hash": "sha256:2c814cf4cddd6aeb6ac6d34e5ac87e858353094f78fe7e8ea3060790e5360e24",
+      "destination_hash": "sha256:2c814cf4cddd6aeb6ac6d34e5ac87e858353094f78fe7e8ea3060790e5360e24",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/B8/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/B8/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/architecture/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/architecture/index.md",
+      "source_hash": "sha256:1ae7c93449090ba34ae3cf898d727ce6376cd238990ce62b9ce2cdf7d3c12ab0",
+      "destination_hash": "sha256:1ae7c93449090ba34ae3cf898d727ce6376cd238990ce62b9ce2cdf7d3c12ab0",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/biot-fp/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/biot-fp/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/boe/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/boe/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/build-utils/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/build-utils/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/cli/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/cli/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/index.md",
+      "source_hash": "sha256:8b3098cd944c37de2e522d9672bfa504123fe4b1784e41218ffe757b0e021a04",
+      "destination_hash": "sha256:8b3098cd944c37de2e522d9672bfa504123fe4b1784e41218ffe757b0e021a04",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/plugin-build-contracts.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/plugin-build-contracts.md",
+      "source_hash": "sha256:ba6e3cf79640a3589cbf664496b2f7e8c5881e2e82607b6e1c76c0d8afa5ebe0",
+      "destination_hash": "sha256:ba6e3cf79640a3589cbf664496b2f7e8c5881e2e82607b6e1c76c0d8afa5ebe0",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/compiler/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/compiler/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/core/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/core/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/guides/code-reuse-thinking-guide.md",
+      "destination": ".ctl/spec/imported/trellis/spec/guides/code-reuse-thinking-guide.md",
+      "source_hash": "sha256:86fd10dc10916c00309714aa2275234f01b0ad40d21a485d43b3422e7ca79397",
+      "destination_hash": "sha256:86fd10dc10916c00309714aa2275234f01b0ad40d21a485d43b3422e7ca79397",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/guides/cross-layer-thinking-guide.md",
+      "destination": ".ctl/spec/imported/trellis/spec/guides/cross-layer-thinking-guide.md",
+      "source_hash": "sha256:5a30c2849c3de9fd079c3b80c5a23d4fb477283fe682bb3599f6491433fbb466",
+      "destination_hash": "sha256:5a30c2849c3de9fd079c3b80c5a23d4fb477283fe682bb3599f6491433fbb466",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/guides/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/guides/index.md",
+      "source_hash": "sha256:08221b8c0c59e17114ae5ba5c1f3ab0fa6db5db98ad95ce729c1c641e4a67619",
+      "destination_hash": "sha256:08221b8c0c59e17114ae5ba5c1f3ab0fa6db5db98ad95ce729c1c641e4a67619",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/guides/new-app-onboarding.md",
+      "destination": ".ctl/spec/imported/trellis/spec/guides/new-app-onboarding.md",
+      "source_hash": "sha256:b6c7a1071c27d4846eb15d2625df9e0ad4d04c3d310af3da0106e7ffe7513b5e",
+      "destination_hash": "sha256:b6c7a1071c27d4846eb15d2625df9e0ad4d04c3d310af3da0106e7ffe7513b5e",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/guides/route-migration-sop.md",
+      "destination": ".ctl/spec/imported/trellis/spec/guides/route-migration-sop.md",
+      "source_hash": "sha256:6652545e24098ae82793dde4d7b98e81be1a69fa95efc403136f2895f2347ade",
+      "destination_hash": "sha256:6652545e24098ae82793dde4d7b98e81be1a69fa95efc403136f2895f2347ade",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/playground/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/playground/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-access/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-access/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-enums/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-enums/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/icon-runtime-registry.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/icon-runtime-registry.md",
+      "source_hash": "sha256:bc11129ffe144b56b80f76bab42f7c599282b865bcd81c8caecd0d9443ca8a39",
+      "destination_hash": "sha256:bc11129ffe144b56b80f76bab42f7c599282b865bcd81c8caecd0d9443ca8a39",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/index.md",
+      "source_hash": "sha256:55a8bf63b64692eb3e9e7fc073315cea6881ff36a7aa50b27e902d68e9058410",
+      "destination_hash": "sha256:55a8bf63b64692eb3e9e7fc073315cea6881ff36a7aa50b27e902d68e9058410",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-icon/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-icon/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-model/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-model/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-request/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-request/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/state-management.md",
+      "source_hash": "sha256:3c38180f19a8484eae01f7ba9d8bfbc8ef01c07af0d6be5a0139ac73a77c77ca",
+      "destination_hash": "sha256:3c38180f19a8484eae01f7ba9d8bfbc8ef01c07af0d6be5a0139ac73a77c77ca",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-router/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-router/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-theme/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-theme/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/index.md",
+      "source_hash": "sha256:42c7abfbeb209fd1665b50dd6b1d5824655bc523128851c8519aa9e0fb7bfdd4",
+      "destination_hash": "sha256:42c7abfbeb209fd1665b50dd6b1d5824655bc523128851c8519aa9e0fb7bfdd4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/layout-style-exports.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/layout-style-exports.md",
+      "source_hash": "sha256:f3741b2a911c67702263e7bbe65af4c99357a7912786f0e30bc21b21c979b6ce",
+      "destination_hash": "sha256:f3741b2a911c67702263e7bbe65af4c99357a7912786f0e30bc21b21c979b6ce",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/quality-guidelines.md",
+      "source_hash": "sha256:72f3b130d73475646c5bdb47d8b437f097f0037cd6680d64f31c352b161fd812",
+      "destination_hash": "sha256:72f3b130d73475646c5bdb47d8b437f097f0037cd6680d64f31c352b161fd812",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/state-management.md",
+      "source_hash": "sha256:d63941a029bf031787e185eaf2473347c001f1e5d02b1d24bb53165e609aa277",
+      "destination_hash": "sha256:d63941a029bf031787e185eaf2473347c001f1e5d02b1d24bb53165e609aa277",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/plugin-tiny-ui/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/plugin-tiny-ui/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/generated-runtime-files.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/generated-runtime-files.md",
+      "source_hash": "sha256:9566095c5483a2334dfa188a3680fea1db646ccbe2f131cd390b4456da4533db",
+      "destination_hash": "sha256:9566095c5483a2334dfa188a3680fea1db646ccbe2f131cd390b4456da4533db",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/index.md",
+      "source_hash": "sha256:df1195b65bfcab2716258aaf4006baceb206ab60d9ccce525c2b7bc7e038d216",
+      "destination_hash": "sha256:df1195b65bfcab2716258aaf4006baceb206ab60d9ccce525c2b7bc7e038d216",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/preset-buildin/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/preset-buildin/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/runtime/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/runtime/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/database-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/database-guidelines.md",
+      "source_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "destination_hash": "sha256:fa04a37014f16acc116e095d97ab02937cc06a0e120c4b96c3b5702f38fb06cb",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/directory-structure.md",
+      "source_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "destination_hash": "sha256:57edf3199e6baca66a782280a52083ef5d8b65ab3c6b436d7efd92410a3f94cc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/error-handling.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/error-handling.md",
+      "source_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "destination_hash": "sha256:f6b4145a8fcdfd8f0006bec6dd9c9b4a7fa69a7bd5f6e0c851dee5db39ea7273",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/index.md",
+      "source_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "destination_hash": "sha256:e9bbbfbc8141430a8312438a4a360f8b51d9e3bb54c5f08c1a4ca7b51e7fa130",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/logging-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/logging-guidelines.md",
+      "source_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "destination_hash": "sha256:03a0398c3480af11a5cecf68c025d505b0090f38ede899b78bd85d6ff97752c4",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/backend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/backend/quality-guidelines.md",
+      "source_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "destination_hash": "sha256:262fa49d9c4bd29b8490edd0c11ddb8f7e23fd2eb4418c8a388e176aab550357",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/shared/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/shared/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/component-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/component-guidelines.md",
+      "source_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "destination_hash": "sha256:7ca6ea4f9305a8267b7570505f9ebf6030bb5911cbe3f2a135cfb7ebd402805b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/directory-structure.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/directory-structure.md",
+      "source_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "destination_hash": "sha256:731713ac66d21f383bb49fb19d30888aa8db9e50acb5c77329fa4b98546cd7bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/hook-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/hook-guidelines.md",
+      "source_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "destination_hash": "sha256:49801cb1eb7c779e9b01cdeabcd47dd0bc12be018405fc248646cf8a829aaf6c",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/index.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/index.md",
+      "source_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "destination_hash": "sha256:adc1694bfef9c77bc01cec36589d9f05a97178cc5d5d965bdf324a555048ceb7",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/quality-guidelines.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/quality-guidelines.md",
+      "source_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "destination_hash": "sha256:ac5a4da858d93492cbb4c721b164850b625f38696905e463e8feb5968eae78bc",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/state-management.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/state-management.md",
+      "source_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "destination_hash": "sha256:a007d40daba4db27f1fcfad8d6192d5de2cd385f4bbbd0161a39a3e4c0dd6c1b",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/spec/tsconfig/frontend/type-safety.md",
+      "destination": ".ctl/spec/imported/trellis/spec/tsconfig/frontend/type-safety.md",
+      "source_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "destination_hash": "sha256:1ced8d3ea4f5e6e63599a5a606db52fa86b3973046db57d550ed2964a8d4c40f",
+      "classification": "declared_spec"
+    },
+    {
+      "source": ".trellis/workflow.md",
+      "destination": ".ctl/spec/imported/trellis/workflow.md",
+      "source_hash": "sha256:28190a1db4ad4533c545187a8647f40003ab7b763e7bd75b3ee1c2d77909bc5e",
+      "destination_hash": "sha256:28190a1db4ad4533c545187a8647f40003ab7b763e7bd75b3ee1c2d77909bc5e",
+      "classification": "declared_workflow"
+    },
+    {
+      "source": ".trellis/workspace/index.md",
+      "destination": ".ctl/spec/imported/trellis/workspace/index.md",
+      "source_hash": "sha256:3efe34e8be3315b9f381f9be93b404c7ade7af5a837675cf8dbe8e21eabc445b",
+      "destination_hash": "sha256:3efe34e8be3315b9f381f9be93b404c7ade7af5a837675cf8dbe8e21eabc445b",
+      "classification": "legacy_history"
+    },
+    {
+      "source": ".trellis/workspace/shaobolua/index.md",
+      "destination": ".ctl/spec/imported/trellis/workspace/shaobolua/index.md",
+      "source_hash": "sha256:a557351707b35d4d867c380d132101937f97277a1c3c3e36fcd915cd870f43ac",
+      "destination_hash": "sha256:a557351707b35d4d867c380d132101937f97277a1c3c3e36fcd915cd870f43ac",
+      "classification": "legacy_history"
+    },
+    {
+      "source": ".trellis/workspace/shaobolua/journal-1.md",
+      "destination": ".ctl/spec/imported/trellis/workspace/shaobolua/journal-1.md",
+      "source_hash": "sha256:04a7d965669b13ecba0ea4e290b2e27960550dd3a3eb0ca0d4b307e556081233",
+      "destination_hash": "sha256:04a7d965669b13ecba0ea4e290b2e27960550dd3a3eb0ca0d4b307e556081233",
+      "classification": "legacy_history"
+    },
+    {
+      "source": ".trellis/workspace/吕绍波/index.md",
+      "destination": ".ctl/spec/imported/trellis/workspace/吕绍波/index.md",
+      "source_hash": "sha256:35156ff488e2928edab55d233cc6958c51e51ca77461e4c750e3dc49b30df695",
+      "destination_hash": "sha256:35156ff488e2928edab55d233cc6958c51e51ca77461e4c750e3dc49b30df695",
+      "classification": "legacy_history"
+    },
+    {
+      "source": ".trellis/workspace/吕绍波/journal-1.md",
+      "destination": ".ctl/spec/imported/trellis/workspace/吕绍波/journal-1.md",
+      "source_hash": "sha256:dcd275fa77e3e5c2ca092ad066cc150eb58abc4f7c38b7c5d2f7165b226599c0",
+      "destination_hash": "sha256:dcd275fa77e3e5c2ca092ad066cc150eb58abc4f7c38b7c5d2f7165b226599c0",
+      "classification": "legacy_history"
+    }
+  ],
+  "legacy_tasks_listed_not_promoted": [
+    ".trellis/tasks/00-join-吕绍波/prd.md",
+    ".trellis/tasks/00-join-吕绍波/task.json",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/check.jsonl",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/design.md",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/implement.jsonl",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/implement.md",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/prd.md",
+    ".trellis/tasks/05-19-dependency-plugin-build-governance/task.json",
+    ".trellis/tasks/archive/2026-04/00-bootstrap-guidelines/prd.md",
+    ".trellis/tasks/archive/2026-04/00-bootstrap-guidelines/task.json",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/check.jsonl",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/design.md",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/implement.jsonl",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/implement.md",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/prd.md",
+    ".trellis/tasks/archive/2026-05/05-14-tapable-preset/task.json"
+  ],
+  "legacy_tasks_imported_as_events": false,
+  "non_imported_preserved_in_archive": [
+    ".trellis/scripts/",
+    ".trellis/config.yaml",
+    ".trellis/.version",
+    ".trellis/.gitignore",
+    ".trellis/.runtime/"
+  ]
+}

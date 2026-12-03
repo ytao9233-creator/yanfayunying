@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import { computed, reactive, ref } from 'vue'
+import { personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
+const dialogOpen = ref(false)
+const deleting = ref<Config | null>(null)
+const editingId = ref<number | null>(null)
+const form = reactive({ direction: '全选', subdivision: '全选', domain: '全选', contact: '' })
+const error = ref('')
+const dialogTitle = computed(() => editingId.value === null ? '添加AI+接口人' : '编辑AI+接口人')
+const directionOptions = ['全选', 'AI+园区', 'AI+制造', 'AI+交通', 'AI+医疗', 'AI+零售', 'AI+能源', 'AI+供应链', 'AI+金融', 'AI+服务']
+const subdivisionOptions = ['全选', '智慧城市', '智能制造', '智慧交通', '智慧医疗', '智慧零售', '技术平台', '供应链', '金融科技', '企业服务']
+const domainOptions = ['全选', '智慧城市中心', '智能制造中心', '交通业务中心', '医疗业务中心', '零售数字化中心', '技术平台中心', '供应链中心', '金融科技中心', '企业服务中心']
+const contactOptions = ['顾清', '何俊', '沈亦然', '林岚', '陈立群', '方雨', '秦朗', '谢云', '王琳', '赵启', '郭敏', '郑楠', '柳岩', '周倩', '宋知远', '韩雪', '陈默', '李蔓', '周颂', '何清', '林一舟', '周远']
+
+function openEditor(row?: Config) {
+  editingId.value = row?.id ?? null
+  Object.assign(form, row ? { direction: row.direction, subdivision: row.subdivision, domain: row.domain, contact: row.contact } : { direction: '全选', subdivision: '全选', domain: '全选', contact: '' })
+  error.value = ''
+  dialogOpen.value = true
+}
+function save() {
+  const direction = form.direction.trim()
+  const subdivision = form.subdivision.trim() || '全选'
+  const domain = form.domain.trim() || '全选'
+  const contact = form.contact.trim()
+  if (!contact) { error.value = '请选择接口人'; return }
+  if (rows.value.some(row => row.id !== editingId.value && row.direction === direction && row.subdivision === subdivision && row.domain === domain && row.contact === contact)) {
+    error.value = '该方向、细分方向、业务领域和接口人的配置已存在，请勿重复添加'
+    return
+  }
+  const item = { id: editingId.value ?? Date.now(), direction, subdivision, domain, contact }
+  if (editingId.value === null) rows.value.push(item)
+  else rows.value = rows.value.map(row => row.id === editingId.value ? item : row)
+  dialogOpen.value = false
+}
+function remove() {
+  if (deleting.value) rows.value = rows.value.filter(row => row.id !== deleting.value?.id)
+  deleting.value = null
+}
+</script>
+
+<template>
+  <section class="personnel" aria-label="人员配置">
+    <div class="personnel-header">
+      <div><h2>人员配置</h2></div>
+      <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
+    </div>
+    <div class="personnel-summary"><strong>{{ rows.length }} 条配置</strong><span>未选择 AI+细分方向或业务领域时，统一按“全选”匹配</span></div>
+    <div class="personnel-table-wrap">
+      <table class="personnel-table">
+        <thead><tr><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>接口人</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.id"><td>{{ row.direction }}</td><td>{{ row.subdivision }}</td><td>{{ row.domain }}</td><td>{{ row.contact }}</td><td><button class="personnel-link" @click="openEditor(row)">编辑</button><button class="personnel-link danger" @click="deleting = row">删除</button></td></tr>
+          <tr v-if="!rows.length"><td colspan="5" class="personnel-empty">暂无配置</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <Teleport to="body">
+      <div v-if="dialogOpen" class="personnel-overlay" @click.self="dialogOpen = false" @keydown.esc="dialogOpen = false">
+        <section class="personnel-dialog" role="dialog" aria-modal="true" :aria-label="dialogTitle">
+          <header><h3>{{ dialogTitle }}</h3><button aria-label="关闭" @click="dialogOpen = false">×</button></header>
+          <form @submit.prevent="save">
+            <label><span>AI+方向</span><select v-model="form.direction"><option v-for="option in directionOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <label><span>AI+细分方向</span><select v-model="form.subdivision"><option v-for="option in subdivisionOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <label><span>业务领域</span><select v-model="form.domain"><option v-for="option in domainOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <label><span>接口人 <b>*</b></span><select v-model="form.contact"><option disabled value="">请选择接口人</option><option v-for="option in contactOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <p v-if="error" class="personnel-error" role="alert">{{ error }}</p>
+            <footer><button type="button" class="personnel-secondary" @click="dialogOpen = false">取消</button><button type="submit" class="personnel-primary">保存</button></footer>
+          </form>
+        </section>
+      </div>
+      <div v-if="deleting" class="personnel-overlay" @click.self="deleting = null" @keydown.esc="deleting = null">
+        <section class="personnel-dialog personnel-confirm" role="dialog" aria-modal="true" aria-label="删除配置">
+          <header><h3>删除配置</h3><button aria-label="关闭" @click="deleting = null">×</button></header>
+          <p>确定删除 {{ deleting.direction }} 的接口人配置吗？</p><footer><button class="personnel-secondary" @click="deleting = null">取消</button><button class="personnel-primary" @click="remove">确认删除</button></footer>
+        </section>
+      </div>
+    </Teleport>
+  </section>
+</template>
+
+<style scoped>
+.personnel { color: var(--text-hue-1, #303133); font-size: 14px; }
+.personnel-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:24px; }
+h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
+.personnel-header p { margin:0; color:var(--text-hue-2,#606266); line-height:1.6; }
+.personnel-summary { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
+.personnel-summary span { color:var(--text-hue-3,#909399); font-size:12px; }
+.personnel-table-wrap { overflow-x:auto; background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:4px; }
+.personnel-table { border-collapse:collapse; width:100%; min-width:650px; text-align:left; }
+.personnel-table th,.personnel-table td { padding:12px 16px; border-bottom:1px solid var(--divider-hue-2,#e1e4eb); }
+.personnel-table th { background:var(--bg-card-hue-1,#f5f7fa); color:var(--text-hue-2,#606266); font-weight:600; }
+.personnel-table tbody tr:last-child td { border-bottom:0; }
+.personnel-table tbody tr:hover { background:var(--color-primary-hue-1,#e6f2ff); }
+button { cursor:pointer; font:inherit; }
+.personnel-primary,.personnel-secondary { min-height:32px; padding:0 16px; border-radius:var(--border-radius-base,4px); white-space:nowrap; }
+.personnel-primary { border:1px solid var(--color-primary-hue-6,#0081ff); background:var(--color-primary-hue-6,#0081ff); color:#fff; }
+.personnel-secondary { border:1px solid var(--divider-hue-3,#d7dae0); background:var(--bg-hue-1,#fcfcfc); color:var(--text-hue-1,#303133); }
+.personnel-link { padding:4px 12px 4px 0; border:0; background:transparent; color:var(--color-primary-hue-6,#0081ff); }
+.personnel-link.danger,.personnel-error { color:var(--color-danger-hue-7,#bf2d1d); }
+.personnel-empty { text-align:center; color:var(--text-hue-3,#909399); }
+.personnel-overlay { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.45); }
+.personnel-dialog { width:min(520px,100%); max-height:90vh; overflow:auto; background:var(--bg-hue-1,#fcfcfc); border-radius:var(--border-radius-large,8px); box-shadow:var(--box-shadow-base,0 4px 16px #0002); color:var(--text-hue-1,#303133); }
+.personnel-dialog header { display:flex; align-items:center; justify-content:space-between; padding:18px 24px; border-bottom:1px solid var(--divider-hue-2,#e1e4eb); }
+.personnel-dialog header h3 { margin:0; font-size:16px; font-weight:600; }
+.personnel-dialog header button { border:0; background:none; font-size:22px; color:var(--text-hue-2,#606266); }
+.personnel-dialog form { padding:20px 24px; }
+.personnel-dialog label { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; margin-bottom:16px; }
+.personnel-dialog label b { color:var(--color-danger-hue-7,#bf2d1d); }
+.personnel-dialog select { width:100%; height:34px; padding:0 10px; background:var(--bg-hue-1,#fcfcfc); color:inherit; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:var(--border-radius-base,4px); }
+.personnel-dialog select:focus { outline:1px solid var(--color-primary-hue-6,#0081ff); outline-offset:0; border-color:var(--color-primary-hue-6,#0081ff); }
+.personnel-dialog footer { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
+.personnel-confirm > p { padding:20px 24px 0; margin:0; }
+.personnel-confirm footer { padding:0 24px 20px; }
+.personnel-error { margin:0; font-size:13px; }
+@media (max-width:700px) { .personnel-header,.personnel-summary { flex-direction:column; } .personnel-dialog label { grid-template-columns:1fr; gap:6px; } }
+</style>

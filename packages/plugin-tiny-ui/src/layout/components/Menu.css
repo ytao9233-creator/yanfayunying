@@ -1,0 +1,714 @@
+.menu-container {
+  color: #ffffff;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  height: 100% !important;
+  flex-shrink: 0;
+  position: relative;
+
+  background: linear-gradient(180deg, #005eba 0%, #0066cc 100%);
+}
+
+.menu-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('./menu-FP.png');
+  background-position: bottom;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 100% 461px;
+  opacity: 0.45;
+}
+
+.menu-container.is-collapsed::before {
+  background-size: contain;
+}
+
+.menu-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+[theme-mode='dark'] .menu-container {
+  position: relative;
+  background: linear-gradient(180deg, rgba(50, 64, 94, 1) 0%, rgba(40, 67, 117, 1) 100%);
+}
+
+[theme-mode='dark'] .menu-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./menu-FP-dark.png') bottom center no-repeat;
+  background-size: contain;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+[theme-mode='dark'] .menu-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-container .menu-header {
+  flex: 0 0 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.menu-container.is-presentation-hidden {
+  overflow: hidden;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-header .logo {
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.menu-header .logo:hover {
+  opacity: 0.85;
+}
+
+.menu-header h1 {
+  font-family:
+    'PingFang SC',
+    'PingFangSC-Medium',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.menu-container .custom-menu-node {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: MicrosoftYaHei !important;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* SVG 图标样式 */
+.menu-container .menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.menu-container .menu-root-icon {
+  display: inline-flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  fill: none !important;
+  stroke: currentColor !important;
+  /* IconPark 48x48 source: stroke-width=4 => 4 * 18 / 48 = 1.5px */
+  stroke-width: 1.5px !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.menu-container .menu-root-icon,
+.menu-container .menu-root-icon path,
+.menu-container .menu-root-icon rect,
+.menu-container .menu-root-icon circle,
+.menu-container .menu-root-icon line,
+.menu-container .menu-root-icon polyline,
+.menu-container .menu-root-icon polygon {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.5px !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.menu-container .menu-root-icon--pivot-table {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.9);
+  transform-origin: center;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--pivot-table path,
+.menu-container .menu-root-icon--pivot-table rect {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--chart-line {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.94);
+  transform-origin: center;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--chart-line path {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--garage {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.94);
+  transform-origin: center;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--garage path,
+.menu-container .menu-root-icon--garage rect {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--config {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.9);
+  transform-origin: center;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-root-icon--config polygon,
+.menu-container .menu-root-icon--config circle {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none !important;
+}
+
+.menu-container .menu-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* a-icon 组件样式 */
+.menu-container .boe-icon {
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.menu-container .boe-icon svg {
+  fill: currentColor;
+}
+
+.menu-container .boe-icon svg * {
+  fill: currentColor;
+}
+
+.menu-container .menu-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.menu-container .menu-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.menu-container .menu-scroll-area::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* TinyVue Tree Menu Dark Overrides */
+.menu-container .tiny-tree-menu,
+.menu-container .tiny-tree-menu__wrap,
+.menu-container .tiny-tree-menu__filter,
+.menu-container .tiny-tree,
+.menu-container .tiny-tree-node {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.menu-container .tiny-tree-menu {
+  width: 192px;
+}
+
+.tiny-tree-menu .tiny-tree .tiny-tree-node .tiny-tree-node__content .tree-node-icon {
+  /* margin-right: -8px; */
+  margin-right: 0px;
+}
+.menu-container .tiny-tree-node__wrapper {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.menu-container .tiny-tree-node__content {
+  height: 40px !important;
+  margin: 4px 8px 0;
+  border-radius: 4px;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.2s;
+}
+
+.menu-container .tiny-tree-node__content:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.tiny-tree-node__content:hover .tiny-tree-node__content-left,
+.tiny-tree-node__content:hover .tiny-tree-node__content-right {
+  background-color: transparent !important;
+}
+
+.menu-container .tiny-tree-node:not(.is-root) > .tiny-tree-node__content .tiny-tree-node__content-left,
+.menu-container .tiny-tree-node:not(.is-root) > .tiny-tree-node__content .tree-node-name {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.menu-container .tiny-tree-node:not(.is-root) > .tiny-tree-node__content .tiny-tree-node__content-left {
+  padding-left: 34px !important;
+}
+
+.menu-container .tiny-tree-node.is-current > .tiny-tree-node__content {
+  color: #ffffff !important;
+  background-color: rgba(0, 121, 242, 0.56) !important;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.menu-container .tiny-tree-node.is-current > .tiny-tree-node__content:hover {
+  background-color: rgba(0, 121, 242, 0.56) !important;
+}
+
+[theme-mode='dark'] .menu-container .tiny-tree-node:has(.tiny-tree-node.is-current) {
+  background-color: transparent !important;
+  border-radius: 0;
+}
+
+.menu-container .tiny-tree-node:has(.tiny-tree-node.is-current) {
+  background-color: transparent !important;
+  border-radius: 0;
+}
+
+[theme-mode='dark'] .tiny-tree-node.is-current.is-root {
+  background-color: transparent !important;
+  border-radius: 0;
+}
+
+.menu-container .tiny-tree-node.is-current.is-root {
+  background-color: transparent !important;
+  border-radius: 0;
+}
+
+.menu-container .tiny-tree-node.is-current.is-root:not(.is-expanded) .custom-menu-node {
+  color: #ffffff !important;
+}
+.menu-container .tiny-tree-node.is-current:not(.is-root) .custom-menu-node {
+  color: #ffffff !important;
+}
+
+.menu-container .custom-menu-node.is-active-parent {
+  color: #ffffff !important;
+}
+
+.menu-container .tiny-tree-node:has(.custom-menu-node.is-active-parent) > .tiny-tree-node__content {
+  /* background-color: rgba(0, 129, 255, 0.45) !important; */
+  border-radius: 4px;
+}
+
+[theme-mode='dark']
+  .menu-container
+  .tiny-tree-node:has(.custom-menu-node.is-active-parent)
+  > .tiny-tree-node__content {
+  /* background-color: rgba(0, 129, 255, 0.25) !important; */
+}
+
+.menu-container .tiny-tree-node.is-current > .tiny-tree-node__content:before {
+  display: none !important;
+}
+
+.menu-container .tiny-tree-node__expand-icon {
+  color: #ffffff !important;
+  opacity: 0.85;
+  transition: transform 0.3s;
+}
+
+.menu-container .tiny-tree-node__expand-icon:hover {
+  opacity: 1;
+}
+
+/* 未展开状态 - 箭头向下（从向右旋转90度变为向下） */
+.menu-container
+  .tiny-tree-node:not(.is-expanded)
+  > .tiny-tree-node__content
+  .tiny-tree-node__expand-icon {
+  transform: rotate(90deg);
+}
+
+/* 展开状态 - 箭头向上（从向右旋转-90度变为向上） */
+.menu-container
+  .tiny-tree-node.is-expanded
+  > .tiny-tree-node__content
+  .tiny-tree-node__expand-icon {
+  transform: rotate(-90deg);
+}
+
+/* 确保图标本身的颜色 */
+.menu-container .tiny-tree-node__expand-icon svg,
+.menu-container .tiny-tree-node__expand-icon path {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Footer Buttons Styling */
+.menu-action-btn {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.menu-action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+/* Toggle button icon styling - force white color */
+.menu-container .toggle-button svg,
+.menu-container .toggle-button svg path {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.menu-container .toggle-button {
+  color: #ffffff !important;
+}
+
+/* Hide line decoration */
+.menu-container .tiny-tree:before,
+.menu-container .tiny-tree-menu:before {
+  display: none !important;
+}
+
+.menu-container .tiny-tree-menu__wrap {
+  border-top: none !important;
+  border-right: none !important;
+}
+
+/* ========== 收起状态样式 ========== */
+
+/* 收起状态下隐藏下拉箭头 */
+.menu-container.is-collapsed .tiny-tree-node__expand-icon,
+.menu-container.is-collapsed .tiny-tree-node__content-right {
+  display: none !important;
+}
+
+/* 收起状态下icon变成24px */
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-icon,
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .boe-icon,
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-root-icon {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+}
+
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-icon svg,
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .boe-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+}
+
+/* 收起状态下菜单节点垂直布局 */
+.menu-container.is-collapsed .custom-menu-node.is-collapsed {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 收起状态下移除icon的margin */
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-icon,
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .boe-icon,
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-root-icon {
+  margin-right: 0 !important;
+  margin-bottom: 4px;
+}
+
+/* 收起状态下文字样式 */
+.menu-container.is-collapsed .collapsed-text {
+  display: none !important;
+}
+
+/* 收起状态下菜单内容居中 */
+.menu-container.is-collapsed .tiny-tree-node__content {
+  justify-content: center !important;
+  height: auto !important;
+  min-height: 56px !important;
+  /* padding: 8px 4px !important; */
+  padding: 8px !important;
+}
+
+/* 收起状态下菜单宽度适配 */
+.menu-container.is-collapsed .tiny-tree-menu {
+  width: 80px !important;
+}
+
+/* 收起状态下tiny-tree-node__content-left padding为0 */
+.menu-container.is-collapsed .tiny-tree-node__content-left {
+  padding-left: 0 !important;
+  padding: 0 !important;
+  justify-content: center;
+}
+
+/* 收起状态下title宽度 */
+.menu-container.is-collapsed .tiny-tree-node__content-left .tree-node-body {
+  justify-content: center !important;
+}
+
+.menu-container.is-collapsed .tiny-tree-node__content-left .tree-node-name {
+  width: 100% !important;
+}
+
+/* 收起状态下隐藏子菜单层级 */
+.menu-container.is-collapsed .tiny-tree-node__children {
+  display: none !important;
+}
+
+/* 二级菜单收起时，将当前二级路由的选中态映射到所属一级菜单 */
+.menu-container .tiny-tree-node.is-current.is-root:not(.is-expanded) > .tiny-tree-node__content,
+.menu-container
+  .tiny-tree-node.is-root:not(.is-expanded):has(> .tiny-tree-node__content .custom-menu-node.is-active-parent)
+  > .tiny-tree-node__content {
+  background-color: rgba(0, 129, 255, 0.56) !important;
+  border-radius: 4px;
+  color: #ffffff !important;
+}
+
+/* ========== Dropdown 子菜单样式 ========== */
+.menu-submenu-dropdown {
+  margin-left: 4px !important;
+  margin-top: -8px !important;
+}
+
+.menu-submenu-dropdown.tiny-dropdown-menu {
+  background-color: #ffffff !important;
+  --tv-DropdownMenu-bg-color: #ffffff;
+  border-radius: 8px !important;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15) !important;
+  padding: 8px 0 !important;
+  min-width: 160px !important;
+}
+
+.menu-submenu-dropdown .tiny-dropdown-item {
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  background: none;
+  color: #303133;
+  margin: 0 8px 4px 8px !important;
+  border-radius: 4px !important;
+  color: #303133;
+  font-weight: 400;
+  font-size: 14px;
+  height: 40px;
+  padding: 0 28px;
+}
+.menu-submenu-dropdown .tiny-dropdown-item:hover,
+.menu-submenu-dropdown .tiny-dropdown-item.is-active {
+  background: #0081ff;
+}
+
+.menu-submenu-dropdown .tiny-dropdown-item:hover .tiny-dropdown-item__content,
+.menu-submenu-dropdown .tiny-dropdown-item.is-active .tiny-dropdown-item__content {
+  color: #ffffff !important;
+}
+
+.menu-container .toggle-button {
+  width: 100%;
+  min-height: 40px;
+  flex: 0 0 40px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+}
+
+.menu-container.is-presentation-hidden .menu-footer {
+  display: none;
+}
+
+/* 深色模式下菜单样式 */
+[theme-mode='dark'] .menu-submenu-dropdown.tiny-dropdown-menu {
+  background-color: #1f1f1f !important;
+  --tv-DropdownMenu-bg-color: #1f1f1f;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+[theme-mode='dark'] .menu-submenu-dropdown .tiny-dropdown-item {
+  color: #e5e5e5 !important;
+}
+
+[theme-mode='dark'] .menu-submenu-dropdown .tiny-dropdown-item:hover,
+[theme-mode='dark'] .menu-submenu-dropdown .tiny-dropdown-item.is-active {
+  background: #0081ff;
+}
+
+[theme-mode='dark'] .menu-submenu-dropdown .tiny-dropdown-item:hover .tiny-dropdown-item__content,
+[theme-mode='dark']
+  .menu-submenu-dropdown
+  .tiny-dropdown-item.is-active
+  .tiny-dropdown-item__content {
+  color: #ffffff !important;
+}
+
+/*菜单 收起状态下文案图表对不齐*/
+.tiny-tree-menu .tiny-tree .tiny-tree-node .tiny-tree-node__content .tree-node {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.tiny-tree-menu .tiny-tree .tiny-tree-node .tiny-tree-node__content .tree-node .tiny-dropdown {
+  width: 100%;
+}
+.tiny-tree-menu
+  .tiny-tree
+  .tiny-tree-node
+  .tiny-tree-node__content
+  .tree-node
+  .tiny-dropdown
+  .tiny-dropdown__title {
+  min-width: 48px;
+}
+
+/* 自定义菜单 */
+.tiny-tree-menu.custom-menu {
+  position: relative;
+}
+.tiny-tree-menu.custom-menu::after {
+  content: ' ';
+  width: calc(100% - 16px);
+  height: 1px;
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 二级菜单展开时，保留当前分组的整体深色背景，一级菜单行本身保持透明 */
+.menu-container
+  .tiny-tree-node.is-expanded.is-root:has(> .tiny-tree-node__children .tiny-tree-node.is-current) {
+  background: rgba(0, 84, 166, 0.72) !important;
+}
+
+.menu-container
+  .tiny-tree-node.is-expanded.is-root:has(> .tiny-tree-node__children .tiny-tree-node.is-current)
+  > .tiny-tree-node__content {
+  background-color: transparent !important;
+}
+
+[theme-mode='dark']
+  .menu-container
+  .tiny-tree-node.is-expanded.is-root:has(> .tiny-tree-node__children .tiny-tree-node.is-current) {
+  background: rgba(25, 54, 100, 0.78) !important;
+}
+
+/* 与离线预览一致的展开、收起及选中状态 */
+.menu-container .menu-header { flex-basis: 54px; height: 54px; }
+.menu-container .menu-scroll-area { padding: 8px 0; }
+.menu-container .menu-footer { flex: 0 0 72px; }
+.menu-container .toggle-button { display: flex; align-items: center; justify-content: flex-end !important; height: 72px; padding: 0 16px; }
+.menu-container.is-collapsed .toggle-button { justify-content: center !important; padding: 0; }
+.menu-container.is-collapsed .toggle-button img { transform: scaleX(-1); }
+.menu-container.is-collapsed .tiny-dropdown__trigger > .tiny-svg,
+.menu-container.is-collapsed .tiny-dropdown__trigger > svg,
+.menu-container.is-collapsed .tiny-dropdown__suffix-inner { display: none !important; }
+.menu-container.is-collapsed .tiny-dropdown__trigger {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+}
+.menu-container.is-collapsed .tiny-dropdown__title {
+  width: 100% !important;
+}
+.menu-container.is-collapsed .custom-menu-node.is-collapsed .menu-root-icon {
+  flex-basis: 24px !important;
+}
+.menu-container.is-collapsed .collapsed-text { display: block !important; width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; line-height: 16px; }
+.menu-container.is-collapsed .tiny-tree-node__content { height: 60px !important; margin: 4px 0 8px; padding: 6px 0 !important; border-radius: 0; }
+.menu-container.is-collapsed .tiny-tree-node.is-current.is-root > .tiny-tree-node__content,
+.menu-container.is-collapsed .tiny-tree-node.is-root:has(> .tiny-tree-node__content .custom-menu-node.is-active-parent) > .tiny-tree-node__content { background: #0054a6 !important; border-radius: 0; }
+.menu-container.is-collapsed .custom-menu-node.is-active-parent { font-weight: 700; }
+.menu-submenu-dropdown .tiny-dropdown-item:hover, .menu-submenu-dropdown .tiny-dropdown-item.is-active { background: #e6f4ff; }
+.menu-submenu-dropdown .tiny-dropdown-item:hover .tiny-dropdown-item__content, .menu-submenu-dropdown .tiny-dropdown-item.is-active .tiny-dropdown-item__content { color: #0081ff !important; }

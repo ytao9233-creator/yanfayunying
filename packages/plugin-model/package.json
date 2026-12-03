@@ -1,0 +1,68 @@
+{
+  "name": "@boe/plugin-model",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./runtime": {
+      "import": "./dist/runtime.js",
+      "types": "./dist/runtime.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-model"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "both",
+    "runtime": true,
+    "exports": [
+      "useModel",
+      "useStore",
+      "registerModel",
+      "registerModels",
+      "getModel",
+      "getAllModels"
+    ]
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/compiler": "workspace:*",
+    "@boe/plugin-request": "workspace:*",
+    "@boe/plugin-router": "workspace:*",
+    "@boe/runtime": "workspace:*",
+    "fast-glob": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "catalog:",
+    "@opentiny/vue": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@boe/cli": "workspace:*",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

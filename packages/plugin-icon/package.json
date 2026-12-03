@@ -1,0 +1,61 @@
+{
+  "name": "@boe/plugin-icon",
+  "version": "0.3.2",
+  "description": "BoE plugin for optimizing and generating icons",
+  "main": "dist/index.mjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.mts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.mjs",
+      "types": "./dist/plugin.d.mts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-icon"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "both",
+    "runtime": true,
+    "runtimeImport": "virtual:boe-icon/runtime",
+    "exports": [
+      "AIcon",
+      "setIconRegistry"
+    ]
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/compiler": "workspace:*",
+    "@boe/runtime": "workspace:*",
+    "fast-glob": "catalog:",
+    "fs-extra": "catalog:",
+    "svgo": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "catalog:",
+    "@opentiny/vue-icon": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@types/node": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

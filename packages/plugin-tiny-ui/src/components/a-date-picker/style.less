@@ -1,0 +1,40 @@
+.tiny-date-table {
+  font-size: 12px;
+}
+.tiny-picker-panel,
+.tiny-date-picker__panel,
+.tiny-date-range-picker {
+  color: var(--color-text-primary);
+  border: 1px solid var(--border-color-light);
+  box-shadow: var(--box-shadow-medium);
+  background: var(--dropdown-menu-bg-color);
+  border-radius: var(--border-radius-base);
+}
+.tiny-date-table td.in-range div {
+  background-color: var(--datepicker-inrange-background-color);
+}
+
+.tiny-date-table td.end-date span,
+.tiny-date-table td.start-date span {
+  background-color: var(--color-primary-hue-6);
+  border: 1px solid var(--color-primary-hue-6);
+  color: #fff;
+}
+.tiny-date-table td.available:not(.today):hover span {
+  color: var(--color-primary-hue-6);
+  border: 1px solid var(--color-primary-hue-6);
+}
+
+.tiny-date-table td.available:not(.today):hover span {
+  background: none !important;
+}
+
+[theme-mode='dark'] .tiny-picker-panel,
+[theme-mode='dark'] .tiny-date-picker__panel,
+[theme-mode='dark'] .tiny-date-range-picker {
+  color: var(--color-text-primary);
+  border: 1px solid var(--border-color-light);
+  box-shadow: var(--box-shadow-medium);
+  background: var(--dropdown-menu-bg-color);
+  border-radius: var(--border-radius-base);
+}
