@@ -148,7 +148,7 @@ function submit() {
 
 <style scoped>
 .dist-dialog { max-height: 90vh; width: min(720px, 100%); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-.dist-dialog > header { padding: 18px 24px 14px; border-bottom: 1px solid var(--divider-hue-2, #e1e4eb); }
+.dist-dialog > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 24px 14px; border-bottom: 1px solid var(--divider-hue-2, #e1e4eb); }
 .dist-sub { margin: 4px 0 0; font-size: 12px; font-weight: 400; color: var(--text-hue-3, #909399); }
 .close { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: #909399; }
 
@@ -163,7 +163,7 @@ function submit() {
 
 .dist-rows { display: flex; flex-direction: column; gap: 10px; }
 .dist-row-head { display: flex; align-items: baseline; gap: 12px; }
-.dist-row { display: grid; grid-template-columns: 1fr 1.2fr 32px; align-items: end; gap: 10px; padding: 10px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); }
+.dist-row { display: grid; grid-template-columns: 1fr 1fr 32px; align-items: end; gap: 10px; padding: 10px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); }
 .dist-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-hue-2, #606266); }
 .dist-del { width: 32px; height: 32px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-3, #909399); font-size: 16px; line-height: 1; cursor: pointer; }
 .dist-del:hover { border-color: #e6412e; color: #e6412e; }

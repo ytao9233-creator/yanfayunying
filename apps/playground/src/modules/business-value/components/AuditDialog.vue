@@ -190,7 +190,7 @@ function submit() {
         </template>
 
         <!-- 意见 / 留言 -->
-        <label class="audit-field">
+        <label class="audit-field" :class="{ 'is-required': result === 'reject' && (mode === 'audit' || mode === 'batch') }">
           <span>{{ mode === 'cosign' ? '留言' : mode === 'cosign-review' ? '会签意见' : '审核意见' }}</span>
           <textarea
             v-model="remark"
@@ -232,7 +232,7 @@ function submit() {
 
 <style scoped>
 .audit-dialog { max-height: 90vh; width: min(720px, 100%); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-.audit-dialog > header { padding: 18px 24px 14px; border-bottom: 1px solid var(--divider-hue-2, #e1e4eb); }
+.audit-dialog > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 24px 14px; border-bottom: 1px solid var(--divider-hue-2, #e1e4eb); }
 .audit-sub { margin: 4px 0 0; font-size: 12px; font-weight: 400; color: var(--text-hue-3, #909399); }
 .close { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: #909399; }
 

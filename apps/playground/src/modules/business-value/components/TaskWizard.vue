@@ -319,11 +319,11 @@ function exportPreview() {
           </label>
           <label class="sf sf-range">
             <span>立项时间</span>
-            <span class="range"><input v-model="scopeFilter.startFrom" type="date" /><i>–</i><input v-model="scopeFilter.startTo" type="date" /></span>
+            <span class="range"><input v-model="scopeFilter.startFrom" type="date" aria-label="立项开始日期" /><i>→</i><input v-model="scopeFilter.startTo" type="date" aria-label="立项结束日期" /></span>
           </label>
           <label class="sf sf-range">
             <span>结项时间</span>
-            <span class="range"><input v-model="scopeFilter.endFrom" type="date" /><i>–</i><input v-model="scopeFilter.endTo" type="date" /></span>
+            <span class="range"><input v-model="scopeFilter.endFrom" type="date" aria-label="结项开始日期" /><i>→</i><input v-model="scopeFilter.endTo" type="date" aria-label="结项结束日期" /></span>
           </label>
           <div class="sf-actions">
             <button type="button" class="normal" @click="Object.assign(scopeFilter, { direction: '全部', detail: '全部', field: '全部', lifecycle: '全部', keyword: '', startFrom: '', startTo: '', endFrom: '', endTo: '' })">重置</button>
@@ -478,13 +478,45 @@ function exportPreview() {
 .sec-pill.on { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .08); color: var(--color-primary-hue-6, #0081ff); font-weight: 500; }
 .sec-pill span { font-size: 12px; }
 
-/* 收集范围：筛选 + 穿梭框 */
-.scope-filter { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 12px; padding: 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); }
-.sf { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-hue-2, #606266); }
+/* 收集范围：筛选 + 穿梭框
+ * 固定 5 列等宽（不是 auto-fill）：列宽由容器宽度取整决定时，同样宽度的字段会差几像素，
+ * 排在一起就是「长短不一」。7 个字段刚好两行铺满 —— 第 1 行 5 个单值控件，
+ * 第 2 行两个日期区间各占 2 列 + 重置占最后 1 列右对齐，行尾不留空洞。 */
+.scope-filter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--divider-hue-2, #e1e4eb);
+  border-radius: 6px;
+  background: var(--bg-hue-1, #fcfcfc);
+}
+.sf { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--text-hue-2, #606266); }
+/* 标签统一 18px 行高：字段名长短不一时，下面控件顶边才对得齐 */
+.sf > span:first-child { display: block; line-height: 18px; }
 .sf-range { grid-column: span 2; }
-.range { display: flex; align-items: center; gap: 6px; }
-.range i { color: var(--text-hue-3, #909399); font-style: normal; }
-.sf-actions { display: flex; align-items: flex-end; }
+.sf-actions { display: flex; align-items: flex-end; justify-content: flex-end; }
+
+/* 日期区间：一个外框包住两个日期，和单值控件同高同宽，不是两个独立输入框拼起来 */
+.range {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--input-border-hue-1, #d7dae0);
+  border-radius: 4px;
+  background: var(--input-bg-hue-1, #fff);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.range:hover { border-color: var(--color-primary-hue-4, #5caeff); }
+.range:focus-within { border-color: var(--color-primary-hue-6, #0081ff); box-shadow: 0 0 0 2px var(--input-focus-shadow-color, #e6f2ff); }
+/* 内部两个日期不画自己的边框，视觉上属于同一个控件 */
+.range input { flex: 1 1 0; min-width: 0; height: 30px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 13px; }
+.range input:hover, .range input:focus { border: 0; box-shadow: none; outline: none; }
+.range input::-webkit-calendar-picker-indicator { margin: 0; opacity: .55; cursor: pointer; }
+.range i { flex: none; padding: 0 5px; color: var(--text-hue-3, #909399); font-style: normal; font-size: 12px; }
 
 .transfer { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 44px 1fr; gap: 12px; min-height: 220px; }
 .tp { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; overflow: hidden; }
@@ -539,10 +571,15 @@ function exportPreview() {
 .confirm-card footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
 
 .empty { text-align: center; padding: 32px; color: var(--text-hue-3, #909399); }
+/* 弹窗本身最宽 1080，屏幕窄下来时 5 列会挤，退成 2 列让字段名和控件都有呼吸空间，
+ * 日期区间和重置各占满一行。 */
+@media (max-width: 900px) {
+  .scope-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sf-range, .sf-actions { grid-column: span 2; }
+}
 @media (max-width: 820px) {
   .grid-2 { grid-template-columns: 1fr; }
   .transfer { grid-template-columns: 1fr; }
   .transfer-mid { flex-direction: row; }
-  .sf-range { grid-column: span 1; }
 }
 </style>
