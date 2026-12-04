@@ -30,7 +30,7 @@
             :aria-label="isCollapsed ? label : undefined"
           >
             <img
-              v-if="data.path === '/center-weekly-report-2/business-value'"
+              v-if="isBusinessValueNode(data)"
               :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
               class="menu-icon mr-4 align-middle"
               alt=""
@@ -96,7 +96,7 @@
           :aria-label="isCollapsed ? label : undefined"
         >
           <img
-            v-if="data.path === '/center-weekly-report-2/business-value'"
+            v-if="isBusinessValueNode(data)"
             :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
             class="menu-icon mr-4 align-middle"
             alt=""
@@ -187,6 +187,13 @@ const ROOT_MENU_ICONS: Record<string, any> = {
   '/dashboard': IconStatistics(),
   '/setting': ConfigIcon,
 }
+
+/**
+ * 业务价值用的是自定义 svg 图标，不跟着 ROOT_MENU_ICONS 走。
+ * 这条菜单改成一级分组后 path 变成了 /business-value，老 path 一并兼容。
+ */
+const BUSINESS_VALUE_PATHS = new Set(['/business-value', '/center-weekly-report-2/business-value'])
+const isBusinessValueNode = (data: any) => Boolean(data?.path) && BUSINESS_VALUE_PATHS.has(data.path)
 
 const getRootMenuIcon = (data: any) =>
   data?.path && ROOT_MENU_ICONS[data.path] ? ROOT_MENU_ICONS[data.path] : null
@@ -416,6 +423,26 @@ watch(
     })
   },
   { immediate: true }
+)
+
+/**
+ * 菜单是异步加载的：路由监听在 immediate 时树还没渲染，expandNodeByKey 会空跑，
+ * 导致刷新后落在某个二级页时，它所属的一级分组是收起的、看不到当前选中项。
+ * 这里在菜单数据到位后再补一次展开。
+ */
+watch(
+  () => props.menuData,
+  (menuData) => {
+    if (!menuData?.length) return
+    const parentPath = findParentPath(menuData, currentPath.value)
+    if (!parentPath) return
+    if (!initialExpandedKeys.value.includes(parentPath)) {
+      initialExpandedKeys.value = [...initialExpandedKeys.value, parentPath]
+    }
+    // 树在拿到 data 后还会重建一次，必须等它建完再展开
+    nextTick(() => setTimeout(() => expandNodeByKey(parentPath), 0))
+  },
+  { immediate: true, deep: false }
 )
 
 watch(isCollapsed, (collapsed) => {
