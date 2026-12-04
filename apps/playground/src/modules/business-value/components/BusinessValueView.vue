@@ -188,6 +188,26 @@ const current = computed(() => modules[props.section] || ValueDashboard)
 .value-page input[type='number']::-webkit-inner-spin-button,
 .value-page input[type='number']::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .value-page input[type='number'] { appearance: textfield; }
+/*
+ * 必填星号：前置 + 标红，全局唯一来源。
+ * 用法：字段容器（label 或带字段名的包装层）加 class="is-required"，文案里不再手写星号。
+ * 之前是各组件各写各的 `<em>*</em>`：星号跟在字段名后面，颜色靠各自的 scoped 样式，
+ * 子组件里拿不到父组件的规则就退化成灰色，同一个弹窗里两种红色并存。
+ * 收到这里以后，位置和颜色由这一条决定，新增必填字段只要加类名。
+ */
+.value-page .is-required > span::before,
+.modal-backdrop .is-required > span::before,
+.personnel-overlay .is-required > span::before {
+  content: '*';
+  margin-right: 4px;
+  /* 13px 的字形星号偏小偏淡，加一档字重让它和标签文字同屏可辨，不影响行高 */
+  font-weight: 600;
+  color: var(--color-danger-hue-7, #bf2d1d);
+}
+/* 兼容 fieldset/legend 这类没有 span 包裹的场景 */
+.value-page .is-required > legend::before,
+.modal-backdrop .is-required > legend::before { content: '*'; margin-right: 4px; font-weight: 600; color: var(--color-danger-hue-7, #bf2d1d); }
+
 .value-page .dashboard-heading h2, .value-page .personnel-header h2 { display:flex; align-items:center; gap:8px; color:var(--text-hue-1,#303133); }
 .value-page .dashboard-heading h2::before, .value-page .personnel-header h2::before { content:''; display:block; width:4px; height:18px; background:var(--color-primary-hue-6,#0081ff); }
 .value-page .panel-heading h3, .value-page .value-management h3 { color:var(--text-hue-1,#303133); }

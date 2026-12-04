@@ -64,7 +64,7 @@ function remove() {
             <label><span>AI+方向</span><select v-model="form.direction"><option v-for="option in directionOptions" :key="option" :value="option">{{ option }}</option></select></label>
             <label><span>AI+细分方向</span><select v-model="form.subdivision"><option v-for="option in subdivisionOptions" :key="option" :value="option">{{ option }}</option></select></label>
             <label><span>业务领域</span><select v-model="form.domain"><option v-for="option in domainOptions" :key="option" :value="option">{{ option }}</option></select></label>
-            <label><span>接口人 <b>*</b></span><select v-model="form.contact"><option disabled value="">请选择接口人</option><option v-for="option in contactOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <label class="is-required"><span>接口人</span><select v-model="form.contact"><option disabled value="">请选择接口人</option><option v-for="option in contactOptions" :key="option" :value="option">{{ option }}</option></select></label>
             <p v-if="error" class="personnel-error" role="alert">{{ error }}</p>
             <footer><button type="button" class="personnel-secondary" @click="dialogOpen = false">取消</button><button type="submit" class="personnel-primary">保存</button></footer>
           </form>
@@ -145,7 +145,7 @@ button { cursor:pointer; font:inherit; }
 .personnel-dialog form { padding:20px 24px; }
 .personnel-dialog label { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; margin-bottom:16px; }
 .personnel-dialog label > span { text-align:right; }
-.personnel-dialog label b { color:var(--color-danger-hue-7,#bf2d1d); }
+
 .personnel-dialog select { width:100%; height:34px; padding:0 10px; background:var(--bg-hue-1,#fcfcfc); color:inherit; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:var(--border-radius-base,4px); }
 .personnel-dialog select:focus { outline:1px solid var(--color-primary-hue-6,#0081ff); outline-offset:0; border-color:var(--color-primary-hue-6,#0081ff); }
 .personnel-dialog footer { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }

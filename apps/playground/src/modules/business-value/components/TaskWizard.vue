@@ -243,27 +243,27 @@ function exportPreview() {
 
       <!-- 第 1 步：基本信息 -->
       <div v-if="step === 1" class="wiz-body">
-        <label class="field">
-          <span>任务名称 <em>*</em></span>
+        <label class="field is-required">
+          <span>任务名称</span>
           <input v-model="form.name" placeholder="如：2026 年 Q4 业务价值专项收集" />
         </label>
         <div class="grid-2">
-          <label class="field">
-            <span>填报周期 · 年份 <em>*</em></span>
+          <label class="field is-required">
+            <span>填报周期 · 年份</span>
             <select v-model="form.year">
               <option v-for="y in ['2024', '2025', '2026', '2027', '2028']" :key="y" :value="y">{{ y }} 年</option>
             </select>
           </label>
-          <label class="field">
-            <span>填报周期 · 季度 <em>*</em></span>
+          <label class="field is-required">
+            <span>填报周期 · 季度</span>
             <select v-model="form.quarter">
               <option v-for="q in ['Q1', 'Q2', 'Q3', 'Q4']" :key="q" :value="q">{{ q }}</option>
             </select>
           </label>
         </div>
         <div class="grid-2">
-          <label class="field">
-            <span>填报开始时间 <em>*</em></span>
+          <label class="field is-required">
+            <span>填报开始时间</span>
             <input v-model="form.start" type="date" />
           </label>
           <label class="field">
@@ -271,8 +271,8 @@ function exportPreview() {
             <input v-model="form.end" type="date" />
           </label>
         </div>
-        <div class="field">
-          <span>填写内容设置 <em>*</em></span>
+        <div class="field is-required">
+          <span>填写内容设置</span>
           <div class="sec-row">
             <button
               v-for="c in categories"

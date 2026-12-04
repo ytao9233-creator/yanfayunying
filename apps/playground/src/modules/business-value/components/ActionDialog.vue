@@ -173,8 +173,8 @@ function submit() {
 
         <!-- 指派：负责人单选 + 协同人 -->
         <template v-if="mode === 'assign'">
-          <label class="act-field">
-            <span>任务负责人 <em>*</em></span>
+          <label class="act-field is-required">
+            <span>任务负责人</span>
             <select :value="picked[0] || ''" @change="picked = [($event.target as HTMLSelectElement).value, ...picked.slice(1)].filter(Boolean)">
               <option value="">请选择负责人</option>
               <option v-for="person in people" :key="person" :value="person">{{ person }}（{{ deptOf(person) }}）</option>
@@ -208,8 +208,8 @@ function submit() {
 
         <!-- 知会：多人 -->
         <template v-else-if="mode === 'notify'">
-          <div class="act-field">
-            <span>知会人 <em>*</em></span>
+          <div class="act-field is-required">
+            <span>知会人</span>
             <div class="ms">
               <button type="button" class="ms-trigger" :aria-expanded="pickerOpen" @click="pickerOpen = !pickerOpen">
                 <span :class="picked.length ? 'ms-value' : 'ms-ph'">{{ picked.length ? picked.join('、') : '请选择知会人，可多选' }}</span>
@@ -314,11 +314,8 @@ function submit() {
         </template>
 
         <!-- 说明 -->
-        <label class="act-field">
-          <span>
-            {{ mode === 'assign' ? '指派说明' : mode === 'revise' ? '修订原因' : mode === 'urge' ? '催办说明' : mode === 'flow' ? '流程说明' : '说明' }}
-            <em v-if="mode === 'assign' || mode === 'revise'">*</em>
-          </span>
+        <label class="act-field" :class="{ 'is-required': mode === 'assign' || mode === 'revise' }">
+          <span>{{ mode === 'assign' ? '指派说明' : mode === 'revise' ? '修订原因' : mode === 'urge' ? '催办说明' : mode === 'flow' ? '流程说明' : '说明' }}</span>
           <textarea v-model="remark" rows="3" :placeholder="mode === 'revise' ? '说明为什么需要修订，审核人可追溯' : '补充一段说明，会随消息一起发出'"></textarea>
         </label>
 
@@ -348,7 +345,6 @@ function submit() {
 .act-field small { margin-left: 6px; font-weight: 400; color: var(--text-hue-3, #909399); }
 .act-label { font-size: 13px; font-weight: 500; color: var(--text-hue-2, #606266); }
 .hint { margin: 0; font-size: 12px; color: var(--text-hue-3, #909399); }
-em { color: #bf2d1d; font-style: normal; }
 
 .act-block { display: flex; flex-direction: column; gap: 8px; }
 .act-chips { display: flex; flex-wrap: wrap; gap: 6px; }
