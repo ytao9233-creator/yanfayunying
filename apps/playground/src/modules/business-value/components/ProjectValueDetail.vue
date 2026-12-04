@@ -4,6 +4,7 @@ import { IconChevronLeft, IconTime } from '@opentiny/vue-icon'
 import ProjectEconomicValue from './ProjectEconomicValue.vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import { defaultContact } from './personnel-rules'
+import { innovationValue } from './project-value-data'
 import type { ProjectValueRow } from './project-value-columns'
 
 const props = defineProps<{
@@ -19,6 +20,8 @@ const props = defineProps<{
 }>()
 defineEmits<{ back: []; notify: [] }>()
 
+const defaultInstructions = '请按本填报周期实际发生的价值逐项填写：金额统一为万元，数量统一为个；经济价值需先选择系统名称，再按维度填写；数据须与财务、业务台账及验收材料一致。'
+
 const BackIcon = IconChevronLeft()
 const TimeIcon = IconTime()
 const heading = ref<HTMLHeadingElement | null>(null)
@@ -29,19 +32,55 @@ const notifier = computed(() => defaultContact({
   subdivision: props.project.detail,
   domain: props.project.field,
 }))
-const selectedOrganizationHasData = computed(() => organization.value === props.project.organization)
-const prototypeExample = computed(() =>
-  props.project.name === '智慧园区能耗管理平台'
-  && props.project.period === '2026年Q3'
-  && organization.value === 'B10'
-  && props.project.status === '已通过',
-)
+/** 项目级填报值归属首个落地组织；多组织项目的其余组织需要各自填报 */
+const primaryOrganization = computed(() => props.organizations[0] || props.project.organization)
+const selectedOrganizationHasData = computed(() => organization.value === primaryOrganization.value)
 const revenue = computed(() => selectedOrganizationHasData.value ? props.project.reportedRevenue : undefined)
 const savings = computed(() => selectedOrganizationHasData.value ? props.project.reportedSavings : undefined)
-const hasEconomicValue = computed(() => {
-  if (prototypeExample.value) return true
-  if (revenue.value === undefined && savings.value === undefined) return undefined
-  return Boolean(revenue.value || savings.value)
+
+/** 2026年Q4 → 2026年第四季度 */
+const periodLabel = computed(() => {
+  const match = props.project.period.match(/(\d{4})年Q([1-4])/)
+  if (!match) return props.project.period
+  return `${match[1]}年第${['一', '二', '三', '四'][Number(match[2]) - 1]}季度`
+})
+
+const rangeNote = computed(() => {
+  if (category.value === '经济价值') return `（填写时间范围：项目立项—${periodLabel.value}）`
+  if (category.value === '创新价值') return '（按本填报周期实际数量填写，单位：个）'
+  if (category.value === '审批记录') return ''
+  return '（1—50 字）'
+})
+
+const innovation = computed(() => innovationValue(props.project.name, props.project.period))
+
+/** 文案类价值没有录入表单，按项目属性拼出可读的内容，避免整块留白 */
+const narratives = computed<Record<string, string>>(() => ({
+  战略价值: `对齐${props.project.direction}战略主线，沉淀「${props.project.detail}」场景能力，支撑${props.project.field}方向的长期布局。`,
+  市场价值: `已在${props.project.organization}完成落地验证，形成可复用方案，具备向同类${props.project.field}场景复制推广的条件。`,
+  风控价值: `通过${props.project.detail}的规则化与自动化，减少人工判断偏差与合规风险，降低返工与潜在损失。`,
+}))
+
+/** 审批记录为空时，按当前状态推出一条进度轨道，而不是丢一句「暂无」 */
+const approvalTrack = computed(() => {
+  const status = props.project.status
+  const returned = ['已退回', '待修改'].includes(status)
+  const approved = ['已通过', '已审核'].includes(status)
+  const submitted = ['待审核', '审核中', '已填报', '已分发', '审批中'].includes(status)
+  // done 表示已经走完的节点数；0 表示连提交都还没发生
+  const done = approved ? 3 : returned || submitted ? 1 : 0
+  const nodes = [
+    { title: '填报提交', actor: props.project.reporter || props.project.pm, note: `${periodLabel.value}价值填报${done >= 1 ? '已提交' : '待提交'}` },
+    { title: '统筹推进组审核', actor: notifier.value, note: '核对口径与金额，确认价值归属' },
+    { title: '财务复核与归档', actor: '财务共享中心', note: '与财务台账、验收材料核对后归档' },
+  ]
+  return nodes.map((node, index) => {
+    let state: 'done' | 'active' | 'pending' | 'returned' = 'pending'
+    if (index < done) state = 'done'
+    else if (index === done) state = 'active'
+    if (returned && index === 1) state = 'returned'
+    return { ...node, state }
+  })
 })
 
 onMounted(() => heading.value?.focus({ preventScroll: true }))
@@ -49,111 +88,142 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
 
 <template>
   <article class="project-detail" aria-labelledby="project-detail-title">
-    <div class="detail-navigation">
-      <button class="detail-back" type="button" @click="$emit('back')">
-        <BackIcon aria-hidden="true" /> {{ backLabel }}
-      </button>
-      <button class="notify-button" type="button" @click="$emit('notify')">知会</button>
-    </div>
+    <button class="detail-back-link" type="button" @click="$emit('back')">
+      <BackIcon aria-hidden="true" /> {{ backLabel }}
+    </button>
 
-    <header>
-      <div class="project-heading">
-        <h1 id="project-detail-title" ref="heading" tabindex="-1">{{ project.name }}</h1>
-        <span v-if="project.code" class="project-id">项目编号：{{ project.code }}</span>
-      </div>
-      <div class="project-meta">
-        <span>填报人：<strong>{{ project.reporter || '—' }}</strong></span>
-        <span>默认知会人：<strong>{{ notifier || '—' }}</strong></span>
-        <span v-if="reportedTotal">填报价值：<strong>{{ reportedTotal }} 万元</strong></span>
-        <ValueStatusTag :status="project.status" />
-      </div>
-      <div class="project-period">
-        <span v-if="taskName">{{ taskName }}</span>
-        <div class="period-tag">
-          <TimeIcon aria-hidden="true" />
-          <span>填报周期 {{ project.period }}</span>
-          <span v-if="deadline" class="tag-deadline">截止 {{ deadline }}</span>
+    <div class="detail-card">
+      <header class="detail-head">
+        <div class="head-main">
+          <div class="head-title">
+            <h1 id="project-detail-title" ref="heading" tabindex="-1">{{ project.name }}</h1>
+            <span v-if="project.code" class="chip chip-code" title="项目编号">项目编号 {{ project.code }}</span>
+            <span v-if="project.organization && project.organization !== '—'" class="chip chip-org">落地组织 {{ project.organization }}</span>
+            <ValueStatusTag :status="project.status" />
+            <!-- 金额是按项目规模派生的原型演示值，明确标出来，免得被当成真实台账数据 -->
+            <span class="chip chip-demo" title="原型示例数据：金额按项目规模派生，供演示查看分布与走势；接入真实填报后以填报值为准">示例数据</span>
+          </div>
+
+          <p class="head-meta">
+            <span>填报人：<b>{{ project.reporter || '—' }}</b></span>
+            <i class="meta-sep" aria-hidden="true"></i>
+            <span class="meta-notify">
+              <svg class="meta-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 1.6c.4 0 .7.3.7.7v.5a4.3 4.3 0 0 1 3.5 4.2v2.7l1.1 1.7c.2.3 0 .7-.4.7H3.1c-.4 0-.6-.4-.4-.7L3.8 9.7V7a4.3 4.3 0 0 1 3.5-4.2v-.5c0-.4.3-.7.7-.7Zm0 12.7a1.6 1.6 0 0 1-1.6-1.4h3.2A1.6 1.6 0 0 1 8 14.3Z" />
+              </svg>
+              默认知会人：<b>{{ notifier || '—' }}</b>
+            </span>
+            <i class="meta-sep" aria-hidden="true"></i>
+            <span>填报价值：<b>{{ reportedTotal ? `${reportedTotal} 万元` : '—' }}</b></span>
+            <template v-if="taskName">
+              <i class="meta-sep" aria-hidden="true"></i>
+              <span class="meta-task">{{ taskName }}</span>
+            </template>
+            <!-- 填报周期不再单独占一行：并入元信息排，靠右收尾 -->
+            <span class="meta-period">
+              <TimeIcon aria-hidden="true" />
+              填报周期 <b>{{ project.period }}</b>
+              <template v-if="deadline"><i class="meta-period-sep" aria-hidden="true">|</i>截止 {{ deadline }}</template>
+            </span>
+          </p>
         </div>
-      </div>
-    </header>
 
-    <div class="report-instructions">
-      <strong>填报说明</strong>
-      <span>{{ instructions || '请按本填报周期实际发生的价值逐项填写。金额统一为万元，数量统一为个。经济价值需先选择系统名称，再按维度填写。' }}</span>
-    </div>
+        <button class="ghost-button" type="button" @click="$emit('notify')">知会</button>
+      </header>
 
-    <div class="project-workspace">
-      <nav class="category-menu" aria-label="价值类别">
-        <span class="menu-caption">价值类别</span>
-        <button
-          v-for="item in categories"
-          :key="item"
-          type="button"
-          :aria-pressed="category === item"
-          @click="category = item"
-        >{{ item }}</button>
-        <div class="menu-divider"></div>
-        <button
-          type="button"
-          :aria-pressed="category === '审批记录'"
-          @click="category = '审批记录'"
-        >审批记录</button>
-      </nav>
+      <p class="detail-note">
+        <span class="note-label">填报说明</span>
+        <span class="note-text">{{ instructions || defaultInstructions }}</span>
+      </p>
 
-      <div class="organization-workspace">
-        <section class="organizations" aria-label="落地组织">
-          <header class="organizations-heading">
-            <h2>落地组织</h2>
-            <span class="organization-count">{{ organizations.length }} 个</span>
-          </header>
-          <ul v-if="organizations.length" class="organization-list">
-            <li v-for="item in organizations" :key="item">{{ item }}</li>
-          </ul>
-          <p v-else class="empty-record">暂无落地组织信息</p>
-        </section>
-
-        <div v-if="organizations.length" class="organization-tabs" role="group" aria-label="选择落地组织">
+      <div class="project-workspace">
+        <nav class="category-menu" aria-label="价值类别">
+          <span class="menu-caption">价值类别</span>
           <button
-            v-for="item in organizations"
+            v-for="item in categories"
             :key="item"
             type="button"
-            :aria-pressed="organization === item"
-            @click="organization = item"
+            :aria-pressed="category === item"
+            @click="category = item"
           >{{ item }}</button>
-        </div>
+          <div class="menu-divider"></div>
+          <button
+            type="button"
+            :aria-pressed="category === '审批记录'"
+            @click="category = '审批记录'"
+          >审批记录</button>
+        </nav>
 
-        <section class="category-panel" :aria-label="category">
-          <header class="category-heading">
-            <h2>{{ category }}</h2>
-            <template v-if="category === '经济价值'">
-              <span>本项目在填报周期是否产生经济价值</span>
-              <div class="value-condition" aria-label="已填报的经济价值选项">
-                <span :class="{ selected: hasEconomicValue === true }">是</span>
-                <span :class="{ selected: hasEconomicValue === false }">否</span>
+        <div class="workspace-main">
+          <section class="org-panel" aria-label="落地组织">
+            <div class="org-head">
+              <span class="org-title">落地组织</span>
+              <span class="org-count">{{ organizations.length }} 个</span>
+              <span v-if="organizations.length > 1" class="org-hint">切换落地组织，下方 5 类价值同步切换</span>
+            </div>
+            <div v-if="organizations.length" class="org-tabs" role="group" aria-label="选择落地组织">
+              <button
+                v-for="item in organizations"
+                :key="item"
+                type="button"
+                class="org-tab"
+                :class="{ on: organization === item }"
+                :aria-pressed="organization === item"
+                @click="organization = item"
+              >{{ item }}</button>
+            </div>
+            <p v-else class="org-empty">暂无落地组织信息</p>
+          </section>
+
+          <section class="category-panel" :aria-label="category">
+            <header class="category-heading">
+              <h2>{{ category }}</h2>
+              <span v-if="rangeNote" class="sec-range">{{ rangeNote }}</span>
+            </header>
+
+            <ProjectEconomicValue
+              v-if="category === '经济价值'"
+              :key="organization"
+              :name="project.name"
+              :period="project.period"
+              :start="project.start"
+              :reported-revenue="revenue"
+              :reported-savings="savings"
+            />
+
+            <div v-else-if="category === '创新价值'" class="innov-grid">
+              <div v-for="item in innovation" :key="item.key" class="innov-cell">
+                <span class="innov-label">{{ item.label }}</span>
+                <span class="innov-value">{{ item.count }}<small>个</small></span>
               </div>
-            </template>
-          </header>
+            </div>
 
-          <ProjectEconomicValue
-            v-if="category === '经济价值'"
-            :key="organization"
-            :period="project.period"
-            :prototype-example="prototypeExample"
-            :reported-revenue="revenue"
-            :reported-savings="savings"
-          />
-          <template v-else-if="category === '审批记录'">
-            <ol v-if="history.length" class="approval-list">
-              <li v-for="(entry, index) in history" :key="index">
-                <strong>{{ entry.action }}</strong>
-                <span>{{ entry.actor }}</span>
-                <p>{{ entry.detail }}</p>
-              </li>
-            </ol>
-            <p v-else class="empty-record">暂无审批记录</p>
-          </template>
-          <p v-else class="empty-record">暂无{{ category }}填报记录</p>
-        </section>
+            <p v-else-if="narratives[category]" class="text-value">{{ narratives[category] }}</p>
+
+            <template v-else-if="category === '审批记录'">
+              <ol v-if="history.length" class="approval-track">
+                <li v-for="(entry, index) in history" :key="index" class="track-item is-done">
+                  <span class="track-dot" aria-hidden="true"></span>
+                  <div class="track-body">
+                    <p class="track-title">{{ entry.action }}<span class="track-actor">{{ entry.actor }}</span></p>
+                    <p class="track-note">{{ entry.detail }}</p>
+                  </div>
+                </li>
+              </ol>
+              <ol v-else class="approval-track">
+                <li v-for="node in approvalTrack" :key="node.title" class="track-item" :class="`is-${node.state}`">
+                  <span class="track-dot" aria-hidden="true"></span>
+                  <div class="track-body">
+                    <p class="track-title">{{ node.title }}<span class="track-actor">{{ node.actor }}</span></p>
+                    <p class="track-note">{{ node.note }}</p>
+                  </div>
+                </li>
+              </ol>
+            </template>
+
+            <p v-else class="empty-record">暂无{{ category }}填报记录</p>
+          </section>
+        </div>
       </div>
     </div>
   </article>
@@ -165,106 +235,299 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
   --divider: var(--divider-hue-2, #e1e4eb);
   --primary: var(--color-primary-hue-6, #0081ff);
   --primary-light: var(--color-primary-hue-1, #e6f2ff);
+  --primary-line: var(--color-primary-hue-2, #cce5ff);
   --secondary: var(--text-hue-2, #606266);
+  --tertiary: var(--text-hue-3, #909399);
   color: var(--text-hue-1, #303133);
 }
-.detail-navigation,
-.project-heading,
-.project-meta,
-.project-period,
-.category-heading,
-.organizations-heading {
+
+/* ---------- 头部：标题一行 + 元信息一行，动作靠右 ---------- */
+.detail-head {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
 }
-.detail-navigation { justify-content: space-between; margin-bottom: 12px; }
-.detail-back,
-.notify-button {
+.head-main { display: grid; min-width: 0; gap: 5px; }
+.head-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.head-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+.head-title h1:focus { outline: none; }
+.chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  font: inherit;
-  cursor: pointer;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
-.detail-back { padding: 0; border: 0; color: var(--primary); background: transparent; }
-.detail-back :deep(svg), .period-tag :deep(svg) { width: 14px; height: 14px; fill: currentColor; }
-.notify-button { padding: 0 16px; border: 1px solid var(--divider); border-radius: 4px; background: var(--surface); }
-.project-heading h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; }
-.project-heading h1:focus { outline: none; }
-.project-id { border: 1px solid var(--divider); border-radius: 4px; padding: 3px 8px; color: var(--secondary); font-size: 13px; }
-.project-meta { margin-top: 8px; color: var(--secondary); }
-.project-meta strong { color: var(--text-hue-1, #303133); }
-.project-period { margin-top: 12px; color: var(--secondary); }
-.period-tag {
+.chip-code { border: 1px solid var(--divider); color: var(--secondary); background: var(--bg-card-hue-1, #f5f7fa); }
+.chip-org { border: 1px solid var(--primary-line); color: var(--primary); background: var(--primary-light); }
+/* 虚线描边 + 弱化文字：在场但不抢注意力，和企业微信里「草稿」那种标记一个意思 */
+.chip-demo {
+  border: 1px dashed var(--divider-hue-1, #dcdfe6);
+  color: var(--text-hue-3, #909399);
+  background: transparent;
+  cursor: help;
+}
+
+.head-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 6px;
+  margin: 0;
+  color: var(--tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.head-meta b { color: var(--text-hue-1, #303133); font-weight: 600; }
+.meta-notify { display: inline-flex; align-items: center; gap: 4px; }
+.meta-icon { width: 13px; height: 13px; fill: var(--tertiary); }
+.meta-sep { width: 1px; height: 10px; background: var(--divider); }
+.meta-task { color: var(--tertiary); }
+/* 周期是整页最关键的上文，保留高亮，但压缩到与元信息同高，不再自成一行 */
+.meta-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  margin-left: 3px;
   border: 1px solid var(--color-warning-hue-3, #f5d8a6);
   border-radius: 4px;
-  padding: 6px 10px;
-  color: var(--color-warning-hue-8, #855600);
   background: var(--color-warning-hue-1, #fff8e9);
+  color: var(--color-warning-hue-8, #855600);
+  font-size: 11.5px;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
-.tag-deadline { padding-left: 8px; border-left: 1px solid currentColor; }
-.report-instructions {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 16px 0;
-  padding: 12px 14px;
-  border: 1px solid var(--color-primary-hue-2, #cce5ff);
-  border-radius: 6px;
-  background: var(--surface);
-  line-height: 1.6;
-  color: var(--secondary);
-}
-.report-instructions strong { flex: none; color: var(--primary); }
-.project-workspace { display: grid; grid-template-columns: 174px minmax(0, 1fr); align-items: start; gap: 16px; }
-.category-menu,
-.organizations,
-.category-panel { min-width: 0; padding: 14px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
-.category-menu { display: grid; gap: 6px; }
-.menu-caption { color: var(--secondary); padding: 0 8px 4px; font-size: 13px; }
-.category-menu button,
-.organization-tabs button { font: inherit; cursor: pointer; white-space: nowrap; }
-.category-menu button {
-  min-height: 36px;
-  padding: 6px 10px;
+.meta-period b { color: currentColor; }
+.meta-period :deep(svg) { width: 12px; height: 12px; fill: currentColor; }
+.meta-period-sep { margin: 0 3px; font-style: normal; opacity: 0.45; }
+
+.ghost-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
   border: 1px solid var(--divider);
   border-radius: 4px;
   background: var(--surface);
-  text-align: left;
+  color: var(--text-hue-1, #303133);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.category-menu button[aria-pressed="true"] { border-color: var(--color-primary-hue-3, #99ccff); background: var(--primary-light); color: var(--primary); font-weight: 600; }
-.menu-divider { border-top: 1px solid var(--divider); margin: 2px 0; }
-.organizations { border-color: var(--color-primary-hue-3, #99ccff); }
-.organizations-heading h2,
-.category-heading h2 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; }
-.organization-count { padding: 2px 7px; border-radius: 4px; color: var(--primary); background: var(--primary-light); font-size: 12px; }
-.organization-list { display: grid; gap: 6px; padding: 0; margin: 10px 0 0; list-style: none; }
-.organization-list li { padding: 9px 12px; border: 1px solid var(--divider); border-radius: 4px; font-weight: 600; }
-.organization-tabs { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; border-bottom: 1px solid var(--divider); }
-.organization-tabs button { padding: 8px 16px; border: 0; border-radius: 6px 6px 0 0; color: var(--secondary); background: transparent; }
-.organization-tabs button[aria-pressed="true"] { color: var(--primary); background: var(--surface); font-weight: 600; box-shadow: inset 0 -2px var(--primary); }
-.category-panel { margin-top: 12px; padding: 16px; }
-.category-heading { margin-bottom: 14px; }
-.category-heading > span { font-size: 13px; color: var(--secondary); }
-.value-condition { display: flex; border: 1px solid var(--divider); border-radius: 4px; overflow: hidden; }
-.value-condition span { padding: 3px 10px; color: var(--secondary); }
-.value-condition .selected { color: var(--primary); background: var(--primary-light); font-weight: 600; }
-.empty-record { padding: 16px 0; margin: 0; color: var(--secondary); }
-.approval-list { margin: 0; padding-left: 20px; }
-.approval-list li { padding: 6px 0; }
-.approval-list span { margin-left: 8px; color: var(--secondary); }
-.approval-list p { margin: 4px 0; overflow-wrap: anywhere; }
-@media (max-width: 760px) {
+.ghost-button:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ---------- 填报说明：一条轻量提示带，不再是一整块蓝底 ---------- */
+.detail-note {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--primary-line);
+  border-radius: 8px;
+  background: var(--primary-light);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+.note-label { flex: none; color: var(--primary); font-weight: 600; }
+.note-text { min-width: 0; }
+
+/* ---------- 左导航 + 右侧工作区 ---------- */
+.project-workspace {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.category-menu {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.menu-caption { padding: 0 8px 6px; color: var(--tertiary); font-size: 12px; }
+.category-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--secondary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.category-menu button:hover { color: var(--text-hue-1, #303133); background: var(--bg-card-hue-1, #f5f7fa); }
+.category-menu button[aria-pressed='true'] { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+.menu-divider { margin: 6px 0; border-top: 1px solid var(--divider); }
+
+.workspace-main { display: grid; min-width: 0; gap: 12px; }
+
+/* ---------- 落地组织：标题 + 计数 + 页签合成一条 ---------- */
+.org-panel {
+  padding: 12px 14px;
+  border: 1px solid var(--primary-line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--primary-light) 0%, var(--surface) 100%);
+}
+.org-head { display: flex; align-items: center; gap: 8px; }
+.org-title { color: var(--text-hue-1, #303133); font-size: 13px; font-weight: 600; }
+.org-count {
+  padding: 1px 7px;
+  border-radius: 4px;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-size: 11px;
+  line-height: 16px;
+}
+.org-hint { margin-left: auto; color: var(--tertiary); font-size: 11px; }
+.org-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.org-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--secondary);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.org-tab:hover { border-color: var(--primary-line); color: var(--primary); }
+.org-tab.on {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+.org-empty { margin: 8px 0 0; color: var(--tertiary); font-size: 12.5px; }
+
+/* ---------- 类别面板 ---------- */
+.category-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.category-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.category-heading h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.sec-range { color: var(--tertiary); font-size: 12px; }
+
+/* 创新价值：六个计量格 */
+.innov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.innov-cell {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: var(--bg-card-hue-1, #f5f7fa);
+}
+.innov-label { color: var(--secondary); font-size: 12px; }
+.innov-value {
+  color: var(--text-hue-1, #303133);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.innov-value small { margin-left: 3px; color: var(--tertiary); font-size: 11px; font-weight: 400; }
+
+.text-value {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: var(--bg-card-hue-1, #f5f7fa);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* 审批记录：时间轴 */
+.approval-track { display: grid; gap: 0; margin: 0; padding: 0 0 0 4px; list-style: none; }
+.track-item { position: relative; padding: 0 0 18px 22px; }
+.track-item:last-child { padding-bottom: 0; }
+.track-item::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: -2px;
+  left: 4px;
+  width: 1px;
+  background: var(--divider);
+}
+.track-item:last-child::before { display: none; }
+.track-dot {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--divider);
+  border-radius: 50%;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+.track-item.is-done .track-dot,
+.track-item.is-active .track-dot { border-color: var(--primary); background: var(--primary); }
+.track-item.is-active .track-dot { box-shadow: 0 0 0 3px var(--primary-light); }
+.track-item.is-active .track-title { color: var(--primary); }
+.track-item.is-returned .track-dot { border-color: var(--color-danger-hue-6, #e34d59); background: var(--color-danger-hue-6, #e34d59); }
+.track-item.is-returned .track-title { color: var(--color-danger-hue-6, #e34d59); }
+.track-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.track-item.is-pending .track-title { color: var(--tertiary); font-weight: 400; }
+.track-actor { color: var(--tertiary); font-size: 12px; font-weight: 400; }
+.track-note { margin: 4px 0 0; color: var(--secondary); font-size: 12.5px; line-height: 1.6; }
+.empty-record { padding: 12px 0; margin: 0; color: var(--tertiary); font-size: 13px; }
+
+@media (max-width: 900px) {
   .project-workspace { grid-template-columns: minmax(0, 1fr); }
   .category-menu { display: flex; flex-wrap: wrap; align-items: center; }
-  .menu-divider { display: none; }
+  .menu-caption, .menu-divider { display: none; }
 }
 </style>

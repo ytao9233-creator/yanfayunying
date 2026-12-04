@@ -8,6 +8,8 @@ export type PersonnelRule = {
   contact: string
 }
 
+export const personnelContacts = ['顾清', '何俊', '沈亦然', '林岚', '陈立群', '方雨', '秦朗', '谢云', '王琳', '赵启', '郭敏', '郑楠', '柳岩', '周倩', '宋知远', '韩雪', '陈默', '李蔓', '周颂', '何清', '林一舟', '周远']
+
 export const personnelRules = ref<PersonnelRule[]>([
   { id: 1, direction: 'AI+园区', subdivision: '智慧城市', domain: '智慧城市中心', contact: '顾清' },
   { id: 2, direction: 'AI+制造', subdivision: '智能制造', domain: '智能制造中心', contact: '何俊' },

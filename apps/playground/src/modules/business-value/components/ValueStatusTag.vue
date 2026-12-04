@@ -16,7 +16,7 @@ const tone = computed(() => {
 </template>
 
 <style scoped>
-.value-status-tag { display:inline-flex; align-items:center; justify-content:center; min-height:22px; padding:0 8px; border-radius:4px; font-size:12px; line-height:20px; font-weight:400; white-space:nowrap; box-sizing:border-box; }
+.value-status-tag { display:inline-flex; align-items:center; justify-content:center; min-width:max-content; min-height:22px; padding:0 8px; border-radius:4px; font-size:12px; line-height:20px; font-weight:400; white-space:nowrap; box-sizing:border-box; }
 .value-status-tag--primary { color:#0081ff; background:rgba(0,129,255,.15); }
 .value-status-tag--success { color:#00c25b; background:rgba(33,207,114,.15); }
 .value-status-tag--warning { color:#ffaa00; background:rgba(255,170,0,.15); }

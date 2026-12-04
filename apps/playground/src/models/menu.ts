@@ -35,7 +35,7 @@ const TOP_LEVEL_LABELS: Record<string, string> = {
   'performance-planning': '业绩目标规划',
   'center-weekly-report': '中心周报',
   'center-weekly-report-2': '中心周报 2',
-  'center-weekly-report-2/business-value': '业务价值',
+  'business-value': '业务价值',
   'production-data': '生产数据',
   'performance-compensation': '业绩补偿',
   'data-warehouse': '数据仓库',
@@ -54,7 +54,7 @@ const GROUP_ORDER: string[] = [
   '/performance-planning',
   '/center-weekly-report',
   '/center-weekly-report-2',
-  '/center-weekly-report-2/business-value',
+  '/business-value',
   '/production-data',
   '/performance-compensation',
   '/data-warehouse',
@@ -65,6 +65,11 @@ const GROUP_ORDER: string[] = [
 
 /** 二级菜单顺序按业务流程固定，不依赖路由文件扫描顺序或后端返回顺序。 */
 const CHILD_ORDER: Record<string, string[]> = {
+  '/business-value': [
+    '/business-value/dashboard',
+    '/business-value/management',
+    '/business-value/personnel',
+  ],
   '/production-data': [
     '/production-data/sales-substrate',
     '/production-data/income-substrate',
@@ -225,29 +230,6 @@ function flattenSingleChildGroups(nodes: IMenuNode[]): IMenuNode[] {
   })
 }
 
-function hoistMenuRoutes(nodes: IMenuNode[]): IMenuNode[] {
-  const hoisted: IMenuNode[] = []
-  const hoistedPaths = new Set(['/center-weekly-report-2/business-value'])
-
-  const removeHoisted = (items: IMenuNode[]): IMenuNode[] => items.flatMap((node) => {
-    if (node.path && hoistedPaths.has(node.path)) {
-      const { children: _children, ...leaf } = node
-      hoisted.push(leaf)
-      return []
-    }
-    if (!node.children) return [node]
-
-    const children = removeHoisted(node.children)
-    if (!children.length) {
-      const { children: _children, ...leaf } = node
-      return [leaf]
-    }
-    return [{ ...node, children }]
-  })
-
-  return [...removeHoisted(nodes), ...hoisted]
-}
-
 /**
  * 统一一级菜单名称，保留业务页面的真实名称和原菜单树结构。
  */
@@ -280,7 +262,7 @@ function filterHiddenGroups(nodes: IMenuNode[]): IMenuNode[] {
 
 function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
   return filterHiddenGroups(
-    sortMenuTree(applyTemplateLabels(flattenSingleChildGroups(hoistMenuRoutes(nodes))))
+    sortMenuTree(applyTemplateLabels(flattenSingleChildGroups(nodes)))
   )
 }
 

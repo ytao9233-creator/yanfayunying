@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import { personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
+import { personnelContacts, personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
+import { vStickyShadow } from './sticky-shadow'
 const dialogOpen = ref(false)
 const deleting = ref<Config | null>(null)
 const editingId = ref<number | null>(null)
@@ -10,7 +11,7 @@ const dialogTitle = computed(() => editingId.value === null ? '添加AI+接口�
 const directionOptions = ['全选', 'AI+园区', 'AI+制造', 'AI+交通', 'AI+医疗', 'AI+零售', 'AI+能源', 'AI+供应链', 'AI+金融', 'AI+服务']
 const subdivisionOptions = ['全选', '智慧城市', '智能制造', '智慧交通', '智慧医疗', '智慧零售', '技术平台', '供应链', '金融科技', '企业服务']
 const domainOptions = ['全选', '智慧城市中心', '智能制造中心', '交通业务中心', '医疗业务中心', '零售数字化中心', '技术平台中心', '供应链中心', '金融科技中心', '企业服务中心']
-const contactOptions = ['顾清', '何俊', '沈亦然', '林岚', '陈立群', '方雨', '秦朗', '谢云', '王琳', '赵启', '郭敏', '郑楠', '柳岩', '周倩', '宋知远', '韩雪', '陈默', '李蔓', '周颂', '何清', '林一舟', '周远']
+const contactOptions = personnelContacts
 
 function openEditor(row?: Config) {
   editingId.value = row?.id ?? null
@@ -46,7 +47,7 @@ function remove() {
       <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
     </div>
     <div class="personnel-summary"><strong>{{ rows.length }} 条配置</strong><span>未选择 AI+细分方向或业务领域时，统一按“全选”匹配</span></div>
-    <div class="personnel-table-wrap">
+    <div v-sticky-shadow class="personnel-table-wrap">
       <table class="personnel-table">
         <thead><tr><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>接口人</th><th>操作</th></tr></thead>
         <tbody>
@@ -80,7 +81,7 @@ function remove() {
 </template>
 
 <style scoped>
-.personnel { color: var(--text-hue-1, #303133); font-size: 14px; }
+.personnel { --sticky-shadow: rgba(15,23,42,.10); color: var(--text-hue-1, #303133); font-size: 14px; }
 .personnel-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:24px; }
 h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
 .personnel-header p { margin:0; color:var(--text-hue-2,#606266); line-height:1.6; }
@@ -91,7 +92,44 @@ h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
 .personnel-table th,.personnel-table td { padding:12px 16px; border-bottom:1px solid var(--divider-hue-2,#e1e4eb); }
 .personnel-table th { background:var(--bg-card-hue-1,#f5f7fa); color:var(--text-hue-2,#606266); font-weight:600; }
 .personnel-table tbody tr:last-child td { border-bottom:0; }
-.personnel-table tbody tr:hover { background:var(--color-primary-hue-1,#e6f2ff); }
+.personnel-table tbody tr:hover td { background:var(--color-primary-hue-1,#e6f2ff); }
+/* 首末列固定，中间列横向滚动；用投影区分，不画分隔线
+   （collapse 表格里 box-shadow 画不到单元格外面，只能贴渐变伪元素）
+   默认隐藏，只有真滚到端点之间时才由 v-sticky-shadow 挂上 can-scroll-* 淡入 */
+.personnel-table th:first-child,
+.personnel-table td:first-child { position:sticky; left:0; z-index:2; }
+.personnel-table th:last-child,
+.personnel-table td:last-child { position:sticky; right:0; z-index:2; }
+.personnel-table th:first-child::after,
+.personnel-table td:first-child::after,
+.personnel-table th:last-child::before,
+.personnel-table td:last-child::before {
+  content:''; position:absolute; top:0; bottom:0; width:10px; opacity:0;
+  transition:opacity .15s ease; pointer-events:none;
+}
+.personnel-table th:first-child::after,
+.personnel-table td:first-child::after {
+  left:100%; background:linear-gradient(to right, var(--sticky-shadow, rgba(15,23,42,.10)), transparent);
+}
+.personnel-table th:last-child::before,
+.personnel-table td:last-child::before {
+  right:100%; background:linear-gradient(to left, var(--sticky-shadow, rgba(15,23,42,.10)), transparent);
+}
+.personnel-table-wrap.can-scroll-left .personnel-table th:first-child::after,
+.personnel-table-wrap.can-scroll-left .personnel-table td:first-child::after { opacity:1; }
+.personnel-table-wrap.can-scroll-right .personnel-table th:last-child::before,
+.personnel-table-wrap.can-scroll-right .personnel-table td:last-child::before { opacity:1; }
+@media (prefers-reduced-motion: reduce) {
+  .personnel-table th:first-child::after,
+  .personnel-table td:first-child::after,
+  .personnel-table th:last-child::before,
+  .personnel-table td:last-child::before { transition:none; }
+}
+.personnel-table tbody td:first-child,
+.personnel-table tbody td:last-child { background:var(--bg-hue-1,#fcfcfc); }
+.personnel-table thead th:first-child,
+.personnel-table thead th:last-child { z-index:3; background:var(--bg-card-hue-1,#f5f7fa); }
+.personnel-table .personnel-empty { position:static; box-shadow:none; background:transparent; }
 button { cursor:pointer; font:inherit; }
 .personnel-primary,.personnel-secondary { min-height:32px; padding:0 16px; border-radius:var(--border-radius-base,4px); white-space:nowrap; }
 .personnel-primary { border:1px solid var(--color-primary-hue-6,#0081ff); background:var(--color-primary-hue-6,#0081ff); color:#fff; }
@@ -106,6 +144,7 @@ button { cursor:pointer; font:inherit; }
 .personnel-dialog header button { border:0; background:none; font-size:22px; color:var(--text-hue-2,#606266); }
 .personnel-dialog form { padding:20px 24px; }
 .personnel-dialog label { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; margin-bottom:16px; }
+.personnel-dialog label > span { text-align:right; }
 .personnel-dialog label b { color:var(--color-danger-hue-7,#bf2d1d); }
 .personnel-dialog select { width:100%; height:34px; padding:0 10px; background:var(--bg-hue-1,#fcfcfc); color:inherit; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:var(--border-radius-base,4px); }
 .personnel-dialog select:focus { outline:1px solid var(--color-primary-hue-6,#0081ff); outline-offset:0; border-color:var(--color-primary-hue-6,#0081ff); }
