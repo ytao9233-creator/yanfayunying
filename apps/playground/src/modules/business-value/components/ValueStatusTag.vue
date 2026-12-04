@@ -4,7 +4,7 @@ import { computed } from 'vue'
 const props = defineProps<{ status: string }>()
 const tone = computed(() => {
   if (['已通过', '已审核', '已完成', '已阅'].includes(props.status)) return 'success'
-  if (['审核中', '待复核', '待修改'].includes(props.status)) return 'warning'
+  if (['审核中', '会签中', '待复核', '待修改'].includes(props.status)) return 'warning'
   if (['需我审核', '待审核', '进行中', '待阅'].includes(props.status)) return 'primary'
   if (['已退回', '已终止'].includes(props.status)) return 'danger'
   return 'info'

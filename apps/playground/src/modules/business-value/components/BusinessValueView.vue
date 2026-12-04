@@ -63,6 +63,49 @@ const current = computed(() => modules[props.section] || ValueDashboard)
 }
 .value-page .detail-back-link:hover { color: var(--color-primary-hue-6, #0081ff); }
 .value-page .detail-back-link svg { width: 14px; height: 14px; fill: currentColor; }
+/* 弹窗外壳：向导 / 分发 / 审核是子组件，父组件的 scoped 样式到不了它们的内部节点，
+ * 这几条放在全局块里统一兜底，避免出现「弹窗透明、盖不住背景」的情况。 */
+.value-page .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+}
+.value-page .modal-backdrop > .modal {
+  max-height: 90vh;
+  background: var(--bg-elevated, #fff);
+  color: var(--text-hue-1, #303133);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+  box-sizing: border-box;
+}
+/* 弹窗里的按钮：子组件拿不到父组件的 scoped .normal/.primary，这里补一份 */
+.value-page .modal-backdrop .normal,
+.value-page .modal-backdrop .primary {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--input-border-hue-1, #d7dae0);
+  border-radius: 4px;
+  background: var(--input-bg-hue-1, #fff);
+  color: var(--text-hue-1, #303133);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.value-page .modal-backdrop .normal:hover:not(:disabled) { border-color: var(--color-primary-hue-4, #5caeff); color: var(--color-primary-hue-6, #0081ff); }
+.value-page .modal-backdrop .primary {
+  border-color: var(--color-primary-hue-6, #0081ff);
+  background: var(--color-primary-hue-6, #0081ff);
+  color: #fff;
+}
+.value-page .modal-backdrop .primary:hover:not(:disabled) { border-color: var(--color-primary-hue-7, #0072e0); background: var(--color-primary-hue-7, #0072e0); }
+.value-page .modal-backdrop .normal:disabled,
+.value-page .modal-backdrop .primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
 /* 统一业务价值页面及其弹窗的原生下拉图标留白。 */
 .value-page select,
 .personnel-overlay select,
