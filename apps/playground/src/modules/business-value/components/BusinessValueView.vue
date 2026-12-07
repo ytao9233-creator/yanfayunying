@@ -121,15 +121,8 @@ watchEffect(() => {
   gap: 16px;
   padding: 24px;
   box-sizing: border-box;
-  /*
-   * 页面底色按原型的 --bg(#F3F6FC) 走，深色下用 app 的深色底。
-   * 之前透明时会露出 app-wrapper 的 #f5f6f7 灰底，一条灰带被上下两片白夹住，
-   * 像页签栏和内容之间被切开；直接铺白又会让页签选项的下边距无处可依。
-   * #F3F6FC 比灰底更接近页签栏的白，配合页签栏底部那条 1px 分隔线
-   * （common.css 里 .navbar 的 border-bottom-color），
-   * 页签栏 → 留白 → 卡片三层关系看得清，又不至于切一刀。
-   */
-  background: #f3f6fc;
+  /* 页面保持透明，露出布局层连续背景图；深色模式仍使用独立深色底。 */
+  background: transparent;
 }
 [theme-mode='dark'] .value-page {
   background: #212938;
