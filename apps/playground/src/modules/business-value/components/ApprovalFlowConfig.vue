@@ -1,0 +1,272 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import SpecSelect from '#/components/SpecSelect.vue'
+import type { ApNode } from './approval-model'
+
+/**
+ * 审批流配置（对齐原型 apCfgBodyHtml）。
+ *
+ * 节点模型是三段混合的：
+ * - 固定节点：项目负责人填报 / 部门负责人审核 / PMO 复核 / 业务总监终审 / 中心财务，不可删不可移
+ * - 部门负责人 + PMO 在视觉上合并成「一个节点、两个审核子行」（原型 apVisualNodeCount 的算法）
+ * - 自定义节点：可改名、可上下移、可删，但永远排在「中心财务」之前
+ *
+ * 每个节点内的审批人是数组（原型 apPersons 支持顿号分隔的多值），财务固定单人不可改。
+ * 多落地组织时每个组织一条独立的审批流，由父级按组织名分桶存储，这里只负责渲染当前那条。
+ */
+
+const props = withDefaults(defineProps<{
+  nodes: ApNode[]
+  people: string[]
+  orgs: string[]
+  activeOrg: string
+  /** 未产生经济价值：只保留统筹推进组审核，整块只读 */
+  noValue?: boolean
+  editing?: boolean
+}>(), { noValue: false, editing: true })
+
+const emit = defineEmits<{
+  'select-org': [org: string]
+  'add-node': []
+  'remove-node': [id: string]
+  'move-node': [id: string, dir: -1 | 1]
+  'rename-node': [id: string, name: string]
+  'add-person': [id: string, person: string]
+  'remove-person': [id: string, person: string]
+}>()
+
+type Row =
+  | { seq: number; kind: 'group'; nodes: ApNode[] }
+  | { seq: number; kind: 'single'; node: ApNode }
+
+/** 部门负责人 + PMO 相邻时合并成一行，序号也共用 */
+const rows = computed<Row[]>(() => {
+  const list: Row[] = []
+  let seq = 0
+  for (let index = 0; index < props.nodes.length; index += 1) {
+    const node = props.nodes[index]
+    if (node.fixed === 'dept' && props.nodes[index + 1]?.fixed === 'pmo') {
+      seq += 1
+      list.push({ seq, kind: 'group', nodes: [node, props.nodes[index + 1]] })
+      index += 1
+      continue
+    }
+    seq += 1
+    list.push({ seq, kind: 'single', node })
+  }
+  return list
+})
+
+/** 只有自定义节点能删能移；财务固定收尾，任何节点都不能跨过它 */
+const movable = (node: ApNode) => !node.fixed
+const financeIndex = computed(() => props.nodes.findIndex(node => node.fixed === 'finance'))
+
+function canMove(node: ApNode, dir: -1 | 1) {
+  if (!movable(node)) return false
+  const index = props.nodes.indexOf(node)
+  const target = index + dir
+  if (target < 0 || target >= props.nodes.length) return false
+  if (props.nodes[target]?.fixed === 'finance') return false
+  return true
+}
+
+const personHint = (node: ApNode) => {
+  if (node.fixed === 'init') return '填写项目负责人；可多选'
+  if (node.fixed === 'finance') return ''
+  return '输入姓名添加，可多选'
+}
+
+function remaining(node: ApNode) {
+  return props.people.filter(name => !node.persons.includes(name))
+}
+
+function onPickPerson(node: ApNode, value: string | number) {
+  const name = String(value || '').trim()
+  if (!name) return
+  emit('add-person', node.id, name)
+}
+
+const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg)))
+</script>
+
+<template>
+  <div class="ap-cfg" :class="{ 'is-readonly': !editing }">
+    <!-- 多组织：每个落地组织一条独立审批流 -->
+    <div v-if="orgs.length > 1" class="ap-org-switch">
+      <div class="ap-org-switch-head">共 <b>{{ orgs.length }}</b> 个落地组织 · 将生成 {{ orgs.length }} 条审批流</div>
+      <div class="ap-org-switch-tabs" role="tablist" aria-label="落地组织审批流">
+        <button
+          v-for="org in orgs"
+          :key="org"
+          type="button"
+          role="tab"
+          :aria-selected="org === activeOrg"
+          :class="{ on: org === activeOrg }"
+          @click="emit('select-org', org)"
+        >{{ org }}</button>
+      </div>
+      <div class="ap-org-switch-hint">当前配置第 {{ orgIndex + 1 }}/{{ orgs.length }} 条审批流（{{ activeOrg }}），审批人仅作用于当前落地组织</div>
+    </div>
+
+    <!-- 未产生经济价值：只展示统筹推进组审核，无需配置 -->
+    <div v-if="noValue" class="ap-list">
+      <div class="ap-row is-fixed">
+        <div class="ap-idx">1</div>
+        <div class="ap-main"><div class="ap-name">统筹推进组审核</div><div class="ap-sub">审核节点</div></div>
+        <div class="ap-person-fixed"><span class="ap-fixed-badge">景亚楠</span></div>
+      </div>
+    </div>
+
+    <div v-else class="ap-list">
+      <div v-for="row in rows" :key="row.kind === 'group' ? row.nodes[0].id : row.node.id" class="ap-row" :class="{ 'is-fixed': row.kind === 'single' && row.node.fixed, 'is-group': row.kind === 'group', 'is-custom': row.kind === 'single' && !row.node.fixed }">
+        <div class="ap-idx">{{ row.seq }}</div>
+
+        <!-- 固定节点：一个节点两个审核子行 -->
+        <div v-if="row.kind === 'group'" class="ap-main ap-sub-list">
+          <div v-for="node in row.nodes" :key="node.id" class="ap-sub-row">
+            <div class="ap-sub-name"><div class="ap-name">{{ node.name }}</div><div class="ap-sub">固定节点</div></div>
+            <div class="ap-person-editor">
+              <span v-for="name in node.persons" :key="name" class="ap-person-tag">
+                {{ name }}
+                <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', node.id, name)">×</button>
+              </span>
+              <SpecSelect
+                v-if="editing"
+                class="ap-person-add"
+                :model-value="''"
+                :placeholder="personHint(node)"
+                :values="remaining(node)"
+                :aria-label="`${node.name} 添加审批人`"
+                @change="onPickPerson(node, $event)"
+              />
+              <span v-else-if="!node.persons.length" class="ap-empty">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 固定节点：单行 -->
+        <template v-else-if="row.node.fixed">
+          <div class="ap-main">
+            <div class="ap-name">{{ row.node.name }}</div>
+            <div class="ap-sub">固定节点</div>
+          </div>
+          <div v-if="row.node.fixed === 'finance'" class="ap-person-fixed">
+            <span class="ap-fixed-badge">{{ row.node.persons[0] || '史文婷' }}</span>
+          </div>
+          <div v-else class="ap-person-editor">
+            <span v-for="name in row.node.persons" :key="name" class="ap-person-tag">
+              {{ name }}
+              <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', row.node.id, name)">×</button>
+            </span>
+            <SpecSelect
+              v-if="editing"
+              class="ap-person-add"
+              :model-value="''"
+              :placeholder="personHint(row.node)"
+              :values="remaining(row.node)"
+              :aria-label="`${row.node.name} 添加审批人`"
+              @change="onPickPerson(row.node, $event)"
+            />
+            <span v-else-if="!row.node.persons.length" class="ap-empty">—</span>
+          </div>
+        </template>
+
+        <!-- 自定义节点 -->
+        <template v-else>
+          <input
+            class="ap-name-input"
+            :value="row.node.name"
+            :disabled="!editing"
+            placeholder="填写节点名称（如：财务 BP 复核）"
+            :aria-label="`第 ${row.seq} 个节点名称`"
+            @input="emit('rename-node', row.node.id, ($event.target as HTMLInputElement).value)"
+          />
+          <div class="ap-person-editor">
+            <span v-for="name in row.node.persons" :key="name" class="ap-person-tag">
+              {{ name }}
+              <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', row.node.id, name)">×</button>
+            </span>
+            <SpecSelect
+              v-if="editing"
+              class="ap-person-add"
+              :model-value="''"
+              placeholder="填写审批人，可多选"
+              :values="remaining(row.node)"
+              :aria-label="`第 ${row.seq} 个节点添加审批人`"
+              @change="onPickPerson(row.node, $event)"
+            />
+            <span v-else-if="!row.node.persons.length" class="ap-empty">—</span>
+          </div>
+          <div v-if="editing" class="ap-node-ops">
+            <button type="button" :disabled="!canMove(row.node, -1)" aria-label="上移" @click="emit('move-node', row.node.id, -1)">↑</button>
+            <button type="button" :disabled="!canMove(row.node, 1)" aria-label="下移" @click="emit('move-node', row.node.id, 1)">↓</button>
+            <button type="button" aria-label="删除节点" @click="emit('remove-node', row.node.id)">×</button>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div v-if="editing && !noValue" class="ap-add-row">
+      <button type="button" class="ap-add" @click="emit('add-node')">＋ 增加自定义节点</button>
+      <span class="ap-add-hint">自定义节点默认插入在「中心财务」之前，可上下移调整顺序</span>
+    </div>
+
+    <p v-if="noValue" class="ap-modal-tip">已选择「未产生经济价值」：无经济价值，无需配置审批流，默认由统筹推进组审核（景亚楠）。</p>
+  </div>
+</template>
+
+<style scoped>
+.ap-cfg { display: grid; gap: 12px; min-width: 0; }
+
+/* 多组织切换 */
+.ap-org-switch { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); }
+.ap-org-switch-head { font-size: 13px; color: var(--text-hue-2, #606266); }
+.ap-org-switch-head b { color: var(--text-hue-1, #303133); }
+.ap-org-switch-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-org-switch-tabs button { height: 28px; padding: 0 10px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+.ap-org-switch-tabs button.on { border-color: var(--color-primary-hue-6, #0081ff); background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-weight: 600; }
+.ap-org-switch-hint { font-size: 12px; color: var(--text-hue-3, #909399); }
+
+/* 节点列表 */
+.ap-list { display: grid; gap: 8px; min-width: 0; }
+.ap-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); }
+.ap-row.is-group { grid-template-columns: 28px minmax(0, 1fr); align-items: start; }
+.ap-row.is-custom { grid-template-columns: 28px minmax(150px, 1.1fr) minmax(0, 1.6fr) auto; }
+.ap-idx { width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
+.ap-main { min-width: 0; }
+.ap-name { font-size: 13px; font-weight: 600; color: var(--text-hue-1, #303133); }
+.ap-sub { font-size: 12px; color: var(--text-hue-3, #909399); }
+.ap-sub-list { display: grid; gap: 10px; }
+.ap-sub-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 1.4fr); align-items: center; gap: 10px; }
+.ap-sub-name { min-width: 0; }
+
+/* 多人审批：tag 列表 + 下拉添加 */
+.ap-person-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ap-person-tag { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 8px; border: 1px solid var(--color-primary-hue-2, #cfe4ff); border-radius: 4px; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; white-space: nowrap; }
+.ap-person-tag button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: inherit; font-size: 12px; line-height: 14px; text-align: center; cursor: pointer; opacity: .7; }
+.ap-person-tag button:hover { opacity: 1; }
+.ap-person-add { min-width: 150px; flex: 1 1 150px; }
+.ap-empty { font-size: 13px; color: var(--text-hue-3, #909399); }
+.ap-person-fixed { display: flex; gap: 6px; }
+.ap-fixed-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-2, #eef1f6); color: var(--text-hue-2, #606266); font-size: 12px; }
+
+/* 自定义节点：名称输入 + 顺序操作 */
+.ap-name-input { width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-1, #303133); font: inherit; font-size: 13px; }
+.ap-name-input:focus { border-color: var(--color-primary-hue-6, #0081ff); box-shadow: 0 0 0 2px var(--color-primary-hue-1, #e6f2ff); outline: none; }
+.ap-node-ops { display: flex; gap: 4px; }
+.ap-node-ops button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font: inherit; font-size: 12px; line-height: 1; cursor: pointer; }
+.ap-node-ops button:hover:not(:disabled) { border-color: var(--color-primary-hue-6, #0081ff); color: var(--color-primary-hue-6, #0081ff); }
+.ap-node-ops button:disabled { color: var(--text-hue-4, #c0c4cc); cursor: not-allowed; }
+
+/* 增加自定义节点 */
+.ap-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ap-add { height: 32px; padding: 0 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+.ap-add:hover { border-color: var(--color-primary-hue-6, #0081ff); }
+.ap-add-hint { font-size: 12px; color: var(--text-hue-3, #909399); }
+.ap-modal-tip { margin: 0; padding: 8px 12px; border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); color: var(--text-hue-2, #606266); font-size: 12px; }
+
+@media (max-width: 720px) {
+  .ap-row.is-custom { grid-template-columns: 28px minmax(0, 1fr); }
+  .ap-sub-row { grid-template-columns: minmax(0, 1fr); }
+}
+</style>

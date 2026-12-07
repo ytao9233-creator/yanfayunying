@@ -2,7 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import ProjectValueDetail from './ProjectValueDetail.vue'
 import ProjectValueTable from './ProjectValueTable.vue'
-import ValueFillPage, { type FillDraft } from './ValueFillPage.vue'
+import ValueFillPage from './ValueFillPage.vue'
+import type { FillDraft } from './fill-model'
 import SpecSelect from '#/components/SpecSelect.vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import TaskWizard, { type WizardPayload, type WizardProject } from './TaskWizard.vue'
@@ -112,6 +113,11 @@ function updateTaskProject(task: Task, name: string, status: string) {
  * 分发出去给别人填的记 已分发；被退回的记 已退回，可回到待填报重填。
  */
 const valueProjects = ref<Project[]>([
+  /*
+   * 多组织项目：填报页会出现多个落地组织页签，提交审批时要按组织分别配一条流。
+   * 单独列一条是因为上面那批种子数据都是一个项目一个组织，演示不到多审批流。
+   */
+  { id: 100, name: '智慧园区能耗管理平台', direction: 'AI+园区', detail: '智慧城市', field: '智慧城市中心', organization: '多组织', pm: '陈默', value: '—', status: '待填报', read: false },
   {id:1,name:'产线排程优化 APS',direction:'AI+制造',detail:'生产排程',field:'智能制造',organization:'B10',pm:'陈默',value:'1,274',status:'待审核',read:false},
   {id:2,name:'反欺诈实时决策',direction:'AI+金融',detail:'交易反欺诈',field:'智能风控',organization:'B11',pm:'李蔓',value:'—',status:'待审核',read:false},
   {id:3,name:'小微企业信用评分',direction:'AI+金融',detail:'信用评分',field:'智能风控',organization:'B12',pm:'周颂',value:'2,478',status:'待审核',read:false},
@@ -369,8 +375,21 @@ function refreshLayoutMetrics() {
 onMounted(() => {
   refreshLayoutMetrics()
   window.addEventListener('resize', syncTableStickyOffset)
+  // 行内菜单：点空白处 / 滚动表格 / 改窗口都要收起
+  document.addEventListener('mousedown', onDocumentPointerDown, true)
+  document.addEventListener('click', onDocumentPointerDown, true)
+  document.addEventListener('scroll', closeRowMore, true)
+  document.addEventListener('keydown', onDocumentKeydown)
+  window.addEventListener('resize', closeRowMore)
 })
-onBeforeUnmount(() => window.removeEventListener('resize', syncTableStickyOffset))
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', syncTableStickyOffset)
+  document.removeEventListener('mousedown', onDocumentPointerDown, true)
+  document.removeEventListener('click', onDocumentPointerDown, true)
+  document.removeEventListener('scroll', closeRowMore, true)
+  document.removeEventListener('keydown', onDocumentKeydown)
+  window.removeEventListener('resize', closeRowMore)
+})
 watch([section, filtersExpanded, taskDetail, filter], () => {
   refreshLayoutMetrics()
   // 表格换行/换列后宽度要等一次布局重排才稳定，下一帧再量一次兜底。
@@ -451,11 +470,19 @@ function toProjectValueRow(project: Project, period: string, status: string): Pr
   }
 }
 function organizationsOf(project: Project) {
-  if (project.organization === '—') return []
-  if (project.organization !== '多组织') return [project.organization]
-  return [...new Set(readProjects.value
-    .filter(row => row.name === project.name && row.organization !== '多组织')
-    .map(row => row.organization))]
+  /*
+   * 落地组织有两个来源：清单里登记的组织（多组织项目按同名行聚合），
+   * 以及已经分发出去的组织。两者取并集——分发后新增的组织同样要出现在
+   * 填报页和组织页签里，否则审批流就只配得到原来那一条。
+   */
+  const registered = project.organization === '—'
+    ? []
+    : project.organization !== '多组织'
+      ? [project.organization]
+      : readProjects.value
+          .filter(row => row.name === project.name && row.organization !== '多组织' && row.organization !== '—')
+          .map(row => row.organization)
+  return [...new Set([...registered, ...(project.distributedTo || [])].filter(Boolean))]
 }
 function notifierOf(project: Project) {
   return defaultContact({ direction: project.direction, subdivision: project.detail, domain: project.field })
@@ -530,19 +557,28 @@ function onFillSave(payload: { organization: string; draft: FillDraft }) {
   fillDrafts[`${target.project.id}-${payload.organization}`] = payload.draft
   showToast('已暂存填报内容')
 }
-function onFillSubmit(payload: { organization: string; draft: FillDraft; approvers: Record<string, string> }) {
+function onFillSubmit(payload: { organization: string; draft: FillDraft; approvers: Record<string, string>; flow?: { organization: string; nodes: { name: string; persons: string[] }[] }[] }) {
   const target = fillTarget.value
   if (!target) return
   const { project } = target
   fillDrafts[`${project.id}-${payload.organization}`] = payload.draft
   project.status = '待审核'
-  const chain = Object.entries(payload.approvers)
-    .filter(([, person]) => person)
-    .map(([node, person]) => `${node === 'owner' ? '填报' : node === 'dept' ? '部门审核' : node === 'pmo' ? 'PMO 复核' : '终审'}：${person}`)
-    .join(' → ')
+  /*
+   * 审批流按落地组织拆成多条，一条流一条记录：详情页的时间轴要能看出
+   * 「哪个组织走到了哪一环」，合并成一行就丢了这层信息。
+   */
+  const flows = payload.flow || []
+  const chain = flows.length
+    ? flows
+        .map(item => `【${item.organization}】${item.nodes.map(node => `${node.name}：${node.persons.join('、') || '待指派'}`).join(' → ')}`)
+        .join('；')
+    : Object.entries(payload.approvers)
+        .filter(([, person]) => person)
+        .map(([node, person]) => `${node === 'owner' ? '填报' : node === 'dept' ? '部门审核' : node === 'pmo' ? 'PMO 复核' : '终审'}：${person}`)
+        .join(' → ')
   ;(project.history ||= []).push({ action: '提交审批', actor: '周远', detail: chain || '未配置审批人' })
   fillTarget.value = null
-  showToast('已提交审批，等待部门负责人审核')
+  showToast(flows.length > 1 ? `已提交审批，${flows.length} 条审批流并行流转` : '已提交审批，等待部门负责人审核')
 }
 /* ---------- 发起新任务：三步向导 ----------
  * 收集范围直接复用项目清单；同一个项目在多组织下会出现多行，
@@ -643,6 +679,51 @@ function withdrawDistribute(project: Project) {
   project.distributedTo = []
   ;(project.history ||= []).push({ action: '撤回分发', actor: '周远', detail: '已撤回该项目的填报分发' })
   showToast('已撤回分发')
+}
+
+/*
+ * 行内「更多 ▾」菜单（对齐原型 row-more-pop）。
+ * 表格容器是 overflow:auto，菜单留在原地会被裁掉，所以用 fixed 定位挂到 body 上，
+ * 坐标按触发按钮的 rect 现算；滚动或改窗口时直接关掉——跟着表格滚会飘。
+ */
+const rowMoreId = ref<number | null>(null)
+const rowMoreStyle = ref<Record<string, string>>({})
+const rowMoreOpen = computed(() => rowMoreId.value !== null)
+const rowMoreProject = computed(() => valueProjects.value.find(item => item.id === rowMoreId.value) || null)
+
+function closeRowMore() {
+  rowMoreId.value = null
+}
+
+function toggleRowMore(project: Project, event: MouseEvent) {
+  const same = rowMoreId.value === project.id
+  closeRowMore()
+  if (same) return
+  const button = event.currentTarget as HTMLElement | null
+  if (!button) return
+  const rect = button.getBoundingClientRect()
+  const width = 146
+  const height = 42
+  const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8))
+  const below = rect.bottom + 6
+  const top = below + height > window.innerHeight - 8 ? rect.top - height - 6 : below
+  rowMoreStyle.value = { left: `${left}px`, top: `${Math.max(8, top)}px` }
+  rowMoreId.value = project.id
+}
+
+function onDocumentPointerDown(event: MouseEvent) {
+  const target = event.target as HTMLElement | null
+  if (target?.closest('[data-row-more], [data-row-more-pop]')) return
+  closeRowMore()
+}
+function onDocumentKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') closeRowMore()
+}
+
+/** 原型的「添加落地组织」：已分发过的走再次分发，否则按追加处理 */
+function openRowAddOrg(project: Project) {
+  closeRowMore()
+  openAction('append-org', [project.name], [project])
 }
 
 function toggleFillAll(checked: boolean) {
@@ -1161,10 +1242,16 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
                     <button class="link" @click="openDistribute([p])">去分发</button>
                   </template>
                   <template v-else-if="p.status === '已分发'">
-                    <button class="link" @click="openAction('append-org', [p.name], [p])">追加组织</button>
                     <button class="link" @click="withdrawDistribute(p)">撤回分发</button>
+                    <button
+                      type="button"
+                      class="link row-more-trigger"
+                      data-row-more
+                      aria-haspopup="menu"
+                      :aria-expanded="rowMoreId === p.id"
+                      @click="toggleRowMore(p, $event)"
+                    >更多<span class="row-more-caret" aria-hidden="true">▾</span></button>
                   </template>
-                  <button v-else-if="p.status === '已填报'" class="link" @click="openAction('append-org', [p.name], [p])">追加组织</button>
                   <button v-else-if="p.status === '待审核' || p.status === '会签中'" class="link" @click="openAuditDialog(p.status === '会签中' ? 'cosign-review' : 'audit', [p])">{{ p.status === '会签中' ? '完成会签' : '审核' }}</button>
                 </td>
               </tr>
@@ -1304,6 +1391,24 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       @save="onWizardSave"
       @submit="onWizardSubmit"
     />
+
+    <!-- 行内「更多」菜单：挂到 body 上，避免被表格 overflow 裁切 -->
+    <Teleport to="body">
+      <div
+        v-if="rowMoreOpen && rowMoreProject"
+        class="row-more-pop"
+        data-row-more-pop
+        role="menu"
+        :style="rowMoreStyle"
+      >
+        <button
+          type="button"
+          class="row-more-item"
+          role="menuitem"
+          @click="openRowAddOrg(rowMoreProject)"
+        ><span class="row-more-plus" aria-hidden="true">＋</span>添加落地组织</button>
+      </div>
+    </Teleport>
 
     <!-- 分发：按落地组织 + 填报人拆单 -->
     <DistributeDialog
@@ -1664,6 +1769,38 @@ td.col-name .col-name-text { vertical-align: 1px; }
 }
 .table-wrap.can-scroll-right th.col-actions::before,
 .table-wrap.can-scroll-right td.col-actions::before { opacity: 1; }
+
+/* 行内「更多 ▾」：挂在 body 上，坐标由 toggleRowMore 现算 */
+.row-more-caret { display: inline-block; margin-left: 2px; font-size: 10px; line-height: 1; transform: translateY(-1px); }
+.row-more-pop {
+  position: fixed;
+  z-index: 2200;
+  min-width: 146px;
+  padding: 4px;
+  border: 1px solid var(--divider-hue-2, #e1e4eb);
+  border-radius: 4px;
+  background: var(--bg-elevated, #fff);
+  box-shadow: 0 12px 30px rgba(28, 49, 88, .18);
+}
+.row-more-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-hue-1, #303133);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.row-more-item:hover { background: var(--color-primary-hue-1, #eff5ff); color: var(--color-primary-hue-6, #0081ff); }
+.row-more-plus { font-size: 13px; line-height: 1; color: var(--color-primary-hue-6, #0081ff); }
 @media (prefers-reduced-motion: reduce) {
   .table-wrap th.col-name::after,
   .table-wrap td.col-name::after,
