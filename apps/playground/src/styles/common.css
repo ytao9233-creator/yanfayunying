@@ -9,23 +9,6 @@
 
 /* B20 通用样式类 - 抽离重复的 Tailwind 组合 */
 
-/* ==================== 顶部页签导航 ==================== */
-/*
- * 页签栏（Pixso 54px = 32px 页签 + 上下各 11px）底部补一条分隔线。
- * 原来这里是 border-b border-transparent：栏和下方内容区都是白的，
- * 页签选项的下边距没有落点，看起来像页签直接贴在内容上、没有下边距。
- * 原型 .tabs 本身就画了 border-bottom（--line-2 #EDF1F7），
- * 这里取 app 的 --divider-hue-3：比原型略深一档，白底上才看得见，
- * 但只有 1px，不会像整条色带那样把页面切成两段。
- */
-.navbar {
-  border-bottom-color: var(--divider-hue-3, #d7dae0);
-}
-
-[theme-mode='dark'] .navbar {
-  border-bottom-color: var(--color-black-25, rgba(255, 255, 255, 0.25));
-}
-
 /* ==================== 卡片容器 ==================== */
 .card-container {
   @apply rounded-lg p-5 border border-white/85 overflow-hidden bg-gradient-to-b from-[rgba(248,251,255,0.65)] to-[rgba(248,251,255,0.85)] shadow-[0px_4px_10px_0px_rgba(0,0,0,0.06)];

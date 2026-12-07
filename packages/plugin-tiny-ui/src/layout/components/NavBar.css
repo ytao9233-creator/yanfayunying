@@ -6,13 +6,10 @@
   /* Pixso 导航容器标注 1728 × 54：顶栏高度固定 54px，页签、系统名、用户区都在其中垂直居中 */
   height: 54px;
   /*
-   * 底色要铺满整条 54px。原来这里是 90deg「白色 45% → 完全透明」：
-   * 右半段等于没有底色，直接漏出 app-wrapper 的 #f5f6f7 灰，
-   * 只有最右侧背景图的波浪还带点蓝，页签旁边那一大片看着就像被挖掉一块。
-   * 现在通铺一层浅蓝（和内容区 #f3f6fc 同色系、略浅一档留住层次），
-   * 后半段留半透明，让 right-container::before 的波浪装饰仍能透出来。
+   * 导航底色按设计稿：纯白 45% 透明度，整条 54px 通铺。
+   * 不再做水平渐变，也不再出现「左半有底、右半漏灰」的色差。
    */
-  background: linear-gradient(90deg, rgba(247, 250, 255, 0.94) 0%, rgba(232, 241, 254, 0.78) 100%);
+  background: rgba(255, 255, 255, 0.45);
 }
 .navbar.is-presentation-mode { height: 40px; padding-inline: 8px; }
 :root[theme-mode='dark'] .navbar {

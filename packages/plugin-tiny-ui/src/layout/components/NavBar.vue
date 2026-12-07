@@ -1,6 +1,6 @@
 <template>
   <div
-    class="navbar relative flex items-center h-[54px] px-3 border-b border-transparent z-50"
+    class="navbar relative flex items-center h-[54px] px-3 z-50"
     :class="{ 'is-presentation-mode': isPresentationMode }"
     :style="{
       height: isPresentationMode ? '40px' : '54px',
