@@ -17,8 +17,12 @@ const props = defineProps<{
   reportedTotal?: string
   categories: string[]
   history: { action: string; actor: string; detail: string }[]
+  /** 从「价值审核」进来的详情：头部按审核状态给出审核 / 会签 / 修订动作 */
+  auditable?: boolean
+  /** 已进入修订状态（原型 auditStartRevise 之后的样子） */
+  revising?: boolean
 }>()
-defineEmits<{ back: []; notify: [] }>()
+const emit = defineEmits<{ back: []; notify: []; audit: []; cosign: []; revise: []; finishRevise: [] }>()
 
 const defaultInstructions = '请按本填报周期实际发生的价值逐项填写：金额统一为万元，数量统一为个；经济价值需先选择系统名称，再按维度填写；数据须与财务、业务台账及验收材料一致。'
 
@@ -83,6 +87,20 @@ const approvalTrack = computed(() => {
   })
 })
 
+/**
+ * 审核详情页头部的动作形态（对齐原型 auditPageActions）：
+ * 待审核 → 审核 + 发起会签；会签中 → 审核置灰 + 完成会签；已审核 → 修订；修订中 → 完成修订。
+ * 只决定「显示什么」，具体动作交给父组件处理。
+ */
+const auditStage = computed(() => {
+  if (!props.auditable) return 'none'
+  if (props.revising) return 'revising'
+  if (props.project.status === '会签中') return 'cosigning'
+  if (['已审核', '已通过'].includes(props.project.status)) return 'done'
+  if (props.project.status === '待审核') return 'need'
+  return 'none'
+})
+
 onMounted(() => heading.value?.focus({ preventScroll: true }))
 </script>
 
@@ -128,8 +146,28 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
           </p>
         </div>
 
-        <button class="ghost-button" type="button" @click="$emit('notify')">知会</button>
+        <div class="head-actions">
+          <template v-if="auditStage === 'need'">
+            <button class="primary-button" type="button" @click="emit('audit')">审核</button>
+            <button class="ghost-button" type="button" @click="emit('cosign')">发起会签</button>
+          </template>
+          <template v-else-if="auditStage === 'cosigning'">
+            <button class="primary-button" type="button" disabled title="会签处理中，暂不可审核">审核</button>
+            <button class="ghost-button" type="button" @click="emit('cosign')">完成会签</button>
+          </template>
+          <template v-else-if="auditStage === 'revising'">
+            <span class="stage-badge">修订中</span>
+            <button class="primary-button" type="button" @click="emit('finishRevise')">完成修订</button>
+          </template>
+          <button v-else-if="auditStage === 'done'" class="primary-button" type="button" @click="emit('revise')">修订</button>
+          <button class="ghost-button" type="button" @click="emit('notify')">知会</button>
+        </div>
       </header>
+
+      <p v-if="auditStage === 'revising'" class="revise-banner">
+        <span class="revise-dot" aria-hidden="true"></span>
+        当前为修订状态，可修改经济价值月度数据、创新价值与文本内容；完成后写入审批记录。
+      </p>
 
       <p class="detail-note">
         <span class="note-label">填报说明</span>
@@ -333,6 +371,50 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .ghost-button:hover { border-color: var(--primary); color: var(--primary); }
+/* 头部动作区：审核 / 会签 / 修订按状态出现，宽度不固定，靠右并允许换行 */
+.head-actions { flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.primary-button:hover:not(:disabled) { filter: brightness(1.08); }
+.primary-button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* 修订中 / 会签中这类过程态标记，和按钮同高才排得整齐 */
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--color-warning-hue-1, #fdf6ec);
+  color: var(--color-warning-hue-7, #b88230);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.revise-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 9px 14px;
+  border: 1px solid var(--color-warning-hue-3, #f5d8a6);
+  border-radius: 6px;
+  background: var(--color-warning-hue-1, #fdf6ec);
+  color: var(--color-warning-hue-8, #8a6420);
+  font-size: 12.5px;
+}
+.revise-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* ---------- 填报说明：一条轻量提示带，不再是一整块蓝底 ---------- */
 .detail-note {

@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { IconChevronLeft, IconTime } from '@opentiny/vue-icon'
 import ValueStatusTag from './ValueStatusTag.vue'
+import ValueCalcDialog from './ValueCalcDialog.vue'
 import {
   COST_ROWS as COST_ROWS_DATA,
   INNOVATION_ROWS as INNOVATION_ROWS_DATA,
@@ -41,6 +42,42 @@ const organization = ref(props.organizations[0] || '—')
 const draft = reactive<FillDraft>(emptyFillDraft())
 const savedAt = ref('')
 const submitOpen = ref(false)
+
+/** 系统信息：价值计算弹窗按系统分别录入明细，这里只做界面配置 */
+const systemOptions = ['核心业务系统', '数据中台', '会员系统', '订单中心', '财务共享']
+const systems = ref([
+  { name: '核心业务系统', online: '2026-09' },
+  { name: '数据中台', online: '2026-11' },
+])
+function addSystem() {
+  const used = new Set(systems.value.map(item => item.name))
+  const next = systemOptions.find(name => !used.has(name)) || '核心业务系统'
+  systems.value.push({ name: next, online: '2026-12' })
+}
+function removeSystem(index: number) {
+  if (systems.value.length <= 1) return
+  systems.value.splice(index, 1)
+}
+function runtimeOf(online: string) {
+  if (!online) return '—'
+  const [year, month] = online.split('-').map(Number)
+  const diff = (2026 - year) * 12 + (12 - month) + 1
+  return diff > 0 ? `${diff} 个月` : '—'
+}
+
+/** 价值计算弹窗：现在只服务营收支撑明细，降本增效仍按维度手填 */
+const calcOpen = ref(false)
+const calcMonth = ref(1)
+function openCalc() {
+  const first = [...editableMonths.value][0] ?? 0
+  calcMonth.value = first + 1
+  calcOpen.value = true
+}
+function onCalcConfirm(payload: { month: number; amount: number }) {
+  // 演示：把明细汇总值写回该月填报格
+  draft.revenue[payload.month - 1] = Math.round(payload.amount * 100) / 100
+  calcOpen.value = false
+}
 
 const FLOW_NODES = [
   { key: 'owner', label: '项目负责人填报' },
@@ -156,15 +193,8 @@ const activeText = computed({
       <BackIcon aria-hidden="true" /> 返回工作台
     </button>
     <div class="detail-card">
-    <div class="fill-navigation">
-      <div class="fill-actions">
-        <span v-if="savedAt" class="saved-hint">已暂存 {{ savedAt }}</span>
-        <button class="fill-button" type="button" :disabled="!editable" @click="saveDraft">暂存</button>
-        <button class="fill-button fill-primary" type="button" :disabled="!canSubmit" @click="openSubmit">保存并提交审批</button>
-      </div>
-    </div>
-
     <header class="fill-heading">
+      <div class="fill-heading-main">
       <h1 id="fill-title">
         {{ project.name }}
         <span v-if="project.code" class="project-id">项目编号：{{ project.code }}</span>
@@ -180,6 +210,12 @@ const activeText = computed({
           <span>填报周期 {{ project.period }}</span>
           <span v-if="deadline" class="tag-deadline">截止 {{ deadline }}</span>
         </span>
+      </div>
+      </div>
+      <div class="fill-actions">
+        <span v-if="savedAt" class="saved-hint">已暂存 {{ savedAt }}</span>
+        <button class="fill-button" type="button" :disabled="!editable" @click="saveDraft">暂存</button>
+        <button class="fill-button fill-primary" type="button" :disabled="!canSubmit" @click="openSubmit">保存并提交审批</button>
       </div>
     </header>
 
@@ -219,6 +255,41 @@ const activeText = computed({
             <span class="panel-hint">本期填报 {{ reportingYear }} 年第{{ quarterLabel }}季度（{{ editableMonths.size }} 个月可录入）</span>
           </header>
 
+          <section class="system-block" aria-label="系统信息">
+            <header class="system-heading">
+              <h3>系统信息</h3>
+              <span class="panel-hint">经济价值按系统归集，价值计算弹窗以这里配置的系统为准</span>
+            </header>
+            <table class="system-table">
+              <thead>
+                <tr><th>系统名称</th><th>上线时间</th><th>上线时长</th><th class="system-act">操作</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="(system, index) in systems" :key="index">
+                  <td>
+                    <select v-model="system.name" :disabled="!editable" :aria-label="`第 ${index + 1} 个系统名称`">
+                      <option v-for="option in systemOptions" :key="option" :value="option">{{ option }}</option>
+                    </select>
+                  </td>
+                  <td><input v-model="system.online" type="month" :disabled="!editable" :aria-label="`第 ${index + 1} 个系统上线时间`" /></td>
+                  <td class="system-runtime">{{ runtimeOf(system.online) }}</td>
+                  <td class="system-act">
+                    <button
+                      v-if="systems.length > 1"
+                      type="button"
+                      class="system-del"
+                      :disabled="!editable"
+                      :aria-label="`删除 ${system.name}`"
+                      @click="removeSystem(index)"
+                    >删除</button>
+                    <span v-else class="system-lock">—</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <button type="button" class="system-add" :disabled="!editable" @click="addSystem">＋ 添加系统</button>
+          </section>
+
           <label class="value-flag">
             <span>本项目在填报周期是否产生经济价值</span>
             <div class="value-condition" role="group" aria-label="是否产生经济价值">
@@ -256,6 +327,7 @@ const activeText = computed({
               <header class="month-heading">
                 <h3>营收支撑</h3>
                 <span class="panel-hint">单位：万元</span>
+                <button v-if="editable" type="button" class="calc-entry" @click="openCalc">价值计算</button>
               </header>
               <div class="month-scroll">
                 <table class="month-table" aria-label="营收支撑月度填报，单位万元">
@@ -375,19 +447,18 @@ const activeText = computed({
         </section>
       </div>
 
-      <aside class="approval-flow" aria-label="填报审批流">
-        <h2>审批流</h2>
-        <ol>
-          <li v-for="(node, index) in FLOW_NODES" :key="node.key" :class="{ current: index === 0 }">
-            <span class="node-index">{{ index + 1 }}</span>
-            <div>
-              <strong>{{ node.label }}</strong>
-              <small>{{ index === 0 ? '待提交' : '提交后流转' }}</small>
-            </div>
-          </li>
-        </ol>
-      </aside>
     </div>
+
+    <section class="approval-strip" aria-label="填报审批流">
+      <span class="approval-strip-label">审批流</span>
+      <ol>
+        <li v-for="(node, index) in FLOW_NODES" :key="node.key" :class="{ current: index === 0 }">
+          <span class="node-index">{{ index + 1 }}</span>
+          <strong>{{ node.label }}</strong>
+          <small>{{ index === 0 ? '待提交' : '提交后流转' }}</small>
+        </li>
+      </ol>
+    </section>
     </div>
 
     <div v-if="submitOpen" class="submit-backdrop" @click.self="submitOpen = false">
@@ -412,6 +483,16 @@ const activeText = computed({
         </footer>
       </section>
     </div>
+
+    <ValueCalcDialog
+      :open="calcOpen"
+      dimension="营收支撑"
+      :year="String(reportingYear || 2026)"
+      :month="calcMonth"
+      :systems="systems.map(item => item.name)"
+      @close="calcOpen = false"
+      @confirm="onCalcConfirm"
+    />
   </article>
 </template>
 
@@ -425,18 +506,47 @@ const activeText = computed({
   color: var(--text-hue-1, #303133);
   font-size: 14px;
 }
-.fill-navigation,
-.fill-meta,
-.fill-actions,
 .panel-heading,
-.month-heading,
+/* 系统信息表：经济价值按系统归集，是价值计算的口径来源 */
+.system-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+/*
+ * 月度录入区的块头是「标题 + 单位 + 右侧操作」三段横排。
+ * 原来跟 panel-heading 共用 column 规则，三样东西竖着堆了三行，按钮吊在最右边。
+ */
+.month-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.system-heading { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.system-heading h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-hue-1, #303133); }
+.system-table { width: 100%; border-collapse: collapse; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; font-size: 13px; }
+.system-table th,
+.system-table td { padding: 8px 12px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: left; }
+.system-table th { background: var(--bg-card-hue-1, #f5f7fa); font-size: 12px; font-weight: 500; color: var(--text-hue-2, #606266); }
+.system-table tbody tr:last-child td { border-bottom: 0; }
+.system-table td select { width: 100%; max-width: 220px; min-width: 160px; height: 32px; }
+.system-table td input { width: 160px; height: 32px; }
+.system-runtime { color: var(--text-hue-2, #606266); }
+.system-act { width: 64px; text-align: center; }
+/* 行内删除用文字链（原来放了个 ⌫ 字形，字体缺字形会显示成方框） */
+.system-del { height: 28px; padding: 0 4px; border: 0; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; line-height: 1; cursor: pointer; }
+.system-del:hover:not(:disabled) { border-color: #e6412e; color: #e6412e; }
+.system-del:disabled { opacity: .4; cursor: not-allowed; }
+.system-lock { color: var(--text-hue-3, #909399); }
+.system-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+.system-add:hover:not(:disabled) { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
+.system-add:disabled { opacity: .45; cursor: not-allowed; }
+/* 表头的「价值计算」入口：原型是点单元格，这里收到表头，避免和手填冲突 */
+.calc-entry { margin-left: auto; height: 26px; padding: 0 10px; border: 1px solid var(--color-primary-hue-4, #5caeff); border-radius: 13px; background: rgba(0, 129, 255, .06); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+.calc-entry:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .12); }
 .value-flag {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
 }
-.fill-navigation { justify-content: flex-end; margin-bottom: 12px; }
+
 .fill-back {
   display: inline-flex;
   align-items: center;
@@ -450,7 +560,14 @@ const activeText = computed({
 }
 .fill-back :deep(svg) { width: 14px; height: 14px; fill: currentColor; }
 .period-tag :deep(svg) { flex: none; width: 13px; height: 13px; fill: currentColor; }
-.fill-actions { margin-left: auto; }
+/*
+ * 标题行：标题块（项目名 + 元信息）与右侧操作并排。
+ * 之前 .fill-heading 本身没有 display:flex，而 .fill-actions 又被共用规则设成
+ * flex-direction:column，结果操作区整块掉到标题下面另起一行（y 从 133 变 304）。
+ */
+.fill-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.fill-heading-main { flex: 1 1 520px; min-width: 0; }
+.fill-actions { flex: none; display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 2px 0 0; }
 .saved-hint { color: var(--secondary); font-size: 12px; }
 .fill-button {
   height: 32px;
@@ -467,7 +584,16 @@ const activeText = computed({
 .fill-primary:disabled { opacity: .45; }
 .fill-heading h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; }
 .project-id { margin-left: 8px; padding: 3px 8px; border: 1px solid var(--divider); border-radius: 4px; color: var(--secondary); font-size: 13px; font-weight: 400; }
-.fill-meta { margin-top: 8px; margin-bottom: 16px; color: var(--secondary); }
+/* 元信息横排 + 自动换行：填报人 / 知会人 / 状态 / 周期 都是同权重短标签，竖排会拉高标题区 */
+.fill-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  color: var(--secondary);
+}
 .fill-meta strong { color: var(--text-hue-1, #303133); }
 .fill-task { color: var(--tertiary); font-size: 12.5px; }
 /* 周期标签压到与元信息同高，才能和信息同排 */
@@ -501,7 +627,7 @@ const activeText = computed({
   line-height: 1.6;
 }
 .fill-instructions strong { flex: none; color: var(--primary); }
-.fill-workspace { display: grid; grid-template-columns: 174px minmax(0, 1fr) 200px; align-items: start; gap: 16px; }
+.fill-workspace { display: grid; grid-template-columns: 174px minmax(0, 1fr); align-items: start; gap: 16px; }
 .category-menu { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
 .menu-caption { padding: 0 8px 4px; color: var(--secondary); font-size: 13px; }
 .category-menu button {
@@ -542,7 +668,8 @@ const activeText = computed({
 .month-block { border: 1px solid var(--divider); border-radius: 6px; margin-bottom: 14px; overflow: hidden; }
 .month-heading { padding: 10px 12px; background: var(--bg-card-hue-1, #f5f7fa); border-bottom: 1px solid var(--divider); }
 .month-heading h3 { margin: 0; font-size: 14px; font-weight: 600; }
-.month-heading .panel-hint { margin-left: auto; }
+/* 单位紧贴标题，剩余空间都让给右侧按钮，不要居中吊在半空 */
+.month-heading .panel-hint { margin-left: 2px; margin-right: auto; }
 .month-scroll { overflow-x: auto; }
 .month-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 12px; }
 .month-table th, .month-table td { padding: 6px 4px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: center; }
@@ -566,6 +693,12 @@ const activeText = computed({
 .innovation-grid em { color: var(--text-hue-3, #909399); font-style: normal; font-size: 12px; }
 .text-block textarea { width: 100%; }
 .text-counter { display: block; margin-top: 6px; color: var(--text-hue-3, #909399); font-size: 12px; }
+.approval-strip { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 10px 14px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
+.approval-strip-label { flex: none; font-size: 12px; color: var(--text-hue-3, #909399); }
+.approval-strip ol { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.approval-strip li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--secondary); }
+.approval-strip li.current { color: var(--primary); }
+.approval-strip li small { font-size: 11px; color: var(--text-hue-3, #909399); }
 .approval-flow { padding: 14px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
 .approval-flow h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
 .approval-flow ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }

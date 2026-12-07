@@ -1,13 +1,4 @@
-﻿<script lang="ts">
-/** 审批流模板：弹窗里选、外面按 id 取节点链，放模块级导出一份避免两处各写一遍 */
-export const flowTemplates = [
-  { id: 'standard', name: '标准两级审批', nodes: ['填报人提交', '部门负责人审核', '业务价值评审'] },
-  { id: 'pmo', name: 'PMO 复核加强', nodes: ['填报人提交', '部门负责人审核', 'PMO 复核', '业务价值评审'] },
-  { id: 'fast', name: '快速通道', nodes: ['填报人提交', '部门负责人审核'] },
-]
-</script>
-
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { deptOf } from './people'
 
@@ -65,14 +56,17 @@ const scope = ref('all')
 const template = ref('standard')
 const orgRows = ref<{ org: string; person: string }[]>([{ org: '', person: '' }])
 const urged = ref<string[]>([])
+/** 流程导入：上传文件名 + 识别预览（演示环境不解析真实 Excel） */
+const flowFileName = ref('')
+const flowPreviewRows = ref<{ project: string; node: string; person: string }[]>([])
+const flowProjectCount = computed(() => new Set(flowPreviewRows.value.map(row => row.project)).size)
+const flowNodeCount = computed(() => flowPreviewRows.value.length)
 
-const flowTemplatesList = flowTemplates
 const urgeTemplates = [
   '请在今日 18:00 前完成本期填报',
   '本期填报即将截止，请尽快提交',
   '填报内容有缺失，请补充后重新提交',
 ]
-const activeFlow = computed(() => flowTemplatesList.find(item => item.id === template.value) || flowTemplatesList[0])
 
 function reset() {
   picked.value = []
@@ -83,6 +77,8 @@ function reset() {
   template.value = 'standard'
   orgRows.value = [{ org: '', person: '' }]
   urged.value = [...(props.pending || [])]
+  flowFileName.value = ''
+  flowPreviewRows.value = []
 }
 
 watch(() => props.open, open => { if (open) reset() }, { immediate: true })
@@ -121,6 +117,22 @@ function onOrg(index: number, org: string) {
   error.value = ''
 }
 
+/** 选文件：只取文件名，识别结果按原型模板列给一份演示数据 */
+function onFlowFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  flowFileName.value = file.name
+  flowPreviewRows.value = [
+    { project: '智慧园区能耗管理平台', node: '部门负责人审核', person: '陈默' },
+    { project: '智慧园区能耗管理平台', node: 'PMO 复核', person: '周远' },
+    { project: '产线质检 AI 升级', node: '部门负责人审核', person: '李蔓' },
+    { project: '产线质检 AI 升级', node: 'PMO 复核', person: '周远' },
+    { project: '城市交通信号优化', node: '部门负责人审核', person: '周颂' },
+  ]
+  error.value = ''
+}
+
 function submit() {
   const mode = props.mode
   if (mode === 'assign' && !picked.value.length) { error.value = '请选择任务负责人'; return }
@@ -128,6 +140,7 @@ function submit() {
   if (mode === 'notify' && !picked.value.length) { error.value = '请选择至少 1 名知会人'; return }
   if (mode === 'urge' && !urged.value.length) { error.value = '请选择需要催办的待办项'; return }
   if (mode === 'revise' && !remark.value.trim()) { error.value = '请填写修订原因，将写入审批履历'; return }
+  if (mode === 'flow' && !flowFileName.value) { error.value = '请先选择流程文件'; return }
   if (mode === 'append-org') {
     const rows = orgRows.value.map(row => ({ org: row.org.trim(), person: row.person.trim() }))
     if (rows.some(row => !row.org || !row.person)) { error.value = '请为每个落地组织选择填报人'; return }
@@ -144,7 +157,7 @@ function submit() {
     remark: remark.value.trim(),
     orgs: [],
     scope: scope.value,
-    template: mode === 'flow' ? template.value : '',
+    template: mode === 'flow' ? 'import' : '',
     items: mode === 'urge' ? [...urged.value] : [],
   })
 }
@@ -289,33 +302,54 @@ function submit() {
           </div>
         </template>
 
-        <!-- 流程导入 -->
+        <!-- 流程导入：上传 Excel 按「项目名称 / 审批节点 / 审批人」三列识别 -->
         <template v-else>
-          <div class="act-field">
-            <span>审批流模板</span>
-            <div class="flow-list">
-              <label v-for="item in flowTemplatesList" :key="item.id" class="flow-card" :class="{ on: template === item.id }">
-                <input v-model="template" type="radio" :value="item.id" />
-                <span class="flow-body">
-                  <b>{{ item.name }}</b>
-                  <em>{{ item.nodes.join(' → ') }}</em>
-                </span>
-              </label>
+          <div class="flow-note">
+            <span class="flow-note-i" aria-hidden="true">i</span>
+            <div>
+              <b>模板列：项目名称 / 审批节点 / 审批人</b>
+              <p>同一项目多个节点按行顺序排列，节点与审批人用「|」或「、」分隔。支持 .csv 直接解析；.xlsx / .xls 在演示环境中按模板列示例识别。</p>
             </div>
           </div>
           <div class="act-field">
-            <span>应用后链路</span>
-            <ol class="flow-chain">
-              <li v-for="(node, index) in activeFlow.nodes" :key="node">
-                <i>{{ index + 1 }}</i><span>{{ node }}</span>
-              </li>
-            </ol>
+            <span>流程文件</span>
+            <div class="flow-upload">
+              <label class="flow-file-btn">
+                <span>选择文件</span>
+                <input type="file" accept=".csv,.xlsx,.xls" @change="onFlowFile" />
+              </label>
+              <span class="flow-file-name" :class="{ empty: !flowFileName }">{{ flowFileName || '未选择任何文件' }}</span>
+              <button v-if="flowFileName" type="button" class="link-btn" @click="flowFileName = ''; flowParsed = false">移除</button>
+            </div>
+            <div class="flow-drop" :class="{ on: !!flowFileName }">
+              <template v-if="flowFileName">
+                <b>{{ flowFileName }}</b>
+                <span>识别到 {{ flowProjectCount }} 个项目 · {{ flowNodeCount }} 条审批节点</span>
+              </template>
+              <template v-else>
+                <span class="flow-drop-icon" aria-hidden="true">⇪</span>
+                <span>选择 Excel / CSV 文件，系统按「项目名称 · 审批节点 · 审批人」三列自动识别每个项目的流程</span>
+              </template>
+            </div>
+          </div>
+          <div v-if="flowFileName" class="act-field">
+            <span>识别预览</span>
+            <div class="flow-preview">
+              <table>
+                <thead><tr><th>项目名称</th><th>审批节点</th><th>审批人</th></tr></thead>
+                <tbody>
+                  <tr v-for="(row, index) in flowPreviewRows" :key="index">
+                    <td>{{ row.project }}</td><td>{{ row.node }}</td><td>{{ row.person }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </template>
 
         <!-- 说明 -->
-        <label class="act-field" :class="{ 'is-required': mode === 'assign' || mode === 'revise' }">
-          <span>{{ mode === 'assign' ? '指派说明' : mode === 'revise' ? '修订原因' : mode === 'urge' ? '催办说明' : mode === 'flow' ? '流程说明' : '说明' }}</span>
+        <label v-if="mode !== 'flow'" class="act-field" :class="{ 'is-required': mode === 'assign' || mode === 'revise' }">
+          <span>{{ mode === 'assign' ? '指派说明' : mode === 'revise' ? '修订原因' : mode === 'urge' ? '催办说明' : '说明' }}</span>
           <textarea v-model="remark" rows="3" :placeholder="mode === 'revise' ? '说明为什么需要修订，审核人可追溯' : '补充一段说明，会随消息一起发出'"></textarea>
         </label>
 
@@ -323,10 +357,10 @@ function submit() {
       </div>
 
       <footer>
-        <span class="hint">此操作为本地演示，不会向他人发送真实消息。</span>
+        <span class="hint">{{ mode === 'flow' ? '导入结果仅作用于本任务的审批流配置。' : '此操作为本地演示，不会向他人发送真实消息。' }}</span>
         <span class="foot-gap"></span>
         <button type="button" class="normal" @click="emit('close')">取消</button>
-        <button type="button" class="primary" @click="submit">{{ okText }}</button>
+        <button type="button" class="primary" :disabled="mode === 'flow' && !flowFileName" @click="submit">{{ okText }}</button>
       </footer>
     </section>
   </div>
@@ -366,15 +400,30 @@ function submit() {
 .act-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
 .act-add:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
 
-.flow-list { display: flex; flex-direction: column; gap: 8px; }
-.flow-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-.flow-card.on { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
-.flow-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-weight: 400; }
-.flow-body b { font-size: 13px; font-weight: 600; color: var(--text-hue-1, #303133); }
-.flow-body em { font-size: 11px; font-style: normal; color: var(--text-hue-3, #909399); }
-.flow-chain { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 4px 0 0; list-style: none; }
-.flow-chain li { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; color: var(--text-hue-2, #606266); }
-.flow-chain i { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid var(--color-primary-hue-4, #5caeff); border-radius: 50%; background: #fff; color: var(--color-primary-hue-6, #0081ff); font-size: 11px; font-style: normal; flex: none; }
+/* 流程导入：说明条 + 文件选择 + 识别预览 */
+.flow-note { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); }
+.flow-note-i { flex: none; display: grid; width: 16px; height: 16px; margin-top: 2px; place-items: center; border-radius: 50%; background: var(--color-primary-hue-6, #0081ff); color: #fff; font-size: 11px; font-style: normal; }
+.flow-note b { display: block; font-size: 12px; font-weight: 600; color: var(--text-hue-1, #303133); }
+.flow-note p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--text-hue-3, #909399); }
+
+.flow-upload { display: flex; align-items: center; gap: 10px; }
+.flow-file-btn { position: relative; flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-1, #303133); font-size: 14px; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.flow-file-btn:hover { border-color: var(--color-primary-hue-4, #5caeff); color: var(--color-primary-hue-6, #0081ff); }
+.flow-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.flow-file-name { font-size: 13px; color: var(--text-hue-1, #303133); }
+.flow-file-name.empty { color: var(--text-hue-3, #909399); }
+.link-btn { border: 0; background: none; padding: 0; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+
+.flow-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 16px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); text-align: center; font-size: 12px; color: var(--text-hue-3, #909399); }
+.flow-drop.on { border-style: solid; border-color: var(--color-primary-hue-4, #5caeff); background: rgba(0, 129, 255, .04); color: var(--text-hue-2, #606266); }
+.flow-drop b { font-size: 13px; color: var(--text-hue-1, #303133); }
+.flow-drop-icon { font-size: 20px; line-height: 1; }
+
+.flow-preview { max-height: 160px; overflow: auto; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; }
+.flow-preview table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.flow-preview th, .flow-preview td { padding: 6px 10px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: left; white-space: nowrap; }
+.flow-preview th { position: sticky; top: 0; background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; }
+.flow-preview tr:last-child td { border-bottom: 0; }
 
 .ms { position: relative; }
 .ms-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); font-size: 14px; text-align: left; cursor: pointer; }
