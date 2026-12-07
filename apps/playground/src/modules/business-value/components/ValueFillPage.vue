@@ -526,8 +526,9 @@ const activeText = computed({
   gap: 10px;
 }
 /* 表头的「价值计算」入口：原型是点单元格，这里收到表头，避免和手填冲突 */
-.calc-entry { margin-left: auto; height: 26px; padding: 0 10px; border: 1px solid var(--color-primary-hue-4, #5caeff); border-radius: 13px; background: rgba(0, 129, 255, .06); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
-.calc-entry:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .12); }
+/* 走规范次要按钮：4px 圆角 + 1px 实线边。原来是 13px 圆角的胶囊，和全站按钮不是一套 */
+.calc-entry { margin-left: auto; height: 28px; padding: 0 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+.calc-entry:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .04); }
 .value-flag {
   display: flex;
   align-items: center;
@@ -632,7 +633,13 @@ const activeText = computed({
 }
 .category-menu button[aria-pressed="true"] { border-color: var(--color-primary-hue-3, #99ccff); background: var(--primary-light); color: var(--primary); font-weight: 600; }
 .menu-divider { margin: 2px 0; border-top: 1px solid var(--divider); }
-.fill-main { min-width: 0; display: grid; gap: 12px; }
+/*
+ * 主内容列既是容器也是栅格。
+ * 子项必须 min-width:0：栅格项的默认 min-width 是 auto，内部表格的最小内容宽度
+ * 会把整条轨道顶宽（1280 下落地组织 + 系统信息两栏把面板顶出容器 128px 就是这个原因）。
+ */
+.fill-main { min-width: 0; display: grid; gap: 12px; container: fill-main / inline-size; }
+.fill-main > * { min-width: 0; }
 .fill-panel { padding: 16px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
 .panel-heading { margin-bottom: 14px; }
 .panel-heading h2 { margin: 0; font-size: 16px; font-weight: 600; }
@@ -642,7 +649,12 @@ const activeText = computed({
 .value-condition button { padding: 4px 14px; border: 0; background: var(--surface); color: var(--secondary); font: inherit; cursor: pointer; }
 .value-condition button.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
 .value-condition button:disabled { cursor: not-allowed; }
-.economic-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+/*
+ * 三张汇总卡：放得下三列就三列，容器变窄自动落成两列 / 一列。
+ * 用 auto-fit + minmax(min(232px,100%),1fr)，232 是「标签 + 六位金额」的最小可读宽度；
+ * min(…,100%) 保证容器比 232 还窄时卡片自己不被顶出面板。
+ */
+.economic-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr)); gap: 12px; margin-bottom: 18px; }
 .economic-card { padding: 12px 14px; border: 1px solid var(--divider); border-radius: 6px; background: var(--bg-hue-1, #fcfcfc); }
 .economic-card:first-child { border-color: var(--color-primary-hue-3, #99ccff); box-shadow: inset 0 3px var(--primary); }
 .economic-card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--secondary); }
@@ -672,6 +684,13 @@ const activeText = computed({
 .month-summary-row th, .month-summary-row td { background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
 .fill-disabled { opacity: .55; pointer-events: none; }
 .innovation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+/* 创新价值 8 项固定三列，容器变窄才逐级减列（auto-fit 在这里会变成 4 列，不合适） */
+@container fill-main (max-width: 760px) {
+  .innovation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container fill-main (max-width: 460px) {
+  .innovation-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .innovation-grid label { display: flex; align-items: center; gap: 8px; }
 .innovation-grid span { flex: 0 0 68px; text-align: right; color: var(--secondary); font-size: 13px; }
 .innovation-grid input { flex: 1 1 0; min-width: 0; }

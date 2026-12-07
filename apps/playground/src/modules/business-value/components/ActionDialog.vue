@@ -383,7 +383,8 @@ function submit() {
 .act-block { display: flex; flex-direction: column; gap: 8px; }
 .act-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .act-chip { padding: 0 8px; height: 24px; line-height: 24px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); font-size: 12px; color: var(--text-hue-1, #303133); }
-.act-pill { height: 26px; padding: 0 10px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 13px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+/* 常用语按钮：规范次要按钮，4px 圆角 + 实线边（原来 dashed + 胶囊） */
+.act-pill { height: 28px; padding: 0 12px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
 .act-pill:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
 
 .urge-list { display: flex; flex-direction: column; gap: 4px; max-height: 168px; overflow: auto; padding: 8px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; }
@@ -397,7 +398,7 @@ function submit() {
 .org-row:first-of-type { margin-top: 4px; }
 .org-del { width: 32px; height: 32px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-3, #909399); font-size: 16px; line-height: 1; cursor: pointer; }
 .org-del:hover { border-color: #e6412e; color: #e6412e; }
-.act-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+.act-add { align-self: flex-start; height: 32px; padding: 0 14px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font-size: 13px; cursor: pointer; }
 .act-add:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
 
 /* 流程导入：说明条 + 文件选择 + 识别预览 */

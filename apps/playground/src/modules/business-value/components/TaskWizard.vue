@@ -473,7 +473,8 @@ function exportPreview() {
 .hint { margin: 0; font-size: 12px; color: var(--text-hue-3, #909399); }
 
 .sec-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.sec-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 15px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font-size: 13px; cursor: pointer; transition: all .15s ease; }
+/* 填写内容多选：规范次要按钮的圆角（原来 15px 是胶囊形） */
+.sec-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font-size: 13px; cursor: pointer; transition: all .15s ease; }
 .sec-pill:hover { border-color: var(--color-primary-hue-4, #5caeff); color: var(--color-primary-hue-6, #0081ff); }
 .sec-pill.on { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .08); color: var(--color-primary-hue-6, #0081ff); font-weight: 500; }
 .sec-pill span { font-size: 12px; }

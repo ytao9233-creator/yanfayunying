@@ -168,7 +168,7 @@ function submit() {
 .dist-del { width: 32px; height: 32px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-3, #909399); font-size: 16px; line-height: 1; cursor: pointer; }
 .dist-del:hover { border-color: #e6412e; color: #e6412e; }
 .dist-lock { display: grid; place-items: center; width: 32px; height: 22px; align-self: center; border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); font-size: 11px; color: var(--text-hue-3, #909399); }
-.dist-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+.dist-add { align-self: flex-start; height: 32px; padding: 0 14px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font-size: 13px; cursor: pointer; }
 .dist-add:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
 .dist-error { margin: 0; font-size: 12px; color: #e6412e; }
 .dist-note { margin: 0; padding: 10px 12px; border-radius: 4px; background: rgba(0, 129, 255, .06); font-size: 12px; color: var(--text-hue-2, #606266); }

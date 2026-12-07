@@ -96,16 +96,16 @@ function onChangeOnline(index: number, event: Event) {
             <button
               v-if="canRemoveOrg"
               type="button"
-              class="org-del"
+              class="link-btn"
               :aria-label="`删除 ${org}`"
               @click="emit('removeOrg', index)"
-            >×</button>
+            >删除</button>
           </div>
         </div>
         <p v-if="!organizations.length" class="panel-empty">暂无落地组织</p>
       </div>
 
-      <button v-if="orgEditable" type="button" class="ghost-add" @click="emit('addOrg')">＋ 添加落地组织</button>
+      <button v-if="orgEditable" type="button" class="add-btn" @click="emit('addOrg')">＋ 添加落地组织</button>
 
       <div class="org-tabs" role="group" aria-label="选择当前填报组织">
         <button
@@ -172,19 +172,27 @@ function onChangeOnline(index: number, event: Event) {
         </table>
       </div>
 
-      <button v-if="systemEditable" type="button" class="ghost-add" @click="emit('addSystem')">＋ 添加系统</button>
+      <button v-if="systemEditable" type="button" class="add-btn" @click="emit('addSystem')">＋ 添加系统</button>
     </section>
   </div>
 </template>
 
 <style scoped>
-/* 1:1 等宽：两块视觉权重一致，系统信息四列刚好放得下 */
+/*
+ * 两个面板：容器放得下就并排，放不下自动落成一列。
+ * 阈值 420 是按系统信息表的可读下限定的——四列（系统名 / 上线时间 / 时长 / 操作）
+ * 再窄就会把系统名压成省略号。原来用 @media 1180 判断视口宽度，
+ * 但真实可用宽度还要减去左侧类别菜单（174）和登录后的侧边栏，
+ * 1280 的窗口里面板只有 397，视口够宽不代表放得下，于是照样溢出。
+ * min(420px, 100%) 保证容器比 420 还窄时面板自身也不被顶出去。
+ */
 .org-sys-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: 14px;
   margin-bottom: 14px;
   align-items: stretch;
+  min-width: 0;
 }
 .org-sys-panel {
   display: flex;
@@ -206,53 +214,42 @@ function onChangeOnline(index: number, event: Event) {
  * 落地组织：能塞两列就两列，只有一个组织时占满整行。
  * 固定两列会让单组织项目右边空出半屏，和右边系统信息表一比就像缺了块内容。
  */
-.org-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 12px; }
+.org-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px 12px; }
 .org-item { display: grid; gap: 4px; min-width: 0; }
 .org-item-label { color: var(--text-hue-3, #909399); font-size: 11.5px; line-height: 16px; }
 .org-field { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .org-field input { flex: 1 1 auto; min-width: 0; height: 32px; }
 /* 只读态用纯文字，不再画输入框：画了反而像禁用控件，页签已经标出当前组织 */
 .org-text { flex: 1 1 auto; min-width: 0; overflow: hidden; height: 32px; color: var(--text-hue-1, #303133); font-size: 13px; line-height: 32px; text-overflow: ellipsis; white-space: nowrap; }
-.org-del {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--bg-card-hue-1, #f0f2f5);
-  color: var(--text-hue-3, #909399);
+
+/*
+ * 添加类按钮：走规范次要按钮（32 高 / 4px 圆角 / 1px 实线边），
+ * 左对齐贴内容左缘。原来用虚线上边框，视觉上像「空槽位」而不是按钮。
+ */
+.add-btn {
+  align-self: flex-start;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--input-border-hue-1, #d7dae0);
+  border-radius: 4px;
+  background: var(--input-bg-hue-1, #fff);
+  color: var(--color-primary-hue-6, #0081ff);
+  font: inherit;
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
-}
-.org-del:hover { background: #fde8e5; color: #d93026; }
-
-.ghost-add {
-  align-self: flex-start;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px dashed var(--input-border-hue-1, #d7dae0);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--color-primary-hue-6, #0081ff);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
   transition: border-color .15s ease, background .15s ease;
 }
-.ghost-add:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
+.add-btn:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .04); }
 
 /* 页签跟在面板里，贴着下方内容，选中的就是当前填报组织 */
-.org-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--divider-hue-1, #eceff5); }
+.org-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--divider-hue-1, #eceff5); }
+/* 选择组织的按钮走规范次要按钮（4px 圆角），不再是胶囊 */
 .org-tabs button {
-  height: 26px;
+  height: 28px;
   padding: 0 12px;
-  border: 1px solid var(--divider-hue-2, #e1e4eb);
-  border-radius: 13px;
+  border: 1px solid var(--input-border-hue-1, #d7dae0);
+  border-radius: 4px;
   background: var(--input-bg-hue-1, #fff);
   color: var(--text-hue-2, #606266);
   font: inherit;
@@ -264,7 +261,7 @@ function onChangeOnline(index: number, event: Event) {
 .org-tabs-hint { margin-left: auto; color: var(--text-hue-3, #909399); font-size: 11.5px; }
 
 /* 系统信息表：四列固定节奏，右两列窄，名称占大头 */
-.sys-table-wrap { min-width: 0; }
+.sys-table-wrap { min-width: 0; overflow-x: auto; }
 .sys-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .sys-table th,
 .sys-table td { padding: 7px 8px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: left; vertical-align: middle; }
@@ -280,9 +277,5 @@ function onChangeOnline(index: number, event: Event) {
 .link-btn { padding: 0; border: 0; background: transparent; color: var(--color-primary-hue-6, #0081ff); font: inherit; font-size: 12px; cursor: pointer; }
 .link-btn:hover { text-decoration: underline; }
 
-/* 窄屏退成一列，避免两个面板各剩半屏挤成两行文字 */
-@media (max-width: 1180px) {
-  .org-sys-row { grid-template-columns: minmax(0, 1fr); }
-  .org-items { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-}
+/* 窄屏退成一列由上面的 auto-fit 处理，组织项跟着再降一档 */
 </style>

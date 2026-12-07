@@ -246,7 +246,7 @@ function submit() {
 .calc-table .col-act { width: 44px; text-align: center; }
 .calc-del { width: 26px; height: 26px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-3, #909399); font-size: 14px; line-height: 1; cursor: pointer; }
 .calc-del:hover { border-color: #e6412e; color: #e6412e; }
-.calc-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
+.calc-add { align-self: flex-start; height: 32px; padding: 0 14px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--color-primary-hue-6, #0081ff); font-size: 13px; cursor: pointer; }
 .calc-add:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
 
 .calc-tip { margin: 0; padding: 8px 12px; border-radius: 4px; background: rgba(0, 129, 255, .06); font-size: 12px; color: var(--color-primary-hue-7, #0072e0); }
