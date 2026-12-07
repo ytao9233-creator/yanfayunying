@@ -9,6 +9,9 @@ import ValueStatusTag from './ValueStatusTag.vue'
 import TaskWizard, { type WizardPayload, type WizardProject } from './TaskWizard.vue'
 import DistributeDialog, { type DistRow } from './DistributeDialog.vue'
 import AuditDialog, { type AuditMode, type AuditResult } from './AuditDialog.vue'
+import AuditDetailDialog from './AuditDetailDialog.vue'
+import RejectDialog from './RejectDialog.vue'
+import CosignReviewDialog from './CosignReviewDialog.vue'
 import ActionDialog, { type ActionMode, type ActionPayload } from './ActionDialog.vue'
 import { defaultContact, personnelContacts } from './personnel-rules'
 import { peopleNames, personLabel } from './people'
@@ -825,6 +828,78 @@ function batchAudit() {
   openAuditDialog('batch', targets)
 }
 
+/* ---------- 审核详情 / 退回填报 / 完成会签 ----------
+ * 三个都是审核链路上的独立形态：详情负责看，退回要选退回节点，
+ * 会签要先写意见再确认下一环节。合成一个弹窗会让三种语义互相打岔。
+ */
+/** 只有进过审核流程的条目才有「审核详情」可看，待填报/待分发那些还没东西可审 */
+const AUDITABLE_STATUS = ['待审核', '会签中', '已审核', '已通过', '已退回']
+
+const auditDetailRow = ref<ProjectValueRow | null>(null)
+const auditDetailProject = ref<Project | null>(null)
+
+function openAuditDetail(project: Project) {
+  auditDetailProject.value = project
+  auditDetailRow.value = rowsOf([project])[0] || null
+}
+
+const rejectOpen = ref(false)
+const rejectTargets = ref<Project[]>([])
+
+function openReject(targets: Project[]) {
+  if (!targets.length) {
+    showToast('请先勾选需退回的条目')
+    return
+  }
+  rejectTargets.value = targets
+  rejectOpen.value = true
+}
+
+function batchReject() {
+  openReject(valueProjects.value.filter(project => selectedIds.value.includes(project.id) && project.status === '待审核'))
+}
+
+function onRejectConfirm(payload: { node: string; reason: string }) {
+  const nodeLabel = payload.node === 'dept' ? '部门负责人审核' : '项目负责人填报'
+  rejectTargets.value.forEach(project => {
+    project.status = '已退回'
+    ;(project.history ||= []).push({ action: `退回至${nodeLabel}`, actor: '周远', detail: payload.reason })
+  })
+  showToast(`已退回 ${rejectTargets.value.length} 条至${nodeLabel}，理由已写入审批履历`)
+  rejectOpen.value = false
+  selectedIds.value = []
+}
+
+const cosignReviewRow = ref<ProjectValueRow | null>(null)
+const cosignReviewProject = ref<Project | null>(null)
+
+function openCosignReview(project: Project) {
+  cosignReviewProject.value = project
+  cosignReviewRow.value = rowsOf([project])[0] || null
+}
+
+/** 从审核详情直接跳到完成会签：详情弹层先关掉，否则两个遮罩会叠在一起 */
+function fromDetailCosignReview() {
+  const project = auditDetailProject.value
+  auditDetailRow.value = null
+  auditDetailProject.value = null
+  if (project) openCosignReview(project)
+}
+
+function onCosignReviewConfirm(payload: { remark: string; nextNode: string; nextApprover: string }) {
+  const project = cosignReviewProject.value
+  if (!project) return
+  project.status = '已审核'
+  ;(project.history ||= []).push({
+    action: '完成会签',
+    actor: '周远',
+    detail: `${payload.remark}；下一环节：${payload.nextNode}（${payload.nextApprover}）`,
+  })
+  showToast(`会签已完成，已提交下一环节：${payload.nextNode}`)
+  cosignReviewRow.value = null
+  cosignReviewProject.value = null
+}
+
 function onAuditSubmit(payload: AuditResult) {
   const targets = auditTargets.value
   if (auditMode.value === 'cosign') {
@@ -1117,6 +1192,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </div>
         <div v-if="section === '价值审核'" class="status-actions">
           <button class="normal" :disabled="!projectList.length" @click="exportAudit">导出</button>
+          <button class="normal" :disabled="!selectedIds.length" @click="batchReject">退回填报（{{ selectedIds.length }}）</button>
           <button
             class="primary"
             :disabled="!selectedIds.length"
@@ -1319,11 +1395,13 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 <td class="col-actions">
 <button class="link" @click="openProjectDetails(p, $event)">查看详情</button>
 <template v-if="section==='价值审核'">
+<button v-if="AUDITABLE_STATUS.includes(p.status)" class="link" @click="openAuditDetail(p)">审核详情</button>
 <button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('audit', [p])">审核</button>
 <button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('cosign', [p])">发起会签</button>
+<button v-if="p.status==='待审核'" class="link" @click="openReject([p])">退回填报</button>
 <template v-if="p.status==='会签中'">
 <button class="link is-disabled" disabled title="会签处理中，暂不可审核">审核</button>
-<button class="link" @click="openAuditDialog('cosign-review', [p])">完成会签</button>
+<button class="link" @click="openCosignReview(p)">完成会签</button>
 </template>
 <button v-if="p.status==='已审核'||p.status==='已通过'" class="link" @click="openAction('revise', [p.name], [p])">发起修订</button>
 </template>
@@ -1421,14 +1499,43 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
     />
 
     <!-- 审核 / 批量审核 / 发起会签 / 完成会签共用一个弹窗 -->
-    <AuditDialog
-      :open="auditOpen"
+    <AuditDialog      :open="auditOpen"
       :mode="auditMode"
       :rows="auditRows"
       :people="peopleNames"
       :cosigners="auditTargets[0] ? cosigners[auditTargets[0].id] : []"
       @close="auditOpen = false"
       @submit="onAuditSubmit"
+    />
+
+    <!-- 审核详情：只读，底部可以继续发起会签 / 审核 / 完成会签 -->
+    <AuditDetailDialog
+      :open="!!auditDetailRow"
+      :row="auditDetailRow"
+      :cosigners="auditDetailProject ? cosigners[auditDetailProject.id] : []"
+      @close="auditDetailRow = null; auditDetailProject = null"
+      @audit="openAuditDialog('audit', auditDetailProject ? [auditDetailProject] : []); auditDetailRow = null"
+      @cosign="openAuditDialog('cosign', auditDetailProject ? [auditDetailProject] : []); auditDetailRow = null"
+      @cosign-review="fromDetailCosignReview"
+    />
+
+    <!-- 退回填报：要选退回节点，所以独立成型 -->
+    <RejectDialog
+      :open="rejectOpen"
+      :targets="rejectTargets.map(project => project.name)"
+      @close="rejectOpen = false"
+      @confirm="onRejectConfirm"
+    />
+
+    <!-- 完成会签：先写会签意见，再确认下一环节 -->
+    <CosignReviewDialog
+      :open="!!cosignReviewRow"
+      :name="cosignReviewRow?.name || ''"
+      :code="cosignReviewRow?.code"
+      :field="cosignReviewRow?.field"
+      :cosigners="cosignReviewProject ? (cosigners[cosignReviewProject.id] || []) : []"
+      @close="cosignReviewRow = null; cosignReviewProject = null"
+      @confirm="onCosignReviewConfirm"
     />
 
     <!-- 指派 / 知会 / 催办 / 修订 / 追加落地组织 / 流程导入 -->
