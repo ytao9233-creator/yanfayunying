@@ -1,7 +1,8 @@
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 import { authRequestClient } from '@boe/plugin-request'
 import { getModel } from '@boe/plugin-model'
 import routes from '../.boe/routes'
+import { canSeePersonnel, currentRole } from '../modules/business-value/role-view'
 
 interface ITab {
   name: string
@@ -266,6 +267,31 @@ function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
   )
 }
 
+/** 只对统筹推进组开放的入口（原型 navMenu 里挂在 pm 分支下） */
+const ROLE_ONLY_PATHS = new Set(['/business-value/personnel'])
+
+/**
+ * 侧边栏按当前演示角色收窄。
+ * 原型 navMenu()：`pm → [看板, 管理, 人员配置]`，项目经理A 与价值审核人只有前两项——
+ * 人员配置在原型里本来就不是他们能看到的页面，所以这里连入口一起摘掉，
+ * 而不是让人点进去看到一张自己改不了的表。
+ */
+function filterMenuByRole(nodes: IMenuNode[]): IMenuNode[] {
+  if (canSeePersonnel(currentRole.value)) return nodes
+  const filterNode = (node: IMenuNode): IMenuNode | null => {
+    if (node.path && ROLE_ONLY_PATHS.has(node.path)) return null
+    if (node.children?.length) {
+      const children = node.children
+        .map(filterNode)
+        .filter((child): child is IMenuNode => child !== null)
+      // 子项被摘空的父节点一起收掉，避免留下一个点不开的空分组
+      return children.length ? { ...node, children } : null
+    }
+    return node
+  }
+  return nodes.map(filterNode).filter((node): node is IMenuNode => node !== null)
+}
+
 export default function menu() {
   const state = reactive({
     isMenuCollapsed: false,
@@ -306,13 +332,20 @@ export default function menu() {
     return nodes.map(filterNode).filter((n): n is IMenuNode => n !== null)
   }
 
+  /* 菜单全量（已过权限），按角色收窄的结果才是真正渲染用的 menuList */
+  let baseMenuList: IMenuNode[] = []
+  const applyMenuByRole = () => {
+    state.menuList = filterMenuByRole(baseMenuList)
+  }
+
   // 菜单从后端获取，同时合并路由表确保所有页面可见
   const loadMenu = async () => {
     const fallbackMenu = buildMenuFromRoutes()
 
     // 本地预览时不依赖不可用的内网菜单服务
     if (import.meta.env.DEV) {
-      state.menuList = normalizeMenu(fallbackMenu)
+      baseMenuList = normalizeMenu(fallbackMenu)
+      applyMenuByRole()
       return
     }
 
@@ -326,12 +359,20 @@ export default function menu() {
       })
 
       const backendMenu = data?.children ?? []
-      state.menuList = normalizeMenu(mergeMenu(backendMenu, fallbackMenu))
+      baseMenuList = normalizeMenu(mergeMenu(backendMenu, fallbackMenu))
     } catch (e) {
       console.error('loadMenu failed', e)
-      state.menuList = normalizeMenu(fallbackMenu)
+      baseMenuList = normalizeMenu(fallbackMenu)
     }
+    applyMenuByRole()
   }
+
+  /*
+   * 演示角色切换：只重算侧边栏，不重新请求菜单。
+   * 切走后如果当前正停在「人员配置」，由页面级切换控件自己跳回业务价值管理，
+   * 这里不负责路由（菜单模型不该知道路由怎么走）。
+   */
+  watch(currentRole, applyMenuByRole)
 
   const addTab = (tab: ITab) => {
     if (!state.tabs.some((t) => t.path === tab.path)) {

@@ -18,60 +18,36 @@ import { peopleNames, personLabel } from './people'
 import { approvedValue, innovationValue, periodValue } from './project-value-data'
 import { projectValueColumns, type ProjectValueRow } from './project-value-columns'
 import { vStickyShadow } from './sticky-shadow'
+import { currentRole, defaultSectionOf, sectionsOf } from '../role-view'
 
 type Task = { id: number; name: string; period: string; count: number; done: number; start: string; end: string; status: string; description: string; projects: string[]; categories?: string[]; owner?: string; flow?: string[]; importFile?: string; importTime?: string }
 type HistoryEntry = { action: string; actor: string; detail: string }
 type Project = { id: number; name: string; direction: string; detail: string; field: string; organization: string; pm: string; value: string; status: string; read: boolean; reportPeriod?: string; history?: HistoryEntry[]; distributedTo?: string[] }
 const sections = ['价值收集', '价值填报', '价值审核', '价值阅知']
 /*
- * 角色切换（对齐原型 hubTabsForRole）。
- * 功能入口默认都收在「统筹推进组」底下——它是唯一能看到全部四个页签的角色；
- * 只有真正按角色互斥的部分（收集页签的可见性、审核页的默认落点）才用切换兜住。
- *
- * 这是个「看同一份页面在不同角色下长什么样」的演示脚手架，不是业务功能，
- * 所以不放在页签行里（会让人以为系统真有切换身份的入口），收成右下角的悬浮控件。
+ * 角色是应用级状态（见 ../role-view）：侧边栏、看板取数、这里的页签都跟着它走，
+ * 所以这里只读不写，切换动作发生在页面级的悬浮控件里。
+ * 相关分支照原型 hubTabsForRole() / hubDefault()：
+ *   统筹推进组 → 四个页签，默认价值收集
+ *   项目经理A  → 无价值收集，默认价值填报
+ *   价值审核人 → 无价值收集，默认价值审核
  */
-const ROLE_OPTIONS = [
-  { label: '统筹推进组', short: '统筹推进组', value: 'pm', desc: '四个页签全部可见' },
-  { label: '项目经理A（直接填报人）', short: '项目经理A', value: 'pmA', desc: '不参与收集，落到价值填报' },
-  { label: '价值审核人', short: '价值审核人', value: 'auditor', desc: '不参与收集，落到价值审核' },
-]
-const role = ref<'pm' | 'pmA' | 'auditor'>('pm')
-const activeRole = computed(() => ROLE_OPTIONS.find(item => item.value === role.value) || ROLE_OPTIONS[0])
 /** 非统筹推进组看不到「价值收集」：收集是发起任务的动作，填报人和审核人不参与 */
-const visibleSections = computed(() => (role.value === 'pm' ? sections : sections.filter(item => item !== '价值收集')))
-
-/* 悬浮角色面板的状态先声明：switchRole 选完要顺手把面板收起来 */
-const rolePicker = ref(false)
-const rolePickerStyle = ref<Record<string, string>>({})
-function closeRolePicker() {
-  rolePicker.value = false
-}
-function toggleRolePicker(event: MouseEvent) {
-  if (rolePicker.value) {
-    closeRolePicker()
-    return
-  }
-  const button = event.currentTarget as HTMLElement | null
-  if (!button) return
-  const rect = button.getBoundingClientRect()
-  /* 控件贴在右下角，面板一律向上展开，所以只算 right / bottom */
-  rolePickerStyle.value = {
-    right: `${Math.max(8, window.innerWidth - rect.right)}px`,
-    bottom: `${Math.max(8, window.innerHeight - rect.top + 8)}px`,
-  }
-  rolePicker.value = true
-}
-
-function switchRole(next: string) {
-  role.value = (next as 'pm' | 'pmA' | 'auditor') || 'pm'
-  closeRolePicker()
-  if (!visibleSections.value.includes(section.value)) {
-    switchSection(role.value === 'auditor' ? '价值审核' : '价值填报')
-  }
-}
-const section = ref('价值收集')
+const visibleSections = computed(() => sectionsOf(currentRole.value, sections))
+const section = ref(defaultSectionOf(currentRole.value))
 const filter = ref('全部')
+/*
+ * 原型 fillScopeTasks()：`if (S.role === 'pm' || S.role === 'auditor') return []`。
+ * 三个演示角色里只有项目经理A 是「直接填报人」，统筹推进组由 AI+接口人与项目经理B 维护，
+ * 价值审核人只审不填，这两者进「价值填报」都只看得到空表 + 一句视角说明。
+ */
+const hasFillTasks = computed(() => currentRole.value === 'pmA')
+/** 价值填报页头那句视角说明，文案照原型 wbDesc 逐字取 */
+const fillDesc = computed(() => {
+  if (currentRole.value === 'pm') return '统筹推进组视角：价值填报由 AI+接口人与项目经理B维护，本页不展示填报任务。'
+  if (currentRole.value === 'auditor') return '价值审核人视角：本页不展示填报任务。'
+  return '项目经理A视角：待填报任务可直接去填报，或分发给其他负责人；分发完成后在「已分发」页签查看详情。'
+})
 const keyword = ref('')
 const period = ref('全部')
 const direction = ref('全部')
@@ -274,6 +250,8 @@ function matchesStatusTab(project: Project, tab: string) {
 }
 
 const projectList = computed(() => projects.value.filter(p => {
+  // 没有填报任务的角色，整张填报表就是空的（原型 fillScopeTasks 返回空数组）
+  if (section.value === '价值填报' && !hasFillTasks.value) return false
   const currentStatus = section.value === '价值阅知' ? (p.read ? '已阅' : '待阅') : p.status
   const searchable = `${p.name} ${projectCode(p)}`.toLowerCase()
   return matchesStatusTab(p, filter.value)
@@ -446,9 +424,24 @@ watch([section, filtersExpanded, taskDetail, filter], () => {
   requestAnimationFrame(syncTableStickyOffset)
 }, { flush: 'post' })
 
+/*
+ * 角色换了就回到该角色的默认页签（原型 hubDefault）。
+ * 页面已经在「业务价值管理」时只有这条 watch 会触发；从看板/人员配置切过来的情形
+ * 由页面级的切换控件先跳到本页，本组件重新挂载时 section 初始值已经是对的。
+ */
+watch(currentRole, role => {
+  taskDetail.value = null
+  filtersExpanded.value = false
+  section.value = defaultSectionOf(role)
+  resetFilters()
+})
+
 const count = (tab: string) => section.value === '价值收集'
   ? tasks.value.filter(task => tab === '全部' || task.status === tab).length
-  : projects.value.filter(project => matchesStatusTab(project, tab)).length
+  // 填报表为空时页签计数也归零，否则会出现「全部(9) 但表里一条没有」
+  : section.value === '价值填报' && !hasFillTasks.value
+    ? 0
+    : projects.value.filter(project => matchesStatusTab(project, tab)).length
 function businessSubdivision(project: Project) {
   const mapping: Record<string, string> = {
     '智慧城市中心':'智慧城市事业部', '交通业务中心':'交通业务部', '智能制造中心':'智能制造事业部',
@@ -763,15 +756,11 @@ function toggleRowMore(project: Project, event: MouseEvent) {
 
 function onDocumentPointerDown(event: MouseEvent) {
   const target = event.target as HTMLElement | null
-  // 悬浮角色面板：点面板外收起（面板和按钮自己带 data-role-float）
-  if (!target?.closest('[data-role-float]')) closeRolePicker()
   if (target?.closest('[data-row-more], [data-row-more-pop]')) return
   closeRowMore()
 }
 function onDocumentKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape') return
-  closeRowMore()
-  closeRolePicker()
+  if (event.key === 'Escape') closeRowMore()
 }
 
 /** 原型的「添加落地组织」：已分发过的走再次分发，否则按追加处理 */
@@ -1273,6 +1262,12 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       </div>
     </template>
     <template v-else>
+      <!--
+        价值填报的视角说明：原型把它放在页面标题下的 page-desc 里。
+        本页的「标题」就是上面那排页签，所以紧跟在页签下面画一行灰字，
+        位置和原型一致——它是页面说明，不是表格的提示条，不该跑进卡片里。
+      -->
+      <p v-if="section === '价值填报'" class="page-desc">{{ fillDesc }}</p>
       <div class="status-bar">
         <div class="status-tabs" role="group" aria-label="按状态切换">
           <button v-for="t in tabs" :key="t" :class="{ active: filter === t }" :aria-pressed="filter === t" @click="filter = t">
@@ -1680,46 +1675,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </footer>
       </section>
     </div>
-    <!--
-      演示用的角色切换：不进页签行、不进导航，摆在右下角当悬浮控件。
-      它是「看同一份页面在不同角色下长什么样」的脚手架而不是业务功能，
-      放在页面上会让人误以为系统里真有一个「切换身份」的入口；
-      所以样式也刻意用虚线边 + 「演示」角标，和业务控件区分开。
-    -->
-    <div v-if="!taskDetail && !projectDetail && !fillTarget" class="role-float" data-role-float>
-      <div v-if="rolePicker" class="role-float-panel" :style="rolePickerStyle" data-role-float role="menu" aria-label="切换查看视角">
-        <p class="role-float-title">切换查看视角</p>
-        <button
-          v-for="option in ROLE_OPTIONS"
-          :key="option.value"
-          type="button"
-          class="role-float-option"
-          :class="{ 'is-active': option.value === role }"
-          role="menuitemradio"
-          :aria-checked="option.value === role"
-          @click="switchRole(option.value)"
-        >
-          <span class="role-float-option-label">{{ option.label }}</span>
-          <small>{{ option.desc }}</small>
-          <span v-if="option.value === role" class="role-float-check" aria-hidden="true">✓</span>
-        </button>
-        <p class="role-float-note">仅用于对照原型，切换后该角色看不到的入口会被隐藏。</p>
-      </div>
-      <button
-        type="button"
-        class="role-float-trigger"
-        :aria-expanded="rolePicker"
-        aria-haspopup="menu"
-        title="演示用：切换查看视角"
-        @click="toggleRolePicker"
-      >
-        <span class="role-float-badge">演示</span>
-        <span class="role-float-current">{{ activeRole.short }}</span>
-        <svg class="role-float-caret" :class="{ 'is-open': rolePicker }" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="m4 10 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-    </div>
     <div v-if="toastMsg" class="value-toast" role="status">{{ toastMsg }}</div>
   </div>
 </template>
@@ -1728,6 +1683,19 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 .value-management{color:var(--text-hue-1,#303133);font-size:14px}.subnav{display:flex;gap:24px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);overflow:auto}.subnav button{border:0;background:none;padding:12px 2px;color:var(--text-hue-2,#606266);white-space:nowrap;cursor:pointer}.subnav button.active{color:var(--color-primary-hue-6,#0081ff);font-weight:600;box-shadow:inset 0 -2px var(--color-primary-hue-6,#0081ff)}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:var(--bg-elevated,#fff)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
 /* sticky 只吸附到内容盒底部，卡片 20px 内边距会留一条空白，用同色块补齐到卡片边缘 */
 .pager::after{content:'';position:absolute;left:0;right:0;top:100%;height:20px;background:var(--bg-hue-1,#fcfcfc)}.pager-info{margin-right:4px;color:var(--text-hue-3,#909399)}.pager button{min-width:28px;height:28px;padding:0 8px}.pager .page-active{color:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);font-weight:600}.muted{color:var(--text-hue-3,#909399)}.summary{display:flex;gap:16px;margin:20px 0}.summary div{flex:1;padding:16px;background:var(--bg-card-hue-1,#f5f7fa);border-radius:4px}.summary b{display:block;font-size:24px;color:var(--color-primary-hue-6,#0081ff);margin-top:8px}.modal-backdrop{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--bg-elevated,#fff);color:var(--text-hue-1,#303133);border-radius:8px;padding:20px 24px;box-shadow:var(--box-shadow-base,0 4px 16px #0002)}.modal header{display:flex;align-items:center;justify-content:space-between;font-size:16px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);padding-bottom:14px}.close{border:0;background:none;font-size:24px;cursor:pointer;color:#909399}.steps{padding:18px 0;color:var(--color-primary-hue-6,#0081ff);font-weight:600}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid label,.modal>label{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}.choices,.project-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.choices label,.project-options label{display:flex;flex-direction:row;align-items:center;gap:4px}.project-options{display:grid;grid-template-columns:1fr 1fr;max-height:300px;overflow:auto}textarea{height:80px;resize:vertical;padding:8px}.modal footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--divider-hue-2,#e1e4eb);margin-top:24px;padding-top:16px}@media(max-width:700px){.form-grid,.project-options{grid-template-columns:1fr}.wide{grid-column:auto}.summary{flex-wrap:wrap}.summary div{min-width:120px}}
+
+/*
+ * 页签下的视角说明（原型 .page-desc：12.5px / --ink-3 / max-width 820px）。
+ * 页签栏画了 1px 下边框，说明文字要跟它错开一点距离，否则会像页签的一部分；
+ * 下面 .status-bar 自带 14px 上内边距，所以这里只补上边距。
+ */
+.page-desc {
+  margin: 10px 0 0;
+  max-width: 820px;
+  color: var(--text-hue-3, #909399);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
 
 .value-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:16px; margin:24px 0; background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; }
 .summary-group { border:1px solid var(--divider-hue-2,#e1e4eb); border-top:4px solid var(--color-primary-hue-6,#0081ff); border-radius:6px; padding:16px; }
@@ -2098,40 +2066,6 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .dist-field textarea { padding:8px 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:var(--input-bg-hue-1,#fff); color:inherit; font:inherit; resize:vertical; }
 .value-toast { position:fixed; left:50%; bottom:40px; z-index:1200; transform:translateX(-50%); padding:10px 20px; border-radius:6px; background:rgba(48,49,51,.92); color:#fff; font-size:13px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
 
-/* 角色切换：跟页签同一行靠右，切走「价值收集」后页签变少，靠 margin-left:auto 保持右侧不动 */
-/*
- * 演示脚手架：右下角悬浮的角色切换。
- * 视觉上故意和业务控件拉开距离——虚线边、小号字、加「演示」角标，
- * 一眼能看出它不是页面功能；z-index 压在所有弹窗（1000 起）之下，开弹窗时自动被盖住。
- */
-/*
- * 位置：贴着视口右下角、落在页面 24px 内边距那条空白带上，
- * 只压到卡片底边的圆角处，尽量不去盖表格最后一行的操作列。
- */
-.role-float { position:fixed; right:16px; bottom:6px; z-index:900; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
-.role-float-trigger { display:flex; align-items:center; gap:8px; height:30px; padding:0 10px 0 6px; border:1px dashed var(--color-primary-hue-3,#99caff); border-radius:999px; background:var(--bg-elevated,#fff); box-shadow:0 6px 18px rgba(15,23,42,.12); color:var(--text-hue-2,#606266); font-size:12px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
-.role-float-trigger:hover { border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 8px 22px rgba(15,23,42,.16); }
-.role-float-trigger:focus-visible { outline:none; border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 0 0 2px var(--input-focus-shadow-color,var(--color-primary-hue-1,#e6f2ff)); }
-.role-float-badge { padding:2px 6px; border-radius:999px; background:var(--color-primary-hue-1,#e6f2ff); color:var(--color-primary-hue-6,#0081ff); font-size:11px; font-weight:600; line-height:1.5; }
-.role-float-current { color:var(--text-hue-1,#303133); font-weight:600; }
-.role-float-caret { width:14px; height:14px; color:var(--text-hue-3,#909399); transition:transform .15s ease; }
-.role-float-caret.is-open { transform:rotate(180deg); }
-.role-float-panel { position:fixed; z-index:901; width:236px; padding:6px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; background:var(--bg-elevated,#fff); box-shadow:0 12px 28px rgba(15,23,42,.16); }
-.role-float-title { margin:4px 8px 6px; color:var(--text-hue-3,#909399); font-size:11px; letter-spacing:.04em; }
-.role-float-option { position:relative; display:grid; gap:2px; width:100%; padding:8px 26px 8px 10px; border:0; border-radius:6px; background:transparent; color:var(--text-hue-1,#303133); text-align:left; cursor:pointer; }
-.role-float-option:hover { background:var(--bg-card-hue-1,#f5f7fa); }
-/*
- * 选中态用半透明主色叠上去，而不是直接铺 --color-primary-hue-1：
- * 那个 token 在深色下仍是浅蓝（#e6f2ff），配上深色模式的浅色文字就看不清了。
- * 半透明叠色在深浅两套底色上都能读。
- */
-.role-float-option.is-active { background:rgba(0,129,255,.12); }
-.role-float-option.is-active .role-float-option-label { color:var(--color-primary-hue-6,#0081ff); }
-.role-float-option-label { font-size:13px; font-weight:600; }
-.role-float-option small { color:var(--text-hue-3,#909399); font-size:11px; }
-.role-float-check { position:absolute; top:9px; right:10px; color:var(--color-primary-hue-6,#0081ff); font-size:12px; }
-.role-float-note { margin:6px 8px 2px; padding-top:6px; border-top:1px dashed var(--divider-hue-2,#e1e4eb); color:var(--text-hue-3,#909399); font-size:11px; line-height:1.5; }
-@media (max-width:700px){ .role-float{right:12px; bottom:6px;} .role-float-panel{width:min(236px,calc(100vw - 24px));} }
 /* 任务数据导入：原生 file input 没法定制，盖在按钮上做成整块可点 */
 .file-trigger { position:relative; display:inline-flex; align-items:center; }
 .file-trigger input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }

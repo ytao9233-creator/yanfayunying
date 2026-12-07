@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
+import { useRouter } from 'boe'
 import ValueDashboard from './ValueDashboard.vue'
 import ValueManagement from './ValueManagement.vue'
 import PersonnelConfig from './PersonnelConfig.vue'
+import { activeRole, canSeePersonnel, currentRole, VIEW_ROLES, type ViewRole } from '../role-view'
 
 export type ValueSection = 'dashboard' | 'management' | 'personnel'
 
@@ -16,6 +18,49 @@ const modules = {
 }
 const detailOpen = ref(false)
 const current = computed(() => modules[props.section] || ValueDashboard)
+
+const router = useRouter()
+
+/*
+ * 切换角色（原型 roleSwitch）：角色换完一律回到「业务价值管理」，
+ * 具体落到哪个页签由管理页按 hubDefault() 自己重置——
+ * 否则从人员配置/看板切到项目经理A 时，会停在一个这个角色根本没有的页面上。
+ */
+const rolePicker = ref(false)
+const rolePickerStyle = ref<Record<string, string>>({})
+
+function toggleRolePicker(event: MouseEvent) {
+  if (rolePicker.value) {
+    rolePicker.value = false
+    return
+  }
+  const button = event.currentTarget as HTMLElement | null
+  if (!button) return
+  const rect = button.getBoundingClientRect()
+  /* 控件贴在右下角，面板一律向上展开，所以只算 right / bottom */
+  rolePickerStyle.value = {
+    right: `${Math.max(8, window.innerWidth - rect.right)}px`,
+    bottom: `${Math.max(8, window.innerHeight - rect.top + 8)}px`,
+  }
+  rolePicker.value = true
+}
+
+function pickRole(next: ViewRole) {
+  rolePicker.value = false
+  currentRole.value = next
+  if (props.section !== 'management') router.push('/business-value/management')
+}
+
+/*
+ * 兜底：深链接 / 浏览器前进后退直接落到「人员配置」时，若当前角色没有这个
+ * 入口（原型 navMenu 只对统筹推进组开放），就退回业务价值管理。
+ * 正常切换路径由 pickRole 负责跳转，这里只防止侧边栏隐藏掉的页面还能被地址栏打开。
+ */
+watchEffect(() => {
+  if (props.section === 'personnel' && !canSeePersonnel(currentRole.value)) {
+    router.push('/business-value/management')
+  }
+})
 </script>
 
 <template>
@@ -23,6 +68,47 @@ const current = computed(() => modules[props.section] || ValueDashboard)
     <main class="value-content" :class="{ 'card-container': !detailOpen }">
       <component :is="current" @detail-change="detailOpen = $event" />
     </main>
+
+    <!--
+      演示用的角色切换：不进页签行、不进导航，摆在右下角当悬浮控件。
+      它是「看同一份页面在不同角色下长什么样」的脚手架而不是业务功能，
+      放在页面上会让人误以为系统里真有一个「切换身份」的入口；
+      所以样式也刻意用虚线边 + 「演示」角标，和业务控件区分开。
+    -->
+    <div v-if="!detailOpen" class="role-float" data-role-float>
+      <div v-if="rolePicker" class="role-float-panel" :style="rolePickerStyle" data-role-float role="menu" aria-label="切换查看视角">
+        <p class="role-float-title">切换查看视角</p>
+        <button
+          v-for="option in VIEW_ROLES"
+          :key="option.value"
+          type="button"
+          class="role-float-option"
+          :class="{ 'is-active': option.value === currentRole }"
+          role="menuitemradio"
+          :aria-checked="option.value === currentRole"
+          @click="pickRole(option.value)"
+        >
+          <span class="role-float-option-label">{{ option.label }}</span>
+          <small>{{ option.desc }}</small>
+          <span v-if="option.value === currentRole" class="role-float-check" aria-hidden="true">✓</span>
+        </button>
+        <p class="role-float-note">仅用于对照原型，切换后该角色看不到的入口会被隐藏。</p>
+      </div>
+      <button
+        type="button"
+        class="role-float-trigger"
+        :aria-expanded="rolePicker"
+        aria-haspopup="menu"
+        title="演示用：切换查看视角"
+        @click="toggleRolePicker"
+      >
+        <span class="role-float-badge">演示</span>
+        <span class="role-float-current">{{ activeRole.short }}</span>
+        <svg class="role-float-caret" :class="{ 'is-open': rolePicker }" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 10 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
   </div>
 </template>
 
@@ -50,6 +136,33 @@ const current = computed(() => modules[props.section] || ValueDashboard)
 }
 .value-content { flex: 1; min-height: 0; overflow: auto; }
 @media (max-width: 700px) { .value-page { padding: 16px; } }
+
+/*
+ * 演示脚手架：右下角悬浮的角色切换。
+ * 视觉上故意和业务控件拉开距离——虚线边、小号字、加「演示」角标，
+ * 一眼能看出它不是页面功能；z-index 压在所有弹窗（1000 起）之下，开弹窗时自动被盖住。
+ * 位置贴着视口右下角、落在页面 24px 内边距那条空白带上，只压到卡片底边的圆角处。
+ */
+.role-float { position:fixed; right:16px; bottom:6px; z-index:900; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.role-float-trigger { display:flex; align-items:center; gap:8px; height:30px; padding:0 10px 0 6px; border:1px dashed var(--color-primary-hue-3,#99caff); border-radius:999px; background:var(--bg-elevated,#fff); box-shadow:0 6px 18px rgba(15,23,42,.12); color:var(--text-hue-2,#606266); font-size:12px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
+.role-float-trigger:hover { border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 8px 22px rgba(15,23,42,.16); }
+.role-float-trigger:focus-visible { outline:none; border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 0 0 2px var(--input-focus-shadow-color,var(--color-primary-hue-1,#e6f2ff)); }
+.role-float-badge { padding:2px 6px; border-radius:999px; background:var(--color-primary-hue-1,#e6f2ff); color:var(--color-primary-hue-6,#0081ff); font-size:11px; font-weight:600; line-height:1.5; }
+.role-float-current { color:var(--text-hue-1,#303133); font-weight:600; }
+.role-float-caret { width:14px; height:14px; color:var(--text-hue-3,#909399); transition:transform .15s ease; }
+.role-float-caret.is-open { transform:rotate(180deg); }
+.role-float-panel { position:fixed; z-index:901; width:236px; padding:6px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; background:var(--bg-elevated,#fff); box-shadow:0 12px 28px rgba(15,23,42,.16); }
+.role-float-title { margin:4px 8px 6px; color:var(--text-hue-3,#909399); font-size:11px; letter-spacing:.04em; }
+.role-float-option { position:relative; display:grid; gap:2px; width:100%; padding:8px 26px 8px 10px; border:0; border-radius:6px; background:transparent; color:var(--text-hue-1,#303133); text-align:left; cursor:pointer; }
+.role-float-option:hover { background:var(--bg-card-hue-1,#f5f7fa); }
+/* 选中态用半透明主色叠上去：--color-primary-hue-1 在深色下仍是浅蓝，配浅色文字会看不清 */
+.role-float-option.is-active { background:rgba(0,129,255,.12); }
+.role-float-option.is-active .role-float-option-label { color:var(--color-primary-hue-6,#0081ff); }
+.role-float-option-label { font-size:13px; font-weight:600; }
+.role-float-option small { color:var(--text-hue-3,#909399); font-size:11px; }
+.role-float-check { position:absolute; top:9px; right:10px; color:var(--color-primary-hue-6,#0081ff); font-size:12px; }
+.role-float-note { margin:6px 8px 2px; padding-top:6px; border-top:1px dashed var(--divider-hue-2,#e1e4eb); color:var(--text-hue-3,#909399); font-size:11px; line-height:1.5; }
+@media (max-width:700px){ .role-float{right:12px; bottom:6px;} .role-float-panel{width:min(236px,calc(100vw - 24px));} }
 </style>
 
 <style>

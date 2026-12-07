@@ -3,7 +3,6 @@ import { computed, reactive, ref } from 'vue'
 import { personnelContacts, personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
 import { vStickyShadow } from './sticky-shadow'
 import SpecSelect from '#/components/SpecSelect.vue'
-import StaffRoleConfig from './StaffRoleConfig.vue'
 const dialogOpen = ref(false)
 const deleting = ref<Config | null>(null)
 const editingId = ref<number | null>(null)
@@ -44,10 +43,11 @@ function remove() {
 
 <template>
   <section class="personnel" aria-label="人员配置">
-    <!-- 角色识别规则：接口人是怎么被认出来的，四种方式 -->
-    <StaffRoleConfig />
     <div class="personnel-header">
-      <div><h2>AI+接口人配置</h2></div>
+      <div>
+        <h2>人员配置</h2>
+        <p>按 AI+方向、细分方向与业务领域配置对应接口人；新增或编辑时自动校验重复配置。</p>
+      </div>
       <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
     </div>
     <div class="personnel-summary"><strong>{{ rows.length }} 条配置</strong><span>未选择 AI+细分方向或业务领域时，统一按“全选”匹配</span></div>
@@ -55,8 +55,8 @@ function remove() {
       <table class="personnel-table">
         <thead><tr><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>接口人</th><th>操作</th></tr></thead>
         <tbody>
-          <tr v-for="row in rows" :key="row.id"><td>{{ row.direction }}</td><td>{{ row.subdivision }}</td><td>{{ row.domain }}</td><td>{{ row.contact }}</td><td><button class="personnel-link" @click="openEditor(row)">编辑</button><button class="personnel-link danger" @click="deleting = row">删除</button></td></tr>
-          <tr v-if="!rows.length"><td colspan="5" class="personnel-empty">暂无配置</td></tr>
+          <tr v-for="row in rows" :key="row.id"><td>{{ row.direction }}</td><td :class="{ 'staff-all': row.subdivision === '全选' }">{{ row.subdivision }}</td><td :class="{ 'staff-all': row.domain === '全选' }">{{ row.domain }}</td><td><span class="staff-person"><span class="staff-avatar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-6 6a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg></span><span>{{ row.contact }}</span></span></td><td><button class="personnel-link" @click="openEditor(row)">编辑</button><button class="personnel-link danger" @click="deleting = row">删除</button></td></tr>
+          <tr v-if="!rows.length"><td colspan="5" class="personnel-empty">暂无人员配置，点击右上角「添加AI+接口人」新增</td></tr>
         </tbody>
       </table>
     </div>
@@ -88,7 +88,12 @@ function remove() {
 .personnel { --sticky-shadow: rgba(15,23,42,.10); color: var(--text-hue-1, #303133); font-size: 14px; }
 .personnel-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:24px; }
 h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
-.personnel-header p { margin:0; color:var(--text-hue-2,#606266); line-height:1.6; }
+.personnel-header p { margin:0; color:var(--text-hue-3,#909399); font-size:12.5px; line-height:1.6; }
+/* 「全选」是兜底值不是真实配置，按原型压成正常墨色加粗，和具体方向区分开 */
+.staff-all { color:var(--text-hue-1,#303133); font-weight:500; }
+.staff-person { display:inline-flex; align-items:center; gap:8px; }
+.staff-avatar { display:grid; place-items:center; flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:1px solid var(--color-primary-hue-3,#99caff); background:var(--color-primary-hue-1,#e6f2ff); color:var(--color-primary-hue-6,#0081ff); }
+.staff-avatar svg { width:13px; height:13px; }
 .personnel-summary { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
 .personnel-summary span { color:var(--text-hue-3,#909399); font-size:12px; }
 .personnel-table-wrap { overflow-x:auto; background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:4px; }

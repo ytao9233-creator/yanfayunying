@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import SpecSelect from '#/components/SpecSelect.vue'
+import { currentRole } from '../role-view'
 
 type Project = { name: string; domain: string; type: string; value: number; level: string; rate: number; status: string }
 const projects: Project[] = [
@@ -15,7 +16,20 @@ const projects: Project[] = [
 const query = ref('')
 const type = ref('全部类型')
 const selected = ref<Project | null>(null)
-const filtered = computed(() => projects.filter((p) => (type.value === '全部类型' || p.type === type.value) && `${p.name} ${p.domain} 智慧零售 AI+零售`.toLowerCase().includes(query.value.trim().toLowerCase())))
+/*
+ * 列表口径按角色收窄（原型 boardRows）：
+ * 统筹推进组看「零售数字化 / 全渠道增长」两个业务领域；
+ * 项目经理A 只看自己负责的那一个项目；
+ * 价值审核人只看需要自己过审的（含被退回要重新走的）。
+ * 四张指标卡和收集任务流转统计是固定盘点数，只有列表随角色变。
+ */
+const REVIEW_STATUS = ['需我审核', '审核中', '待复核']
+const roleRows = computed(() => projects.filter((p) => {
+  if (currentRole.value === 'pmA') return p.name === '会员一体化经营中台'
+  if (currentRole.value === 'auditor') return REVIEW_STATUS.includes(p.status) || p.status === '已退回'
+  return p.domain === '零售数字化' || p.domain === '全渠道增长'
+}))
+const filtered = computed(() => roleRows.value.filter((p) => (type.value === '全部类型' || p.type === type.value) && `${p.name} ${p.domain} 智慧零售 AI+零售`.toLowerCase().includes(query.value.trim().toLowerCase())))
 type MetricNotePart = { text: string; emphasis?: boolean }
 const metrics: { title: string; value: string; unit: string; note: MetricNotePart[]; trend?: { label: string; direction: 'up' | 'down' } }[] = [
   { title: '本年确认价值', value: '10,188', unit: '万元', trend: { label: '▲ 17.8%', direction: 'up' }, note: [{ text: '上年同期 ' }, { text: '8,651', emphasis: true }, { text: ' 万元' }] },
@@ -50,7 +64,7 @@ function exportOverview() {
     <section class="panel ranking">
       <header class="panel-heading ranking-heading"><div><h3>项目确认价值排行</h3><span class="muted">截至 10 月 · 点击行查看明细</span></div><div class="filters"><input v-model="query" aria-label="搜索项目、方向或领域" placeholder="搜索项目 / 方向 / 领域" /><SpecSelect v-model="type" aria-label="价值类型" :values="['全部类型', '收入增长', '成本节约', '效率增益']" /></div></header>
       <div class="table-scroll"><table><thead><tr><th>AI+业务方向</th><th>落地组织</th><th>项目</th><th>价值类型</th><th>确认价值(万元)</th><th>量级</th><th>达成率</th><th>状态</th><th>方向</th></tr></thead><tbody><tr v-for="p in filtered" :key="p.name" tabindex="0" @click="selected = p" @keydown.enter="selected = p"><td>AI+零售</td><td>智慧零售事业部</td><td><strong>{{ p.name }}</strong><small>智慧零售 · {{ p.domain }}</small></td><td>{{ p.type }}</td><td>{{ p.value.toLocaleString() }}</td><td>{{ p.level }}</td><td><div class="progress"><i :style="{ width: Math.min(p.rate, 100) + '%' }"></i></div>{{ p.rate }}%</td><td><ValueStatusTag :status="p.status" /></td><td>智慧零售</td></tr><tr v-if="!filtered.length"><td colspan="9" class="empty">暂无符合条件的项目</td></tr></tbody></table></div>
-      <footer class="muted">共 {{ filtered.length }} 个项目 · 确认价值 {{ filtered.reduce((sum, p) => sum + p.value, 0).toLocaleString() }} 万元 <span v-if="filtered.length === projects.length">· 整体达成率 74%</span><span class="updated">更新于 2026-10-31 · 已结账</span></footer>
+      <footer class="muted">共 {{ filtered.length }} 个项目 · 确认价值 {{ filtered.reduce((sum, p) => sum + p.value, 0).toLocaleString() }} 万元 <span v-if="filtered.length === roleRows.length">· 整体达成率 74%</span><span class="updated">更新于 2026-10-31 · 已结账</span></footer>
     </section>
     <div v-if="selected" class="modal-overlay" @click.self="selected = null"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="project-detail-title"><header><h3 id="project-detail-title">项目价值明细</h3><button type="button" aria-label="关闭" @click="selected = null">×</button></header><dl><dt>项目</dt><dd>{{ selected.name }}</dd><dt>AI+业务方向</dt><dd>AI+零售</dd><dt>落地组织</dt><dd>智慧零售事业部</dd><dt>业务领域</dt><dd>{{ selected.domain }}</dd><dt>价值类型</dt><dd>{{ selected.type }}</dd><dt>确认价值</dt><dd>{{ selected.value.toLocaleString() }} 万元</dd><dt>达成率</dt><dd>{{ selected.rate }}%</dd><dt>状态</dt><dd>{{ selected.status }}</dd></dl><button type="button" class="dashboard-button" @click="selected = null">关闭</button></section></div>
   </div>
