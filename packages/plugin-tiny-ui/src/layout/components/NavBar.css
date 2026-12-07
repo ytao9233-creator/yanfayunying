@@ -1,15 +1,22 @@
 .navbar {
   /* box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.06); */
   gap: 16px;
-  background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
-  height: 44px;
+  /* Pixso 导航容器标注 1728 × 54：顶栏高度固定 54px，页签、系统名、用户区都在其中垂直居中 */
+  height: 54px;
+  /*
+   * 底色要铺满整条 54px。原来这里是 90deg「白色 45% → 完全透明」：
+   * 右半段等于没有底色，直接漏出 app-wrapper 的 #f5f6f7 灰，
+   * 只有最右侧背景图的波浪还带点蓝，页签旁边那一大片看着就像被挖掉一块。
+   * 现在通铺一层浅蓝（和内容区 #f3f6fc 同色系、略浅一档留住层次），
+   * 后半段留半透明，让 right-container::before 的波浪装饰仍能透出来。
+   */
+  background: linear-gradient(90deg, rgba(247, 250, 255, 0.94) 0%, rgba(232, 241, 254, 0.78) 100%);
 }
 .navbar.is-presentation-mode { height: 40px; padding-inline: 8px; }
 :root[theme-mode='dark'] .navbar {
-  background: linear-gradient(90deg, rgba(14, 14, 36, 0.45) 0%, rgba(14, 14, 36, 0) 100%);
+  background: linear-gradient(90deg, rgba(33, 41, 56, 0.94) 0%, rgba(26, 31, 46, 0.78) 100%);
 }
 
 .navbar h2 {
@@ -22,13 +29,13 @@
   color: var(--text-hue-1);
 }
 
-/* Tabs 容器包裹层 - 居中对齐 */
+/* Tabs 容器包裹层 - 与顶栏同高，页签在 54px 内垂直居中 */
 .navbar .tabs-wrapper {
-  /* 垂直居中对齐 */
+  /* 垂直居中对齐：顶栏 54px，页签 32px，上下各 11px */
   align-items: center;
   overflow: visible;
-  /* 固定高度：与 tabs-container 保持一致 */
-  height: 32px;
+  /* 撑满顶栏，别再压成 32px——否则内层 54px 的 tabs-container 会溢出到 navbar 外 */
+  height: 54px;
 }
 .navbar.is-presentation-mode .tabs-wrapper { height: 32px; padding-inline: 8px; }
 

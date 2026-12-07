@@ -53,14 +53,15 @@
   z-index: 1;
 }
 
+/* 与顶栏 54px 对齐：左侧 logo 区与右侧导航条属于同一条横向带，不能差 10px */
 .menu-header {
-  height: 44px;
+  height: 54px;
   display: flex;
   align-items: center;
 }
 
 .menu-container .menu-header {
-  flex: 0 0 44px;
+  flex: 0 0 54px;
   padding-top: 0;
   padding-bottom: 0;
 }

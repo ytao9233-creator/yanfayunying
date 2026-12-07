@@ -1,16 +1,16 @@
-/* 外层固定容器 - 与导航栏等高，页签在 44px 内上下居中 */
+/* 外层固定容器 - 与顶栏等高（Pixso 54px），页签在其中上下居中 */
 .tabs-container {
   width: 100%;
   position: relative;
   /*
-   * 高度对齐导航栏的 44px。原来写 36px，内层 wrapper（36 + 8 滚动条留白 = 44）
-   * 会从 y=4 一路涨到 y=48，比导航栏底边多出 4px 压到内容区上，
-   * 既让页签的下边距看着不对称，也会盖住导航栏的底部分隔线。
+   * 高度对齐顶栏的 54px。历史值：36px（内层 wrapper 36+8 滚动条留白=44，
+   * 从 y=4 涨到 y=48 溢出 4px），后改 44px；Pixso 设计稿的导航容器明确标注
+   * 1728 × 54，所以定为 54px，页签 32px 上下各留 11px。
    */
-  height: 44px;
+  height: 54px;
   overflow: visible;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 /* 内层滚动容器 - Tabs 实际容器 */
@@ -19,8 +19,8 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  /* 与容器同高，页签 32px 在 44px 里上下各留 6px */
-  height: 44px;
+  /* 与顶栏同高，32px 页签在 54px 里上下各留 11px，靠 align-items 垂直居中 */
+  height: 54px;
   overflow-x: auto;
   overflow-y: hidden;
   position: relative;
@@ -30,6 +30,9 @@
 }
 
 /* 自定义滚动条样式 - 细小且半透明 */
+/* 演示模式顶栏只有 40px，页签容器同步缩回 32px，否则 54px 会压到内容区上 */
+.navbar.is-presentation-mode .tabs-container,
+.navbar.is-presentation-mode .tabs-bar-wrapper { height: 32px; }
 .tabs-bar-wrapper::-webkit-scrollbar {
   height: 4px;
 }
