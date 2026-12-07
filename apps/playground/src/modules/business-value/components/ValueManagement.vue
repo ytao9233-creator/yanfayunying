@@ -27,17 +27,45 @@ const sections = ['价值收集', '价值填报', '价值审核', '价值阅知'
  * 角色切换（对齐原型 hubTabsForRole）。
  * 功能入口默认都收在「统筹推进组」底下——它是唯一能看到全部四个页签的角色；
  * 只有真正按角色互斥的部分（收集页签的可见性、审核页的默认落点）才用切换兜住。
+ *
+ * 这是个「看同一份页面在不同角色下长什么样」的演示脚手架，不是业务功能，
+ * 所以不放在页签行里（会让人以为系统真有切换身份的入口），收成右下角的悬浮控件。
  */
 const ROLE_OPTIONS = [
-  { label: '统筹推进组', value: 'pm' },
-  { label: '项目经理A（直接填报人）', value: 'pmA' },
-  { label: '价值审核人', value: 'auditor' },
+  { label: '统筹推进组', short: '统筹推进组', value: 'pm', desc: '四个页签全部可见' },
+  { label: '项目经理A（直接填报人）', short: '项目经理A', value: 'pmA', desc: '不参与收集，落到价值填报' },
+  { label: '价值审核人', short: '价值审核人', value: 'auditor', desc: '不参与收集，落到价值审核' },
 ]
 const role = ref<'pm' | 'pmA' | 'auditor'>('pm')
+const activeRole = computed(() => ROLE_OPTIONS.find(item => item.value === role.value) || ROLE_OPTIONS[0])
 /** 非统筹推进组看不到「价值收集」：收集是发起任务的动作，填报人和审核人不参与 */
 const visibleSections = computed(() => (role.value === 'pm' ? sections : sections.filter(item => item !== '价值收集')))
+
+/* 悬浮角色面板的状态先声明：switchRole 选完要顺手把面板收起来 */
+const rolePicker = ref(false)
+const rolePickerStyle = ref<Record<string, string>>({})
+function closeRolePicker() {
+  rolePicker.value = false
+}
+function toggleRolePicker(event: MouseEvent) {
+  if (rolePicker.value) {
+    closeRolePicker()
+    return
+  }
+  const button = event.currentTarget as HTMLElement | null
+  if (!button) return
+  const rect = button.getBoundingClientRect()
+  /* 控件贴在右下角，面板一律向上展开，所以只算 right / bottom */
+  rolePickerStyle.value = {
+    right: `${Math.max(8, window.innerWidth - rect.right)}px`,
+    bottom: `${Math.max(8, window.innerHeight - rect.top + 8)}px`,
+  }
+  rolePicker.value = true
+}
+
 function switchRole(next: string) {
   role.value = (next as 'pm' | 'pmA' | 'auditor') || 'pm'
+  closeRolePicker()
   if (!visibleSections.value.includes(section.value)) {
     switchSection(role.value === 'auditor' ? '价值审核' : '价值填报')
   }
@@ -735,11 +763,15 @@ function toggleRowMore(project: Project, event: MouseEvent) {
 
 function onDocumentPointerDown(event: MouseEvent) {
   const target = event.target as HTMLElement | null
+  // 悬浮角色面板：点面板外收起（面板和按钮自己带 data-role-float）
+  if (!target?.closest('[data-role-float]')) closeRolePicker()
   if (target?.closest('[data-row-more], [data-row-more-pop]')) return
   closeRowMore()
 }
 function onDocumentKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') closeRowMore()
+  if (event.key !== 'Escape') return
+  closeRowMore()
+  closeRolePicker()
 }
 
 /** 原型的「添加落地组织」：已分发过的走再次分发，否则按追加处理 */
@@ -1154,10 +1186,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
     <div v-show="!projectDetail && !fillTarget">
     <div v-if="!taskDetail" class="subnav" role="tablist" aria-label="业务价值管理">
       <button v-for="s in visibleSections" :key="s" role="tab" :aria-selected="section===s" :class="{ active: section===s }" @click="switchSection(s)">{{ s }}</button>
-      <div class="subnav-role">
-        <span class="subnav-role-label">当前角色</span>
-        <SpecSelect :model-value="role" :options="ROLE_OPTIONS" aria-label="切换当前角色" @update:model-value="switchRole(String($event))" />
-      </div>
     </div>
     <template v-if="taskDetail">
       <button class="detail-back-link" type="button" @click="taskDetail=null">‹ 返回价值收集</button>
@@ -1652,12 +1680,52 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </footer>
       </section>
     </div>
+    <!--
+      演示用的角色切换：不进页签行、不进导航，摆在右下角当悬浮控件。
+      它是「看同一份页面在不同角色下长什么样」的脚手架而不是业务功能，
+      放在页面上会让人误以为系统里真有一个「切换身份」的入口；
+      所以样式也刻意用虚线边 + 「演示」角标，和业务控件区分开。
+    -->
+    <div v-if="!taskDetail && !projectDetail && !fillTarget" class="role-float" data-role-float>
+      <div v-if="rolePicker" class="role-float-panel" :style="rolePickerStyle" data-role-float role="menu" aria-label="切换查看视角">
+        <p class="role-float-title">切换查看视角</p>
+        <button
+          v-for="option in ROLE_OPTIONS"
+          :key="option.value"
+          type="button"
+          class="role-float-option"
+          :class="{ 'is-active': option.value === role }"
+          role="menuitemradio"
+          :aria-checked="option.value === role"
+          @click="switchRole(option.value)"
+        >
+          <span class="role-float-option-label">{{ option.label }}</span>
+          <small>{{ option.desc }}</small>
+          <span v-if="option.value === role" class="role-float-check" aria-hidden="true">✓</span>
+        </button>
+        <p class="role-float-note">仅用于对照原型，切换后该角色看不到的入口会被隐藏。</p>
+      </div>
+      <button
+        type="button"
+        class="role-float-trigger"
+        :aria-expanded="rolePicker"
+        aria-haspopup="menu"
+        title="演示用：切换查看视角"
+        @click="toggleRolePicker"
+      >
+        <span class="role-float-badge">演示</span>
+        <span class="role-float-current">{{ activeRole.short }}</span>
+        <svg class="role-float-caret" :class="{ 'is-open': rolePicker }" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 10 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
     <div v-if="toastMsg" class="value-toast" role="status">{{ toastMsg }}</div>
   </div>
 </template>
 
 <style scoped>
-.value-management{color:var(--text-hue-1,#303133);font-size:14px}.subnav{display:flex;gap:24px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);overflow:auto}.subnav button{border:0;background:none;padding:12px 2px;color:var(--text-hue-2,#606266);white-space:nowrap;cursor:pointer}.subnav button.active{color:var(--color-primary-hue-6,#0081ff);font-weight:600;box-shadow:inset 0 -2px var(--color-primary-hue-6,#0081ff)}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:white}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
+.value-management{color:var(--text-hue-1,#303133);font-size:14px}.subnav{display:flex;gap:24px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);overflow:auto}.subnav button{border:0;background:none;padding:12px 2px;color:var(--text-hue-2,#606266);white-space:nowrap;cursor:pointer}.subnav button.active{color:var(--color-primary-hue-6,#0081ff);font-weight:600;box-shadow:inset 0 -2px var(--color-primary-hue-6,#0081ff)}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:var(--bg-elevated,#fff)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
 /* sticky 只吸附到内容盒底部，卡片 20px 内边距会留一条空白，用同色块补齐到卡片边缘 */
 .pager::after{content:'';position:absolute;left:0;right:0;top:100%;height:20px;background:var(--bg-hue-1,#fcfcfc)}.pager-info{margin-right:4px;color:var(--text-hue-3,#909399)}.pager button{min-width:28px;height:28px;padding:0 8px}.pager .page-active{color:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);font-weight:600}.muted{color:var(--text-hue-3,#909399)}.summary{display:flex;gap:16px;margin:20px 0}.summary div{flex:1;padding:16px;background:var(--bg-card-hue-1,#f5f7fa);border-radius:4px}.summary b{display:block;font-size:24px;color:var(--color-primary-hue-6,#0081ff);margin-top:8px}.modal-backdrop{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--bg-elevated,#fff);color:var(--text-hue-1,#303133);border-radius:8px;padding:20px 24px;box-shadow:var(--box-shadow-base,0 4px 16px #0002)}.modal header{display:flex;align-items:center;justify-content:space-between;font-size:16px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);padding-bottom:14px}.close{border:0;background:none;font-size:24px;cursor:pointer;color:#909399}.steps{padding:18px 0;color:var(--color-primary-hue-6,#0081ff);font-weight:600}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid label,.modal>label{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}.choices,.project-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.choices label,.project-options label{display:flex;flex-direction:row;align-items:center;gap:4px}.project-options{display:grid;grid-template-columns:1fr 1fr;max-height:300px;overflow:auto}textarea{height:80px;resize:vertical;padding:8px}.modal footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--divider-hue-2,#e1e4eb);margin-top:24px;padding-top:16px}@media(max-width:700px){.form-grid,.project-options{grid-template-columns:1fr}.wide{grid-column:auto}.summary{flex-wrap:wrap}.summary div{min-width:120px}}
 
@@ -2002,9 +2070,11 @@ td.col-name .col-name-text { vertical-align: 1px; }
   .table-wrap th.col-actions::before,
   .table-wrap td.col-actions::before { transition: none; }
 }
+/* 固定列必须有底色，否则横向滚动时内容会从列底下穿过去；
+   底色跟表格面走（深色下是 #212938），写死 #fff 会让整列在深色里发白 */
 .table-wrap td.col-select,
 .table-wrap td.col-name,
-.table-wrap td.col-actions { background: #fff; }
+.table-wrap td.col-actions { background: var(--bg-elevated, #fff); }
 .table-wrap th.col-select,
 .table-wrap th.col-name,
 .table-wrap th.col-actions { z-index: 3; background: var(--bg-card-hue-1, #f5f7fa); }
@@ -2025,15 +2095,43 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .dist-orgs label { display:flex; align-items:center; gap:6px; font-size:13px; }
 .dist-field { display:grid; gap:6px; margin-bottom:14px; color:var(--text-hue-2,#606266); font-size:13px; }
 .dist-field .spec-select { width: 100%; }
-.dist-field textarea { padding:8px 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:#fff; color:inherit; font:inherit; resize:vertical; }
+.dist-field textarea { padding:8px 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:var(--input-bg-hue-1,#fff); color:inherit; font:inherit; resize:vertical; }
 .value-toast { position:fixed; left:50%; bottom:40px; z-index:1200; transform:translateX(-50%); padding:10px 20px; border-radius:6px; background:rgba(48,49,51,.92); color:#fff; font-size:13px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
 
 /* 角色切换：跟页签同一行靠右，切走「价值收集」后页签变少，靠 margin-left:auto 保持右侧不动 */
-.subnav-role { display:flex; align-items:center; gap:8px; margin-left:auto; padding:6px 0; }
-.subnav-role-label { color:var(--text-hue-3,#909399); font-size:12px; white-space:nowrap; }
-.subnav-role .spec-select { min-width:190px; }
-@media (max-width:700px){ .subnav{flex-wrap:wrap; gap:12px;} .subnav-role{margin-left:0; width:100%; padding-bottom:10px;} .subnav-role .spec-select{flex:1 1 auto; min-width:0;} }
-
+/*
+ * 演示脚手架：右下角悬浮的角色切换。
+ * 视觉上故意和业务控件拉开距离——虚线边、小号字、加「演示」角标，
+ * 一眼能看出它不是页面功能；z-index 压在所有弹窗（1000 起）之下，开弹窗时自动被盖住。
+ */
+/*
+ * 位置：贴着视口右下角、落在页面 24px 内边距那条空白带上，
+ * 只压到卡片底边的圆角处，尽量不去盖表格最后一行的操作列。
+ */
+.role-float { position:fixed; right:16px; bottom:6px; z-index:900; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.role-float-trigger { display:flex; align-items:center; gap:8px; height:30px; padding:0 10px 0 6px; border:1px dashed var(--color-primary-hue-3,#99caff); border-radius:999px; background:var(--bg-elevated,#fff); box-shadow:0 6px 18px rgba(15,23,42,.12); color:var(--text-hue-2,#606266); font-size:12px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
+.role-float-trigger:hover { border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 8px 22px rgba(15,23,42,.16); }
+.role-float-trigger:focus-visible { outline:none; border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 0 0 2px var(--input-focus-shadow-color,var(--color-primary-hue-1,#e6f2ff)); }
+.role-float-badge { padding:2px 6px; border-radius:999px; background:var(--color-primary-hue-1,#e6f2ff); color:var(--color-primary-hue-6,#0081ff); font-size:11px; font-weight:600; line-height:1.5; }
+.role-float-current { color:var(--text-hue-1,#303133); font-weight:600; }
+.role-float-caret { width:14px; height:14px; color:var(--text-hue-3,#909399); transition:transform .15s ease; }
+.role-float-caret.is-open { transform:rotate(180deg); }
+.role-float-panel { position:fixed; z-index:901; width:236px; padding:6px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; background:var(--bg-elevated,#fff); box-shadow:0 12px 28px rgba(15,23,42,.16); }
+.role-float-title { margin:4px 8px 6px; color:var(--text-hue-3,#909399); font-size:11px; letter-spacing:.04em; }
+.role-float-option { position:relative; display:grid; gap:2px; width:100%; padding:8px 26px 8px 10px; border:0; border-radius:6px; background:transparent; color:var(--text-hue-1,#303133); text-align:left; cursor:pointer; }
+.role-float-option:hover { background:var(--bg-card-hue-1,#f5f7fa); }
+/*
+ * 选中态用半透明主色叠上去，而不是直接铺 --color-primary-hue-1：
+ * 那个 token 在深色下仍是浅蓝（#e6f2ff），配上深色模式的浅色文字就看不清了。
+ * 半透明叠色在深浅两套底色上都能读。
+ */
+.role-float-option.is-active { background:rgba(0,129,255,.12); }
+.role-float-option.is-active .role-float-option-label { color:var(--color-primary-hue-6,#0081ff); }
+.role-float-option-label { font-size:13px; font-weight:600; }
+.role-float-option small { color:var(--text-hue-3,#909399); font-size:11px; }
+.role-float-check { position:absolute; top:9px; right:10px; color:var(--color-primary-hue-6,#0081ff); font-size:12px; }
+.role-float-note { margin:6px 8px 2px; padding-top:6px; border-top:1px dashed var(--divider-hue-2,#e1e4eb); color:var(--text-hue-3,#909399); font-size:11px; line-height:1.5; }
+@media (max-width:700px){ .role-float{right:12px; bottom:6px;} .role-float-panel{width:min(236px,calc(100vw - 24px));} }
 /* 任务数据导入：原生 file input 没法定制，盖在按钮上做成整块可点 */
 .file-trigger { position:relative; display:inline-flex; align-items:center; }
 .file-trigger input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
