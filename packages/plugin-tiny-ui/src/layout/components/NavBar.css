@@ -5,8 +5,8 @@
   -webkit-backdrop-filter: none;
   /* Pixso 导航容器标注 1728 × 54：顶栏高度固定 54px，页签、系统名、用户区都在其中垂直居中 */
   height: 54px;
-  /* 导航保持透明，让布局层背景图连续覆盖导航与内容区；不再叠加白色蒙层。 */
-  background: transparent;
+  /* 导航使用白色 45% 蒙层，保留背景图渐变同时明确导航区域。 */
+  background: rgba(255, 255, 255, 0.45);
 }
 .navbar.is-presentation-mode { height: 40px; padding-inline: 8px; }
 :root[theme-mode='dark'] .navbar {

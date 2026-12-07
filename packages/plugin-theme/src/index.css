@@ -51,10 +51,6 @@
     background: transparent;
   }
 
-  .navbar {
-    background-color: transparent !important;
-  }
-
   [theme-mode='dark'] .tiny-input__inner {
     background: transparent;
   }
