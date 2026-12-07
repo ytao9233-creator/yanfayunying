@@ -1059,8 +1059,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       </div>
       <div class="filter-bar">
         <div
-          class="filters filter-grid has-actions"
-          :class="{ 'filter-grid--collection': section === '价值收集', 'is-expanded': filtersExpanded && hasMoreFilters }"
+          class="filters filter-grid"
+          :class="{ 'filter-grid--collection': section === '价值收集' }"
           role="group"
           :aria-label="section + '筛选'"
         >
@@ -1130,19 +1130,25 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
               </select>
             </label>
           </template>
-          <div class="filter-actions">
-            <button
-              v-if="hasMoreFilters"
-              type="button"
-              class="link filter-toggle"
-              :aria-expanded="filtersExpanded"
-              @click="filtersExpanded = !filtersExpanded"
-            >{{ filtersExpanded ? '收起筛选' : '更多筛选' }}<span class="caret" :class="{ up: filtersExpanded }" aria-hidden="true">
-              <svg viewBox="0 0 16 16"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span></button>
-            <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
-            <button v-if="showReset" type="button" class="normal" @click="resetFilters">重置</button>
-          </div>
+        </div>
+        <!--
+          操作区从字段栅格里拿出来：留在栅格里会占掉一个字段位，
+          第一行少一个字段、后面几行的字段又会落进 auto 宽度的操作列，
+          列宽和列内容都对不齐（这就是之前「落地组织」那格偏窄的原因）。
+          现在按钮组贴在最后一行的右端，和 AntD 折叠表单的位置一致。
+        -->
+        <div class="filter-actions">
+          <button
+            v-if="hasMoreFilters"
+            type="button"
+            class="link filter-toggle"
+            :aria-expanded="filtersExpanded"
+            @click="filtersExpanded = !filtersExpanded"
+          >{{ filtersExpanded ? '收起筛选' : '更多筛选' }}<span class="caret" :class="{ up: filtersExpanded }" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span></button>
+          <button v-if="showReset" type="button" class="normal" @click="resetFilters">重置</button>
+          <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
         </div>
       </div>
       <div class="table-wrap" v-sticky-shadow v-if="section==='价值收集'"><table><thead><tr><th class="col-name">任务名称</th><th>填报周期</th><th>项目</th><th>填报进度</th><th>开始时间</th><th>结束时间</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="t in pagedTasks" :key="t.id"><td class="col-name">{{ t.name }}</td><td>{{ t.period }}</td><td>{{ t.count }}</td><td>{{ t.done }}/{{ t.count }}</td><td>{{ t.start }}</td><td>{{ t.end }}</td><td><ValueStatusTag :status="t.status" /></td><td class="col-actions"><button class="link" @click="openTaskDetail(t)">详情</button><button v-if="t.status==='进行中'" class="link" @click="openAction('assign', [t.name], [], t)">指派</button><button v-if="t.status==='草稿'" class="link" @click="openWizard(t)">编辑</button><button v-if="t.status==='草稿'" class="link" @click="removeTask(t)">删除</button></td></tr><tr v-if="!pagedTasks.length"><td colspan="8" class="empty">没有匹配的任务</td></tr></tbody></table></div>
@@ -1507,25 +1513,31 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .status-tabs button span { color: inherit; font-variant-numeric: tabular-nums; }
 .status-actions { display: flex; flex: none; gap: 8px; margin-left: auto; }
 .status-actions button { white-space: nowrap; }
+/*
+ * 筛选区：字段栅格 + 右侧操作区，两者是 flex 兄弟而不是同一张栅格。
+ * 主流 B 端的做法（AntD 折叠查询表单、云控制台列表页）都是这一套：
+ *   1. 字段等宽铺满，列数固定，不因按钮占位而少一格；
+ *   2. 标签固定一列宽度、右对齐，所有输入框左端对齐成一条竖线；
+ *   3. 操作区贴在最后一行右端（align-items: flex-end），字段末行不满时正好补上。
+ */
 .filter-bar {
   container: value-filters / inline-size;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 16px;
   margin: 16px 0;
 }
 .filters.filter-grid {
+  flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   gap: 12px 16px;
   margin: 0;
 }
+/* 价值收集只有两个字段，给固定宽度而不是均分，免得搜索框被拉成一整行 */
 .filters.filter-grid--collection {
-  grid-template-columns: minmax(0, 280px) minmax(0, 260px) minmax(max-content, 1fr);
-}
-.filters.filter-grid.has-actions {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-}
-.filters.filter-grid--collection.has-actions {
-  grid-template-columns: minmax(0, 280px) minmax(0, 260px) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 280px) minmax(0, 260px);
 }
 .filter-grid label {
   display: flex;
@@ -1535,10 +1547,13 @@ td.col-name .col-name-text { vertical-align: 1px; }
   font-size: 13px;
   line-height: 18px;
 }
-/* 未展开时标签只占自己标题的宽度，输入框紧跟其后，不为对齐而留空 */
-.filter-grid label span { flex: 0 0 auto; text-align: right; white-space: nowrap; }
-/* 展开后才统一取当前页面最长标题的宽度，让两排输入框左端对齐成列 */
-.filter-grid.is-expanded label span { flex: 0 0 var(--filter-label-w, 88px); }
+/* 标签统一宽度（由脚本量出最长标题写进 --filter-label-w）+ 右对齐：
+ * 这样同一列里上下两行的输入框左端严格对齐，视觉上才成「列」。 */
+.filter-grid label span {
+  flex: 0 0 var(--filter-label-w, 84px);
+  text-align: right;
+  white-space: nowrap;
+}
 .filter-grid :is(input, select) {
   box-sizing: border-box;
   flex: 1 1 0;
@@ -1553,12 +1568,9 @@ td.col-name .col-name-text { vertical-align: 1px; }
   appearance: none;
 }
 .filter-actions {
+  flex: none;
   display: flex;
-  grid-column: -2 / -1;
-  grid-row: 1;
   align-items: center;
-  align-self: center;
-  justify-content: flex-end;
   gap: 10px;
 }
 .filter-actions .normal,
@@ -1581,22 +1593,24 @@ td.col-name .col-name-text { vertical-align: 1px; }
 }
 .filter-toggle .caret svg { display: block; width: 14px; height: 14px; }
 .filter-toggle .caret.up { transform: rotate(180deg); }
+/* 容器变窄时逐级减少列数；字段始终保持等宽，操作区跟着栅格一起退 */
 @container value-filters (max-width: 1079px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .filters.filter-grid.has-actions:not(.filter-grid--collection) { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 }
-@container value-filters (max-width: 799px) {
+@container value-filters (max-width: 719px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filters.filter-grid.has-actions:not(.filter-grid--collection) { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
-}
-@container value-filters (max-width: 639px) {
   .filters.filter-grid--collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filters.filter-grid--collection.has-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
 }
-@container value-filters (max-width: 519px) {
+@container value-filters (max-width: 479px) {
   .filters.filter-grid:not(.filter-grid--collection),
   .filters.filter-grid--collection { grid-template-columns: minmax(0, 1fr); }
-  .filter-actions { grid-column: 1 / -1; grid-row: auto; }
+}
+/* 容器本身不能在自己触发的容器查询里改样式，所以换行用媒体查询兜底：
+ * 窄到「字段 + 按钮」挤在一行会把控件压到 120px 以下（下拉文案都要截断）时，
+ * 按钮组掉到下一行右对齐，把整行宽度让给字段。 */
+@media (max-width: 1180px) {
+  .filter-bar { flex-wrap: wrap; }
+  .filter-actions { width: 100%; justify-content: flex-end; }
 }
 @media(max-width:900px) { .date-range { flex-basis:100%; } }
 
