@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SpecSelect from '#/components/SpecSelect.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { Tag as TinyTag } from '@opentiny/vue'
 import { IconChevronDown } from '@opentiny/vue-icon'
@@ -1153,21 +1154,34 @@ onBeforeUnmount(() => {
             <tbody>
               <tr v-for="(row, index) in currentManagementRows" :key="`${currentCenter}-${index}`">
                 <td>
-                  <select v-if="isEditing" v-model="row.majorCategory" class="management-select" @change="onMajorChange(row)">
-                    <option v-for="major in MANAGEMENT_MAJORS" :key="major" :value="major">{{ major }}</option>
-                  </select>
+                  <SpecSelect
+                    v-if="isEditing"
+                    v-model="row.majorCategory"
+                    class="management-select"
+                    size="cell"
+                    :values="MANAGEMENT_MAJORS"
+                    @change="onMajorChange(row)"
+                  />
                   <span v-else>{{ row.majorCategory }}</span>
                 </td>
                 <td>
-                  <select v-if="isEditing" v-model="row.category" class="management-select">
-                    <option v-for="option in categoryOptions(row.majorCategory)" :key="option" :value="option">{{ option }}</option>
-                  </select>
+                  <SpecSelect
+                    v-if="isEditing"
+                    v-model="row.category"
+                    class="management-select"
+                    size="cell"
+                    :values="categoryOptions(row.majorCategory)"
+                  />
                   <span v-else>{{ row.category }}</span>
                 </td>
                 <td>
-                  <select v-if="isEditing" v-model="row.decision" class="management-select">
-                    <option v-for="option in MANAGEMENT_DECISIONS" :key="option" :value="option">{{ option }}</option>
-                  </select>
+                  <SpecSelect
+                    v-if="isEditing"
+                    v-model="row.decision"
+                    class="management-select"
+                    size="cell"
+                    :values="MANAGEMENT_DECISIONS"
+                  />
                   <span v-else>{{ row.decision }}</span>
                 </td>
                 <td>
@@ -3962,15 +3976,8 @@ onBeforeUnmount(() => {
   color: #303133;
 }
 
-.management-select {
-  width: 100%;
-  padding: 4px 6px;
-  border: 1px solid #e1e4eb;
-  border-radius: 6px;
-  background: #fff;
-  font: inherit;
-  font-size: 13px;
-}
+/* 行内编辑下拉：外观由规范下拉控件提供，这里只定宽度 */
+.management-select { width: 100%; }
 
 .corner-attach {
   position: fixed;

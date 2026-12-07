@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SpecSelect from './SpecSelect.vue'
 withDefaults(
   defineProps<{
     title?: string
@@ -34,11 +35,7 @@ withDefaults(
         </label>
         <label class="filter-field">
           <span>状态</span>
-          <select>
-            <option>全部</option>
-            <option>启用</option>
-            <option>停用</option>
-          </select>
+          <SpecSelect model-value="全部" :values="['全部', '启用', '停用']" />
         </label>
         <button type="button" class="button button-primary query-button">查询</button>
       </div>
