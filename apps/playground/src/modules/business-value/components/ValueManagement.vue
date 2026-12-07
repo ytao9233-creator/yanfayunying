@@ -10,7 +10,7 @@ import AuditDialog, { type AuditMode, type AuditResult } from './AuditDialog.vue
 import ActionDialog, { type ActionMode, type ActionPayload } from './ActionDialog.vue'
 import { defaultContact, personnelContacts } from './personnel-rules'
 import { peopleNames, personLabel } from './people'
-import { approvedValue, periodValue } from './project-value-data'
+import { approvedValue, innovationValue, periodValue } from './project-value-data'
 import { projectValueColumns, type ProjectValueRow } from './project-value-columns'
 import { vStickyShadow } from './sticky-shadow'
 
@@ -786,6 +786,33 @@ function onAuditSubmit(payload: AuditResult) {
   selectedIds.value = []
 }
 
+/* ---------- 列表行展开：审核表点 ▸ 展开价值概览，不跳详情页也能快速扫 ---------- */
+const isExpandable = computed(() => section.value === '价值审核')
+const expandedIds = ref<number[]>([])
+function toggleExpand(id: number) {
+  expandedIds.value = expandedIds.value.includes(id)
+    ? expandedIds.value.filter(item => item !== id)
+    : [...expandedIds.value, id]
+}
+/** 概览文案按项目属性拼，指标取自与列表同源的金额，避免两处数字打架 */
+function expandInfo(project: Project) {
+  const amounts = periodAmounts(project)
+  const period = project.reportPeriod || '2026年Q4'
+  const innovation = innovationValue(project.name, period).reduce((sum, item) => sum + item.count, 0)
+  const schedule = projectSchedule[project.name]
+  return {
+    overview: `对齐${project.direction}主线，围绕「${project.detail}」在${project.organization}形成可交付能力，${project.field}方向的重复投入与人工核对明显减少。`,
+    metrics: [
+      { k: '营收支撑', v: amounts.revenue === undefined ? '—' : `${amounts.revenue} 万元` },
+      { k: '降本增效', v: amounts.savings === undefined ? '—' : `${amounts.savings} 万元` },
+      { k: '创新成果', v: `${innovation} 个` },
+    ],
+    voice: '业务方反馈：上线后人工核对环节减少，月度关账提前 2 天完成，异常单据可当天定位。',
+    evidence: `验收报告 · 财务台账 · 立项材料（${schedule?.start || '—'}）`,
+    note: '营收支撑与财务确认收入口径一致；降本增效按人力工时与物料节省测算，未经财务复核前按预估口径列示。',
+  }
+}
+
 function openProjectDetails(project: Project, event: MouseEvent, fromTask = false) {
   const page = management.value?.closest('.value-content')
   const trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null
@@ -894,6 +921,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       :history="fillTarget.project.history || []"
       :approvers="approverOptions"
       @back="fillTarget = null"
+      @assign="openAction('assign', [fillTarget!.project.name], [fillTarget!.project])"
+      @notify="openAction('notify', [fillTarget!.project.name], [fillTarget!.project])"
       @save="onFillSave"
       @submit="onFillSubmit"
     />
@@ -1169,7 +1198,111 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </table>
         </div>
       </template>
-      <div v-else class="table-wrap" v-sticky-shadow><table><thead><tr><th v-if="section==='价值审核'" class="col-select"><input type="checkbox" aria-label="全选本页可审核项目" :checked="pagedAuditable.length > 0 && pagedAuditable.every(p=>selectedIds.includes(p.id))" @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p=>p.id) : []" /></th><th class="col-name">项目名称</th><th>落地组织</th><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>业务细分领域</th><th>PM</th><th>立项时间</th><th>结项时间</th><th>项目状态</th><th>填报周期</th><th>填报人</th><th class="col-amount">营收支撑</th><th class="col-amount">降本增效</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="p in pagedProjects" :key="p.id"><td v-if="section==='价值审核'" class="col-select"><input v-model="selectedIds" type="checkbox" :value="p.id" :disabled="p.status!=='待审核'" :aria-label="'选择 '+p.name" /></td><td class="col-name">{{ p.name }}</td><td class="col-org"><template v-if="p.organization === '多组织'"><span v-for="org in organizationsOf(p)" :key="org" class="org-chip">{{ org }}</span></template><span v-else>{{ p.organization }}</span></td><td>{{ p.direction }}</td><td>{{ p.detail }}</td><td>{{ p.field }}</td><td>{{ businessSubdivision(p) }}</td><td>{{ p.pm }}</td><td>{{ projectSchedule[p.name]?.start || '—' }}</td><td>{{ projectSchedule[p.name]?.end || '—' }}</td><td>{{ projectLifecycle(p) }}</td><td>{{ p.reportPeriod || '2026年Q4' }}</td><td>{{ projectReporter(p) }}</td><td class="col-amount">{{ amountText(periodAmounts(p).revenue) }}</td><td class="col-amount">{{ amountText(periodAmounts(p).savings) }}</td><td><ValueStatusTag :status="section==='价值阅知'?(p.read?'已阅':'待阅'):p.status" /></td><td class="col-actions"><button class="link" @click="openProjectDetails(p, $event)">查看详情</button><template v-if="section==='价值审核'"><button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('audit', [p])">审核</button><button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('cosign', [p])">发起会签</button><template v-if="p.status==='会签中'"><button class="link is-disabled" disabled title="会签处理中，暂不可审核">审核</button><button class="link" @click="openAuditDialog('cosign-review', [p])">完成会签</button></template><button v-if="p.status==='已审核'||p.status==='已通过'" class="link" @click="openAction('revise', [p.name], [p])">发起修订</button></template></td></tr><tr v-if="!pagedProjects.length"><td :colspan="section==='价值审核'?17:16" class="empty">暂无匹配数据</td></tr></tbody></table></div>
+      <div v-else class="table-wrap" v-sticky-shadow>
+<table>
+<thead>
+<tr>
+<th v-if="section==='价值审核'" class="col-select">
+<input type="checkbox" aria-label="全选本页可审核项目" :checked="pagedAuditable.length > 0 && pagedAuditable.every(p=>selectedIds.includes(p.id))" @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p=>p.id) : []" />
+</th>
+<th class="col-name">项目名称</th>
+<th>落地组织</th>
+<th>AI+方向</th>
+<th>AI+细分方向</th>
+<th>业务领域</th>
+<th>业务细分领域</th>
+<th>PM</th>
+<th>立项时间</th>
+<th>结项时间</th>
+<th>项目状态</th>
+<th>填报周期</th>
+<th>填报人</th>
+<th class="col-amount">营收支撑</th>
+<th class="col-amount">降本增效</th>
+<th>状态</th>
+<th class="col-actions">操作</th>
+</tr>
+</thead>
+<tbody>
+<template v-for="p in pagedProjects" :key="p.id">
+<tr>
+<td v-if="section==='价值审核'" class="col-select">
+<input v-model="selectedIds" type="checkbox" :value="p.id" :disabled="p.status!=='待审核'" :aria-label="'选择 '+p.name" />
+</td>
+<td class="col-name">
+<button v-if="isExpandable" type="button" class="row-expand" :class="{ on: expandedIds.includes(p.id) }" :aria-expanded="expandedIds.includes(p.id)" :aria-label="`${expandedIds.includes(p.id) ? '收起' : '展开'} ${p.name} 的价值概览`" @click="toggleExpand(p.id)">▸</button>
+<span class="col-name-text">{{ p.name }}</span>
+</td>
+<td class="col-org">
+<template v-if="p.organization === '多组织'">
+<span v-for="org in organizationsOf(p)" :key="org" class="org-chip">{{ org }}</span>
+</template>
+<span v-else>{{ p.organization }}</span>
+</td>
+<td>{{ p.direction }}</td>
+<td>{{ p.detail }}</td>
+<td>{{ p.field }}</td>
+<td>{{ businessSubdivision(p) }}</td>
+<td>{{ p.pm }}</td>
+<td>{{ projectSchedule[p.name]?.start || '—' }}</td>
+<td>{{ projectSchedule[p.name]?.end || '—' }}</td>
+<td>{{ projectLifecycle(p) }}</td>
+<td>{{ p.reportPeriod || '2026年Q4' }}</td>
+<td>{{ projectReporter(p) }}</td>
+<td class="col-amount">{{ amountText(periodAmounts(p).revenue) }}</td>
+<td class="col-amount">{{ amountText(periodAmounts(p).savings) }}</td>
+<td>
+<ValueStatusTag :status="section==='价值阅知'?(p.read?'已阅':'待阅'):p.status" />
+</td>
+<td class="col-actions">
+<button class="link" @click="openProjectDetails(p, $event)">查看详情</button>
+<template v-if="section==='价值审核'">
+<button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('audit', [p])">审核</button>
+<button v-if="p.status==='待审核'" class="link" @click="openAuditDialog('cosign', [p])">发起会签</button>
+<template v-if="p.status==='会签中'">
+<button class="link is-disabled" disabled title="会签处理中，暂不可审核">审核</button>
+<button class="link" @click="openAuditDialog('cosign-review', [p])">完成会签</button>
+</template>
+<button v-if="p.status==='已审核'||p.status==='已通过'" class="link" @click="openAction('revise', [p.name], [p])">发起修订</button>
+</template>
+</td>
+</tr>
+<!-- 行展开：不离开列表就能看价值概述、指标、佐证与口径，和原型 toggleAuditRow 一个意思 -->
+<tr v-if="isExpandable && expandedIds.includes(p.id)" class="expand-row">
+<td :colspan="section==='价值审核'?17:16">
+<div class="expand-grid">
+<div class="expand-block">
+<span class="expand-k">价值概述</span>
+<p class="expand-v">{{ expandInfo(p).overview }}</p>
+</div>
+<div class="expand-block">
+<span class="expand-k">核心量化指标</span>
+<div class="expand-metrics">
+<span v-for="metric in expandInfo(p).metrics" :key="metric.k" class="expand-metric">{{ metric.k }}<b>{{ metric.v }}</b></span>
+</div>
+</div>
+<div class="expand-block">
+<span class="expand-k">客户 / 用户反馈</span>
+<p class="expand-v">{{ expandInfo(p).voice }}</p>
+</div>
+<div class="expand-block">
+<span class="expand-k">佐证材料</span>
+<p class="expand-v">{{ expandInfo(p).evidence }}</p>
+</div>
+<div class="expand-block expand-full">
+<span class="expand-k">口径与备注</span>
+<p class="expand-v">{{ expandInfo(p).note }}</p>
+</div>
+</div>
+</td>
+</tr>
+</template>
+<tr v-if="!pagedProjects.length">
+<td :colspan="section==='价值审核'?17:16" class="empty">暂无匹配数据</td>
+</tr>
+</tbody>
+</table>
+</div>
       <div v-if="showPager" class="pager">
         <span class="pager-info">共 {{ rowTotal }} 条 · 每页 {{ PAGE_SIZE }} 项</span>
         <button type="button" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">上一页</button>
@@ -1271,6 +1404,46 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 /* 多组织项目在列表里铺成一排小标签，和原型的 B10 / B11 一致 */
 .col-org { white-space: normal; }
 .org-chip { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; height: 20px; line-height: 20px; border-radius: 3px; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-7, #0072e0); font-size: 11px; }
+/*
+ * 行展开：三角放在项目名左侧，和不展开时的文字起点对齐 —— 固定列宽不变，
+ * 展开与否列表都不会横向抖动。旋转靠 transform，不用换字符。
+ */
+.row-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-hue-3, #909399);
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: 1px;
+  cursor: pointer;
+  transition: transform .15s ease, color .15s ease;
+}
+.row-expand:hover { color: var(--color-primary-hue-6, #0081ff); background: var(--color-primary-hue-1, #e6f2ff); }
+.row-expand.on { transform: rotate(90deg); }
+td.col-name .col-name-text { vertical-align: 1px; }
+.expand-row > td { padding: 0; background: var(--bg-hue-1, #fcfcfc); }
+.expand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  padding: 14px 18px 16px 22px;
+  border-left: 2px solid var(--color-primary-hue-4, #5caeff);
+}
+.expand-block { min-width: 0; }
+.expand-full { grid-column: 1 / -1; }
+.expand-k { display: block; margin-bottom: 4px; color: var(--text-hue-3, #909399); font-size: 11px; }
+.expand-v { margin: 0; color: var(--text-hue-2, #606266); font-size: 12.5px; line-height: 1.6; white-space: normal; }
+.expand-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
+.expand-metric { display: inline-flex; align-items: baseline; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); color: var(--text-hue-2, #606266); font-size: 11.5px; line-height: 22px; }
+.expand-metric b { color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
 .task-meta { padding:2px 8px; border-radius:10px; background:var(--bg-card-hue-1,#f5f7fa); color:var(--text-hue-2,#606266); font-size:12px; white-space:nowrap; }
 /* 任务级审批流程：入口只出现一次，导入后一直挂在详情页顶部 */
 .flow-strip { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:6px; background:var(--bg-hue-1,#fcfcfc); font-size:12px; }

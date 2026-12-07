@@ -31,6 +31,8 @@ const emit = defineEmits<{
   back: []
   save: [payload: { organization: string; draft: FillDraft }]
   submit: [payload: { organization: string; draft: FillDraft; approvers: Record<string, string> }]
+  assign: []
+  notify: []
 }>()
 
 const BackIcon = IconChevronLeft()
@@ -214,6 +216,8 @@ const activeText = computed({
       </div>
       <div class="fill-actions">
         <span v-if="savedAt" class="saved-hint">已暂存 {{ savedAt }}</span>
+        <button class="fill-button" type="button" @click="emit('assign')">指派</button>
+        <button class="fill-button" type="button" @click="emit('notify')">知会</button>
         <button class="fill-button" type="button" :disabled="!editable" @click="saveDraft">暂存</button>
         <button class="fill-button fill-primary" type="button" :disabled="!canSubmit" @click="openSubmit">保存并提交审批</button>
       </div>
