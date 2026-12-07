@@ -19,7 +19,7 @@ import { approvedValue, innovationValue, periodValue } from './project-value-dat
 import { projectValueColumns, type ProjectValueRow } from './project-value-columns'
 import { vStickyShadow } from './sticky-shadow'
 
-type Task = { id: number; name: string; period: string; count: number; done: number; start: string; end: string; status: string; description: string; projects: string[]; categories?: string[]; owner?: string; flow?: string[] }
+type Task = { id: number; name: string; period: string; count: number; done: number; start: string; end: string; status: string; description: string; projects: string[]; categories?: string[]; owner?: string; flow?: string[]; importFile?: string; importTime?: string }
 type HistoryEntry = { action: string; actor: string; detail: string }
 type Project = { id: number; name: string; direction: string; detail: string; field: string; organization: string; pm: string; value: string; status: string; read: boolean; reportPeriod?: string; history?: HistoryEntry[]; distributedTo?: string[] }
 const sections = ['价值收集', '价值填报', '价值审核', '价值阅知']
@@ -891,7 +891,6 @@ function onRejectConfirm(payload: { node: string; reason: string }) {
 
 const cosignReviewRow = ref<ProjectValueRow | null>(null)
 const cosignReviewProject = ref<Project | null>(null)
-
 function openCosignReview(project: Project) {
   cosignReviewProject.value = project
   cosignReviewRow.value = rowsOf([project])[0] || null
@@ -917,6 +916,36 @@ function onCosignReviewConfirm(payload: { remark: string; nextNode: string; next
   showToast(`会签已完成，已提交下一环节：${payload.nextNode}`)
   cosignReviewRow.value = null
   cosignReviewProject.value = null
+}
+
+/* ---------- 任务数据导入（对齐原型 openTaskImportLayer） ----------
+ * 只对草稿任务开放：导入的是项目清单（编号 / 名称 / 项目经理B / 落地组织），
+ * 任务一旦进入「进行中」就有待办了，再改清单会和已生成的分发记录打架。
+ */
+const taskImportFile = ref<{ name: string; size: number } | null>(null)
+
+function humanFileSize(size: number) {
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  return `${(size / 1024 / 1024).toFixed(1)} MB`
+}
+
+function onTaskImportPick(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  taskImportFile.value = { name: file.name, size: file.size }
+  input.value = ''
+}
+
+function confirmTaskImport() {
+  const task = taskDetail.value
+  const file = taskImportFile.value
+  if (!task || !file) return
+  task.importFile = file.name
+  task.importTime = new Date().toLocaleString('zh-CN', { hour12: false })
+  taskImportFile.value = null
+  showToast(`已导入「${file.name}」，草稿任务数据已更新`)
 }
 
 function onAuditSubmit(payload: AuditResult) {
@@ -1146,6 +1175,15 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           <button class="normal" @click="openAction('urge', [taskDetail.name], [], taskDetail)">催办</button>
           <button class="normal" @click="openAction('notify', [taskDetail.name], [], taskDetail)">知会</button>
           <button class="normal" @click="openAction('flow', [taskDetail.name], [], taskDetail)">流程导入</button>
+          <template v-if="taskDetail.status==='草稿'">
+            <label class="normal file-trigger">
+              导入数据
+              <input type="file" accept=".xlsx,.xls,.csv" aria-label="选择要导入的任务数据文件" @change="onTaskImportPick" />
+            </label>
+            <button class="normal" @click="openWizard(taskDetail)">编辑</button>
+            <button class="normal" @click="removeTask(taskDetail)">删除</button>
+          </template>
+          <span v-if="taskDetail.importFile" class="import-badge" :title="taskDetail.importFile">已导入数据</span>
           <button v-if="taskDetail.status==='进行中'" class="normal" @click="dialog='stop'">终止任务</button>
         </div>
       </header>
@@ -1573,6 +1611,33 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       @confirm="onActionConfirm"
     />
 
+    <!-- 任务数据导入：确认文件名与范围后再落库 -->
+    <div v-if="taskImportFile" class="modal-backdrop" @click.self="taskImportFile = null">
+      <section class="modal import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <header>
+          <strong id="import-title">导入数据</strong>
+          <button class="close" aria-label="关闭" @click="taskImportFile = null">×</button>
+        </header>
+        <div class="import-body">
+          <p class="import-callout">支持 Excel（.xlsx / .xls）与 CSV 文件，导入后用于当前草稿任务的项目清单与填报范围校验。</p>
+          <div class="import-file">
+            <span class="import-file-icon" aria-hidden="true">▤</span>
+            <div class="import-file-main">
+              <strong>{{ taskImportFile.name }}</strong>
+              <small>{{ humanFileSize(taskImportFile.size) }} · 本地文件已选择</small>
+            </div>
+            <span class="import-file-badge">待导入</span>
+          </div>
+          <p class="import-hint">导入范围：项目编号、项目名称、项目经理B、落地组织。项目编号重复时按最新一行合并。</p>
+        </div>
+        <footer>
+          <span class="import-hint">导入后可在任务详情中核对项目清单</span>
+          <button type="button" class="normal" @click="taskImportFile = null">取消</button>
+          <button type="button" class="primary" @click="confirmTaskImport">确认导入</button>
+        </footer>
+      </section>
+    </div>
+
     <!-- 轻量确认类弹窗：删除草稿 / 终止任务 -->
     <div v-if="dialog" class="modal-backdrop" @click.self="dialog=''">
       <section class="modal" role="dialog" aria-modal="true">
@@ -1968,4 +2033,24 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .subnav-role-label { color:var(--text-hue-3,#909399); font-size:12px; white-space:nowrap; }
 .subnav-role .spec-select { min-width:190px; }
 @media (max-width:700px){ .subnav{flex-wrap:wrap; gap:12px;} .subnav-role{margin-left:0; width:100%; padding-bottom:10px;} .subnav-role .spec-select{flex:1 1 auto; min-width:0;} }
+
+/* 任务数据导入：原生 file input 没法定制，盖在按钮上做成整块可点 */
+.file-trigger { position:relative; display:inline-flex; align-items:center; }
+.file-trigger input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.import-badge { display:inline-flex; align-items:center; height:24px; padding:0 8px; border-radius:4px; background:rgba(38,158,86,.12); color:#1f7a43; font-size:12px; }
+.import-modal { display:flex; flex-direction:column; width:min(560px,100%); padding:0; overflow:hidden; }
+.import-modal > header { display:flex; align-items:center; justify-content:space-between; padding:16px 22px; border-bottom:1px solid var(--divider-hue-2,#e1e4eb); }
+.import-modal > header strong { font-size:15px; }
+.import-modal > header .close { border:0; background:none; color:var(--text-hue-3,#909399); font-size:22px; line-height:1; cursor:pointer; }
+.import-body { display:grid; gap:12px; padding:16px 22px; }
+.import-callout { margin:0; padding:10px 12px; border-radius:4px; background:var(--color-primary-hue-1,#eef5ff); color:var(--text-hue-2,#606266); font-size:12px; line-height:1.7; }
+.import-file { display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:6px; }
+.import-file-icon { flex:0 0 36px; width:36px; height:36px; border-radius:8px; background:var(--color-primary-hue-1,#e6f2ff); color:var(--color-primary-hue-6,#0081ff); font-size:15px; line-height:36px; text-align:center; }
+.import-file-main { min-width:0; display:grid; gap:2px; }
+.import-file-main strong { font-size:13px; word-break:break-all; }
+.import-file-main small { color:var(--text-hue-3,#909399); font-size:12px; }
+.import-file-badge { margin-left:auto; padding:0 8px; border-radius:4px; background:rgba(38,158,86,.12); color:#1f7a43; font-size:12px; line-height:22px; }
+.import-hint { margin:0; color:var(--text-hue-3,#909399); font-size:12px; line-height:1.7; }
+.import-modal > footer { display:flex; align-items:center; gap:8px; padding:14px 22px; border-top:1px solid var(--divider-hue-2,#e1e4eb); background:var(--bg-hue-1,#fcfcfc); }
+.import-modal > footer .import-hint { flex:1 1 auto; }
 </style>
