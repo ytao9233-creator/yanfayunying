@@ -1,9 +1,13 @@
-/* 外层固定容器 - 固定高度和位置 */
+/* 外层固定容器 - 与导航栏等高，页签在 44px 内上下居中 */
 .tabs-container {
   width: 100%;
   position: relative;
-  /* 固定总高度：tabs 36px，滚动条不占用额外空间 */
-  height: 36px;
+  /*
+   * 高度对齐导航栏的 44px。原来写 36px，内层 wrapper（36 + 8 滚动条留白 = 44）
+   * 会从 y=4 一路涨到 y=48，比导航栏底边多出 4px 压到内容区上，
+   * 既让页签的下边距看着不对称，也会盖住导航栏的底部分隔线。
+   */
+  height: 44px;
   overflow: visible;
   display: flex;
   align-items: flex-start;
@@ -15,16 +19,14 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  /* 固定 tabs 高度 - 不会变化 */
-  height: 36px;
+  /* 与容器同高，页签 32px 在 44px 里上下各留 6px */
+  height: 44px;
   overflow-x: auto;
   overflow-y: hidden;
   position: relative;
-  /* 关键：为滚动条预留固定空间，防止布局跳动 */
-  scrollbar-gutter: stable;
-  /* 滚动条始终显示空间，但只在需要时显示滚动条 */
-  padding-bottom: 8px;
-  box-sizing: content-box;
+  box-sizing: border-box;
+  /* 滚动条只在真正溢出时才出现，不再常驻 8px 留白 */
+  padding-bottom: 0;
 }
 
 /* 自定义滚动条样式 - 细小且半透明 */

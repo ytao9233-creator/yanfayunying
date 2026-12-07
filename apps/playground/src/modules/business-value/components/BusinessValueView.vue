@@ -36,13 +36,17 @@ const current = computed(() => modules[props.section] || ValueDashboard)
   padding: 24px;
   box-sizing: border-box;
   /*
-   * 容器底色要跟卡片走。
-   * 上面是白色页签栏、下面是被 card-container 包住的内容区（也是白的），
-   * 容器透明时这 24px 内边距会露出 app 的灰色页面底 #f5f6f7，
-   * 一条灰带被两片白夹住，看起来就像页签和内容之间有一道分割缝。
-   * --bg-hue-1 在浅色下是 #fcfcfc、深色下是 #212938，正好是卡片的基色。
+   * 页面底色按原型的 --bg(#F3F6FC) 走，深色下用 app 的深色底。
+   * 之前透明时会露出 app-wrapper 的 #f5f6f7 灰底，一条灰带被上下两片白夹住，
+   * 像页签栏和内容之间被切开；直接铺白又会让页签选项的下边距无处可依。
+   * #F3F6FC 比灰底更接近页签栏的白，配合页签栏底部那条 1px 分隔线
+   * （common.css 里 .navbar 的 border-bottom-color），
+   * 页签栏 → 留白 → 卡片三层关系看得清，又不至于切一刀。
    */
-  background: var(--bg-hue-1, #fcfcfc);
+  background: #f3f6fc;
+}
+[theme-mode='dark'] .value-page {
+  background: #212938;
 }
 .value-content { flex: 1; min-height: 0; overflow: auto; }
 @media (max-width: 700px) { .value-page { padding: 16px; } }
