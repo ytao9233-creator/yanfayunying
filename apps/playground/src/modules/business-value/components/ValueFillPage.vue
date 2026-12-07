@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { IconChevronLeft, IconTime } from '@opentiny/vue-icon'
 import ValueStatusTag from './ValueStatusTag.vue'
 import ValueCalcDialog from './ValueCalcDialog.vue'
+import OrgSystemPanels, { type OrgSystemItem } from './OrgSystemPanels.vue'
 import {
   COST_ROWS as COST_ROWS_DATA,
   INNOVATION_ROWS as INNOVATION_ROWS_DATA,
@@ -47,7 +48,7 @@ const submitOpen = ref(false)
 
 /** 系统信息：价值计算弹窗按系统分别录入明细，这里只做界面配置 */
 const systemOptions = ['核心业务系统', '数据中台', '会员系统', '订单中心', '财务共享']
-const systems = ref([
+const systems = ref<OrgSystemItem[]>([
   { name: '核心业务系统', online: '2026-09' },
   { name: '数据中台', online: '2026-11' },
 ])
@@ -60,11 +61,41 @@ function removeSystem(index: number) {
   if (systems.value.length <= 1) return
   systems.value.splice(index, 1)
 }
-function runtimeOf(online: string) {
-  if (!online) return '—'
-  const [year, month] = online.split('-').map(Number)
-  const diff = (2026 - year) * 12 + (12 - month) + 1
-  return diff > 0 ? `${diff} 个月` : '—'
+function renameSystem(index: number, name: string) {
+  const row = systems.value[index]
+  if (row) row.name = name
+}
+function changeOnline(index: number, online: string) {
+  const row = systems.value[index]
+  if (row) row.online = online
+}
+
+/*
+ * 落地组织：填报页允许改名和增删，所以在本地留一份可改的副本。
+ * 改名时同步当前选中的组织，否则草稿会挂到旧名字上读不出来。
+ */
+const orgNames = ref<string[]>([...props.organizations])
+watch(() => props.organizations, list => { orgNames.value = [...list] })
+function selectOrg(name: string) {
+  organization.value = name
+}
+function addOrg() {
+  const used = new Set(orgNames.value)
+  const next = ['B10', 'B11', 'B12', 'B17', 'B18'].find(code => !used.has(code)) || `新组织 ${orgNames.value.length + 1}`
+  orgNames.value.push(next)
+}
+function removeOrg(index: number) {
+  if (orgNames.value.length <= 1) return
+  const [removed] = orgNames.value.splice(index, 1)
+  if (organization.value === removed) organization.value = orgNames.value[0]
+}
+function renameOrg(index: number, name: string) {
+  const next = name.trim()
+  if (!next) return
+  const previous = orgNames.value[index]
+  if (previous === next) return
+  orgNames.value[index] = next
+  if (organization.value === previous) organization.value = next
 }
 
 /** 价值计算弹窗：现在只服务营收支撑明细，降本增效仍按维度手填 */
@@ -243,56 +274,30 @@ const activeText = computed({
       </nav>
 
       <div class="fill-main">
-        <section v-if="organizations.length" class="organization-tabs" role="group" aria-label="选择落地组织">
-          <button
-            v-for="item in organizations"
-            :key="item"
-            type="button"
-            :aria-pressed="organization === item"
-            @click="organization = item"
-          >{{ item }}</button>
-        </section>
+        <!-- 落地组织 + 系统信息：与详情页同一组件，左右同排（产品要求横排） -->
+        <OrgSystemPanels
+          :organizations="orgNames"
+          :active-org="organization"
+          :org-editable="editable"
+          :systems="systems"
+          :system-options="systemOptions"
+          :system-editable="editable && category === '经济价值'"
+          :reference="{ year: reportingYear || 2026, month: 12 }"
+          @select-org="selectOrg"
+          @add-org="addOrg"
+          @remove-org="removeOrg"
+          @rename-org="renameOrg"
+          @add-system="addSystem"
+          @remove-system="removeSystem"
+          @rename-system="renameSystem"
+          @change-online="changeOnline"
+        />
 
         <section v-if="category === '经济价值'" class="fill-panel" aria-label="经济价值">
           <header class="panel-heading">
             <h2>经济价值</h2>
             <span class="panel-hint">本期填报 {{ reportingYear }} 年第{{ quarterLabel }}季度（{{ editableMonths.size }} 个月可录入）</span>
           </header>
-
-          <section class="system-block" aria-label="系统信息">
-            <header class="system-heading">
-              <h3>系统信息</h3>
-              <span class="panel-hint">经济价值按系统归集，价值计算弹窗以这里配置的系统为准</span>
-            </header>
-            <table class="system-table">
-              <thead>
-                <tr><th>系统名称</th><th>上线时间</th><th>上线时长</th><th class="system-act">操作</th></tr>
-              </thead>
-              <tbody>
-                <tr v-for="(system, index) in systems" :key="index">
-                  <td>
-                    <select v-model="system.name" :disabled="!editable" :aria-label="`第 ${index + 1} 个系统名称`">
-                      <option v-for="option in systemOptions" :key="option" :value="option">{{ option }}</option>
-                    </select>
-                  </td>
-                  <td><input v-model="system.online" type="month" :disabled="!editable" :aria-label="`第 ${index + 1} 个系统上线时间`" /></td>
-                  <td class="system-runtime">{{ runtimeOf(system.online) }}</td>
-                  <td class="system-act">
-                    <button
-                      v-if="systems.length > 1"
-                      type="button"
-                      class="system-del"
-                      :disabled="!editable"
-                      :aria-label="`删除 ${system.name}`"
-                      @click="removeSystem(index)"
-                    >删除</button>
-                    <span v-else class="system-lock">—</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <button type="button" class="system-add" :disabled="!editable" @click="addSystem">＋ 添加系统</button>
-          </section>
 
           <label class="value-flag">
             <span>本项目在填报周期是否产生经济价值</span>
@@ -510,9 +515,7 @@ const activeText = computed({
   color: var(--text-hue-1, #303133);
   font-size: 14px;
 }
-.panel-heading,
-/* 系统信息表：经济价值按系统归集，是价值计算的口径来源 */
-.system-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.panel-heading { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 /*
  * 月度录入区的块头是「标题 + 单位 + 右侧操作」三段横排。
  * 原来跟 panel-heading 共用 column 规则，三样东西竖着堆了三行，按钮吊在最右边。
@@ -522,25 +525,6 @@ const activeText = computed({
   align-items: center;
   gap: 10px;
 }
-.system-heading { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.system-heading h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-hue-1, #303133); }
-.system-table { width: 100%; border-collapse: collapse; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; font-size: 13px; }
-.system-table th,
-.system-table td { padding: 8px 12px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: left; }
-.system-table th { background: var(--bg-card-hue-1, #f5f7fa); font-size: 12px; font-weight: 500; color: var(--text-hue-2, #606266); }
-.system-table tbody tr:last-child td { border-bottom: 0; }
-.system-table td select { width: 100%; max-width: 220px; min-width: 160px; height: 32px; }
-.system-table td input { width: 160px; height: 32px; }
-.system-runtime { color: var(--text-hue-2, #606266); }
-.system-act { width: 64px; text-align: center; }
-/* 行内删除用文字链（原来放了个 ⌫ 字形，字体缺字形会显示成方框） */
-.system-del { height: 28px; padding: 0 4px; border: 0; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; line-height: 1; cursor: pointer; }
-.system-del:hover:not(:disabled) { border-color: #e6412e; color: #e6412e; }
-.system-del:disabled { opacity: .4; cursor: not-allowed; }
-.system-lock { color: var(--text-hue-3, #909399); }
-.system-add { align-self: flex-start; height: 30px; padding: 0 12px; border: 1px dashed var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: transparent; color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
-.system-add:hover:not(:disabled) { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .05); }
-.system-add:disabled { opacity: .45; cursor: not-allowed; }
 /* 表头的「价值计算」入口：原型是点单元格，这里收到表头，避免和手填冲突 */
 .calc-entry { margin-left: auto; height: 26px; padding: 0 10px; border: 1px solid var(--color-primary-hue-4, #5caeff); border-radius: 13px; background: rgba(0, 129, 255, .06); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; cursor: pointer; }
 .calc-entry:hover { border-color: var(--color-primary-hue-6, #0081ff); background: rgba(0, 129, 255, .12); }
@@ -649,9 +633,6 @@ const activeText = computed({
 .category-menu button[aria-pressed="true"] { border-color: var(--color-primary-hue-3, #99ccff); background: var(--primary-light); color: var(--primary); font-weight: 600; }
 .menu-divider { margin: 2px 0; border-top: 1px solid var(--divider); }
 .fill-main { min-width: 0; display: grid; gap: 12px; }
-.organization-tabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--divider); }
-.organization-tabs button { padding: 8px 16px; border: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--secondary); font: inherit; white-space: nowrap; cursor: pointer; }
-.organization-tabs button[aria-pressed="true"] { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: inset 0 -2px var(--primary); }
 .fill-panel { padding: 16px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); }
 .panel-heading { margin-bottom: 14px; }
 .panel-heading h2 { margin: 0; font-size: 16px; font-weight: 600; }

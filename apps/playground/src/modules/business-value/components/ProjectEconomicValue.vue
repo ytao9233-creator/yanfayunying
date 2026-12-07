@@ -6,7 +6,6 @@ import {
   cumulativeValue,
   monthlySeries,
   periodValue,
-  systemsOf,
   yearToDateValue,
 } from './project-value-data'
 
@@ -30,8 +29,6 @@ const hasValue = computed(() => {
   if (props.reportedRevenue === undefined && props.reportedSavings === undefined) return undefined
   return Boolean(props.reportedRevenue || props.reportedSavings)
 })
-
-const systems = computed(() => systemsOf(props.start, props.period))
 
 const activeYear = reactive<{ revenue: number; savings: number }>({
   revenue: reportingYear.value,
@@ -86,33 +83,7 @@ function rowTotal(values: number[]) {
 
 <template>
   <div class="economic-content">
-    <section class="econ-panel">
-      <header class="panel-head">
-        <span class="panel-title">系统信息</span>
-        <span class="panel-meta">{{ systems.length }} 个系统</span>
-      </header>
-      <div v-sticky-shadow class="table-wrap">
-        <table aria-label="系统信息">
-          <thead>
-            <tr>
-              <th scope="col">系统名称</th>
-              <th scope="col">上线时间</th>
-              <th scope="col">上线时长</th>
-              <th scope="col">操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="system in systems" :key="system.name">
-              <th scope="row">{{ system.name }}</th>
-              <td>{{ system.start }}</td>
-              <td>{{ system.duration }} 个月</td>
-              <td class="muted">—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
+    <!-- 系统信息已上移到详情页顶部，与落地组织同排（见 OrgSystemPanels），这里不再重复 -->
     <div class="value-flag" :class="{ 'no-value': hasValue === false }">
       <span class="flag-label">本项目在填报周期是否产生经济价值</span>
       <div class="flag-seg" role="group" aria-label="是否产生经济价值">
@@ -248,37 +219,6 @@ function rowTotal(values: number[]) {
   min-width: 0;
   gap: 12px;
   color: var(--text-hue-1, #303133);
-}
-
-/* ---------- 系统信息 ---------- */
-.econ-panel {
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--divider-hue-2, #e1e4eb);
-  border-radius: 8px;
-  background: var(--bg-hue-1, #fcfcfc);
-}
-.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.panel-title { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; }
-.panel-title::before {
-  content: '';
-  width: 3px;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--color-primary-hue-6, #0081ff);
-}
-.panel-meta {
-  margin-left: auto;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 9px;
-  border: 1px solid var(--divider-hue-2, #e1e4eb);
-  border-radius: 11px;
-  background: var(--bg-card-hue-1, #f5f7fa);
-  color: var(--text-hue-2, #606266);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- 是否产生经济价值 ---------- */
@@ -476,14 +416,6 @@ function rowTotal(values: number[]) {
   background: var(--bg-hue-1, #fcfcfc);
 }
 .economic-content thead th:last-child { z-index: 3; background: var(--bg-card-hue-1, #f5f7fa); }
-/* 系统信息表同样首末列固定 */
-.economic-content table[aria-label='系统信息'] thead th:last-child,
-.economic-content table[aria-label='系统信息'] td:last-child {
-  position: sticky;
-  right: 0;
-  z-index: 2;
-  background: var(--bg-hue-1, #fcfcfc);
-}
 /* 固定列投影：collapse 表格里 box-shadow 画不到单元格外面，贴一条渐变伪元素。
    默认隐藏，只有内容真滚到固定列下面时才由 v-sticky-shadow 挂上的 can-scroll-* 淡入 */
 .economic-content thead th:first-child::after,
@@ -500,9 +432,7 @@ function rowTotal(values: number[]) {
   pointer-events: none;
 }
 .economic-content thead th:last-child::before,
-.economic-content td.col-total::before,
-.economic-content table[aria-label='系统信息'] thead th:last-child::before,
-.economic-content table[aria-label='系统信息'] td:last-child::before {
+.economic-content td.col-total::before {
   content: '';
   position: absolute;
   top: 0;
@@ -517,17 +447,12 @@ function rowTotal(values: number[]) {
 .table-wrap.can-scroll-left thead th:first-child::after,
 .table-wrap.can-scroll-left tbody th:first-child::after { opacity: 1; }
 .table-wrap.can-scroll-right thead th:last-child::before,
-.table-wrap.can-scroll-right td.col-total::before,
-.table-wrap.can-scroll-right table[aria-label='系统信息'] thead th:last-child::before,
-.table-wrap.can-scroll-right table[aria-label='系统信息'] td:last-child::before { opacity: 1; }
+.table-wrap.can-scroll-right td.col-total::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .economic-content thead th:first-child::after,
   .economic-content tbody th:first-child::after,
   .economic-content thead th:last-child::before,
   .economic-content td.col-total::before { transition: none; }
 }
-.economic-content table[aria-label='系统信息'] thead th:last-child { z-index: 3; background: var(--bg-card-hue-1, #f5f7fa); }
-.economic-content table[aria-label='系统信息'] thead th:not(:first-child),
-.economic-content table[aria-label='系统信息'] td { text-align: left; }
 .economic-content .total-row > * { background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; }
 </style>

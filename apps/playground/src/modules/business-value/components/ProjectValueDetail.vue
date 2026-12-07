@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { IconChevronLeft, IconTime } from '@opentiny/vue-icon'
 import ProjectEconomicValue from './ProjectEconomicValue.vue'
+import OrgSystemPanels, { type OrgSystemItem } from './OrgSystemPanels.vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import { defaultContact } from './personnel-rules'
-import { innovationValue } from './project-value-data'
+import { innovationValue, systemsOf } from './project-value-data'
 import type { ProjectValueRow } from './project-value-columns'
 
 const props = defineProps<{
@@ -101,6 +102,65 @@ const auditStage = computed(() => {
   return 'none'
 })
 
+/*
+ * 顶部「落地组织 + 系统信息」：和填报页共用同一组件。
+ * 组织名单在修订态可改，所以留一份本地副本；系统信息默认按项目排期派生，只读。
+ */
+const reportingYear = computed(() => Number(props.project.period.match(/^\d{4}/)?.[0]) || 2026)
+const systemOptions = ['核心业务系统', '数据中台', '会员系统', '订单中心', '财务共享']
+const orgList = ref<string[]>([...props.organizations])
+watch(() => props.organizations, list => { orgList.value = [...list] })
+const systems = ref<OrgSystemItem[]>(systemsOf(props.project.start, props.project.period).map(item => ({
+  name: item.name,
+  online: item.start,
+  runtime: item.duration,
+})))
+watch(() => props.project.name, () => {
+  systems.value = systemsOf(props.project.start, props.project.period).map(item => ({
+    name: item.name,
+    online: item.start,
+    runtime: item.duration,
+  }))
+})
+
+function addOrg() {
+  const used = new Set(orgList.value)
+  const next = ['B10', 'B11', 'B12', 'B17', 'B18'].find(code => !used.has(code)) || `新组织 ${orgList.value.length + 1}`
+  orgList.value.push(next)
+}
+function removeOrg(index: number) {
+  if (orgList.value.length <= 1) return
+  const [removed] = orgList.value.splice(index, 1)
+  if (organization.value === removed) organization.value = orgList.value[0]
+}
+function renameOrg(index: number, name: string) {
+  const next = name.trim()
+  if (!next) return
+  const previous = orgList.value[index]
+  if (previous === next) return
+  orgList.value[index] = next
+  if (organization.value === previous) organization.value = next
+}
+function addSystem() {
+  const used = new Set(systems.value.map(item => item.name))
+  const next = systemOptions.find(name => !used.has(name)) || '核心业务系统'
+  systems.value.push({ name: next, online: `${reportingYear.value}-12` })
+}
+function removeSystem(index: number) {
+  if (systems.value.length <= 1) return
+  systems.value.splice(index, 1)
+}
+function renameSystem(index: number, name: string) {
+  const row = systems.value[index]
+  if (row) row.name = name
+}
+function changeOnline(index: number, online: string) {
+  const row = systems.value[index]
+  if (!row) return
+  row.online = online
+  row.runtime = undefined
+}
+
 onMounted(() => heading.value?.focus({ preventScroll: true }))
 </script>
 
@@ -193,25 +253,24 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
         </nav>
 
         <div class="workspace-main">
-          <section class="org-panel" aria-label="落地组织">
-            <div class="org-head">
-              <span class="org-title">落地组织</span>
-              <span class="org-count">{{ organizations.length }} 个</span>
-              <span v-if="organizations.length > 1" class="org-hint">切换落地组织，下方 5 类价值同步切换</span>
-            </div>
-            <div v-if="organizations.length" class="org-tabs" role="group" aria-label="选择落地组织">
-              <button
-                v-for="item in organizations"
-                :key="item"
-                type="button"
-                class="org-tab"
-                :class="{ on: organization === item }"
-                :aria-pressed="organization === item"
-                @click="organization = item"
-              >{{ item }}</button>
-            </div>
-            <p v-else class="org-empty">暂无落地组织信息</p>
-          </section>
+          <!-- 落地组织 + 系统信息：和填报页同一组件，左右同排；修订态可编辑，其余只读 -->
+          <OrgSystemPanels
+            :organizations="orgList"
+            :active-org="organization"
+            :org-editable="auditStage === 'revising'"
+            :systems="systems"
+            :system-options="systemOptions"
+            :system-editable="auditStage === 'revising' && category === '经济价值'"
+            :reference="{ year: reportingYear, month: 12 }"
+            @select-org="organization = $event"
+            @add-org="addOrg"
+            @remove-org="removeOrg"
+            @rename-org="renameOrg"
+            @add-system="addSystem"
+            @remove-system="removeSystem"
+            @rename-system="renameSystem"
+            @change-online="changeOnline"
+          />
 
           <section class="category-panel" :aria-label="category">
             <header class="category-heading">
@@ -467,48 +526,6 @@ onMounted(() => heading.value?.focus({ preventScroll: true }))
 .menu-divider { margin: 6px 0; border-top: 1px solid var(--divider); }
 
 .workspace-main { display: grid; min-width: 0; gap: 12px; }
-
-/* ---------- 落地组织：标题 + 计数 + 页签合成一条 ---------- */
-.org-panel {
-  padding: 12px 14px;
-  border: 1px solid var(--primary-line);
-  border-radius: 10px;
-  background: linear-gradient(180deg, var(--primary-light) 0%, var(--surface) 100%);
-}
-.org-head { display: flex; align-items: center; gap: 8px; }
-.org-title { color: var(--text-hue-1, #303133); font-size: 13px; font-weight: 600; }
-.org-count {
-  padding: 1px 7px;
-  border-radius: 4px;
-  color: var(--primary);
-  background: var(--primary-light);
-  font-size: 11px;
-  line-height: 16px;
-}
-.org-hint { margin-left: auto; color: var(--tertiary); font-size: 11px; }
-.org-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.org-tab {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 14px;
-  border: 1px solid var(--divider);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--secondary);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-}
-.org-tab:hover { border-color: var(--primary-line); color: var(--primary); }
-.org-tab.on {
-  border-color: var(--primary);
-  background: var(--primary-light);
-  color: var(--primary);
-  font-weight: 600;
-}
-.org-empty { margin: 8px 0 0; color: var(--tertiary); font-size: 12.5px; }
 
 /* ---------- 类别面板 ---------- */
 .category-panel {
