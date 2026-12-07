@@ -808,7 +808,7 @@ function onActionConfirm(payload: ActionPayload) {
       project.distributedTo = [...new Set([...(project.distributedTo || []), ...orgs])]
       project.status = '已分发'
       ;(project.history ||= []).push({
-        action: '追加落地组织',
+        action: '添加落地组织',
         actor: '周远',
         detail: payload.orgs.map(row => `${row.org} → ${row.person}`).join('；'),
       })

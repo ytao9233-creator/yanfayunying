@@ -41,7 +41,7 @@ const meta: Record<ActionMode, { title: string; sub: string; ok: string }> = {
   notify: { title: '知会', sub: '知会人可在「价值阅知」查看本次填报结果，不参与审批流转', ok: '发送知会' },
   urge: { title: '催办', sub: '向未完成填报的人员推送一次提醒，不改变任务状态', ok: '发送催办' },
   revise: { title: '发起修订', sub: '修订会把项目退回填报环节，已审核的金额与履历保留为上一版', ok: '确认修订' },
-  'append-org': { title: '追加落地组织', sub: '为一个已在填报的项目追加落地组织，新增组织会生成独立填报待办', ok: '追加组织' },
+  'append-org': { title: '添加落地组织', sub: '为一个已在填报的项目添加落地组织，新增组织会生成独立填报待办', ok: '添加落地组织' },
   flow: { title: '导入审批流程', sub: '从模板导入审批节点，应用到本任务下所有项目的提交链路', ok: '应用流程' },
 }
 
@@ -131,6 +131,12 @@ function onFlowFile(event: Event) {
     { project: '产线质检 AI 升级', node: 'PMO 复核', person: '周远' },
     { project: '城市交通信号优化', node: '部门负责人审核', person: '周颂' },
   ]
+  error.value = ''
+}
+/** 移除已选流程文件：文件、解析结果要一起清，否则「识别到 N 个项目」会留在空态上 */
+function clearFlowFile() {
+  flowFileName.value = ''
+  flowPreviewRows.value = []
   error.value = ''
 }
 
@@ -326,7 +332,7 @@ function submit() {
                 <input type="file" accept=".csv,.xlsx,.xls" @change="onFlowFile" />
               </label>
               <span class="flow-file-name" :class="{ empty: !flowFileName }">{{ flowFileName || '未选择任何文件' }}</span>
-              <button v-if="flowFileName" type="button" class="link-btn" @click="flowFileName = ''; flowParsed = false">移除</button>
+              <button v-if="flowFileName" type="button" class="link-btn" @click="clearFlowFile">移除</button>
             </div>
             <div class="flow-drop" :class="{ on: !!flowFileName }">
               <template v-if="flowFileName">

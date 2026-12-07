@@ -148,8 +148,8 @@ function submit() {
           <div class="seg-block">
             <span class="audit-label">审核结果</span>
             <div class="seg" role="group" aria-label="审核结果">
-              <button type="button" :class="{ on: result === 'pass' }" aria-pressed="result === 'pass'" @click="result = 'pass'; confirmStep = false">审核通过</button>
-              <button type="button" :class="{ on: result === 'reject' }" aria-pressed="result === 'reject'" @click="result = 'reject'; confirmStep = false">退回</button>
+              <button type="button" :class="{ on: result === 'pass' }" :aria-pressed="result === 'pass'" @click="result = 'pass'; confirmStep = false">审核通过</button>
+              <button type="button" :class="{ on: result === 'reject' }" :aria-pressed="result === 'reject'" @click="result = 'reject'; confirmStep = false">退回</button>
             </div>
           </div>
         </template>
