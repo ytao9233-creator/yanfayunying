@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { personnelContacts, personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
 import { vStickyShadow } from './sticky-shadow'
 import SpecSelect from '#/components/SpecSelect.vue'
+import StaffRoleConfig from './StaffRoleConfig.vue'
 const dialogOpen = ref(false)
 const deleting = ref<Config | null>(null)
 const editingId = ref<number | null>(null)
@@ -43,8 +44,10 @@ function remove() {
 
 <template>
   <section class="personnel" aria-label="人员配置">
+    <!-- 角色识别规则：接口人是怎么被认出来的，四种方式 -->
+    <StaffRoleConfig />
     <div class="personnel-header">
-      <div><h2>人员配置</h2></div>
+      <div><h2>AI+接口人配置</h2></div>
       <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
     </div>
     <div class="personnel-summary"><strong>{{ rows.length }} 条配置</strong><span>未选择 AI+细分方向或业务领域时，统一按“全选”匹配</span></div>

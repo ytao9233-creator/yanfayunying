@@ -23,6 +23,25 @@ type Task = { id: number; name: string; period: string; count: number; done: num
 type HistoryEntry = { action: string; actor: string; detail: string }
 type Project = { id: number; name: string; direction: string; detail: string; field: string; organization: string; pm: string; value: string; status: string; read: boolean; reportPeriod?: string; history?: HistoryEntry[]; distributedTo?: string[] }
 const sections = ['价值收集', '价值填报', '价值审核', '价值阅知']
+/*
+ * 角色切换（对齐原型 hubTabsForRole）。
+ * 功能入口默认都收在「统筹推进组」底下——它是唯一能看到全部四个页签的角色；
+ * 只有真正按角色互斥的部分（收集页签的可见性、审核页的默认落点）才用切换兜住。
+ */
+const ROLE_OPTIONS = [
+  { label: '统筹推进组', value: 'pm' },
+  { label: '项目经理A（直接填报人）', value: 'pmA' },
+  { label: '价值审核人', value: 'auditor' },
+]
+const role = ref<'pm' | 'pmA' | 'auditor'>('pm')
+/** 非统筹推进组看不到「价值收集」：收集是发起任务的动作，填报人和审核人不参与 */
+const visibleSections = computed(() => (role.value === 'pm' ? sections : sections.filter(item => item !== '价值收集')))
+function switchRole(next: string) {
+  role.value = (next as 'pm' | 'pmA' | 'auditor') || 'pm'
+  if (!visibleSections.value.includes(section.value)) {
+    switchSection(role.value === 'auditor' ? '价值审核' : '价值填报')
+  }
+}
 const section = ref('价值收集')
 const filter = ref('全部')
 const keyword = ref('')
@@ -1105,7 +1124,11 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
     />
     <div v-show="!projectDetail && !fillTarget">
     <div v-if="!taskDetail" class="subnav" role="tablist" aria-label="业务价值管理">
-      <button v-for="s in sections" :key="s" role="tab" :aria-selected="section===s" :class="{ active: section===s }" @click="switchSection(s)">{{ s }}</button>
+      <button v-for="s in visibleSections" :key="s" role="tab" :aria-selected="section===s" :class="{ active: section===s }" @click="switchSection(s)">{{ s }}</button>
+      <div class="subnav-role">
+        <span class="subnav-role-label">当前角色</span>
+        <SpecSelect :model-value="role" :options="ROLE_OPTIONS" aria-label="切换当前角色" @update:model-value="switchRole(String($event))" />
+      </div>
     </div>
     <template v-if="taskDetail">
       <button class="detail-back-link" type="button" @click="taskDetail=null">‹ 返回价值收集</button>
@@ -1939,4 +1962,10 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .dist-field .spec-select { width: 100%; }
 .dist-field textarea { padding:8px 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:#fff; color:inherit; font:inherit; resize:vertical; }
 .value-toast { position:fixed; left:50%; bottom:40px; z-index:1200; transform:translateX(-50%); padding:10px 20px; border-radius:6px; background:rgba(48,49,51,.92); color:#fff; font-size:13px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
+
+/* 角色切换：跟页签同一行靠右，切走「价值收集」后页签变少，靠 margin-left:auto 保持右侧不动 */
+.subnav-role { display:flex; align-items:center; gap:8px; margin-left:auto; padding:6px 0; }
+.subnav-role-label { color:var(--text-hue-3,#909399); font-size:12px; white-space:nowrap; }
+.subnav-role .spec-select { min-width:190px; }
+@media (max-width:700px){ .subnav{flex-wrap:wrap; gap:12px;} .subnav-role{margin-left:0; width:100%; padding-bottom:10px;} .subnav-role .spec-select{flex:1 1 auto; min-width:0;} }
 </style>
