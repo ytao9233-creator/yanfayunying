@@ -27,7 +27,23 @@ const current = computed(() => modules[props.section] || ValueDashboard)
 </template>
 
 <style scoped>
-.value-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; box-sizing: border-box; }
+.value-page {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+  /*
+   * 容器底色要跟卡片走。
+   * 上面是白色页签栏、下面是被 card-container 包住的内容区（也是白的），
+   * 容器透明时这 24px 内边距会露出 app 的灰色页面底 #f5f6f7，
+   * 一条灰带被两片白夹住，看起来就像页签和内容之间有一道分割缝。
+   * --bg-hue-1 在浅色下是 #fcfcfc、深色下是 #212938，正好是卡片的基色。
+   */
+  background: var(--bg-hue-1, #fcfcfc);
+}
 .value-content { flex: 1; min-height: 0; overflow: auto; }
 @media (max-width: 700px) { .value-page { padding: 16px; } }
 </style>
