@@ -1,5 +1,6 @@
 ﻿<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import SpecSelect from '#/components/SpecSelect.vue'
 
 export interface CalcRow {
   code: string
@@ -105,9 +106,11 @@ function submit() {
           <button type="button" class="calc-ghost" @click="showInline('已复制上月明细，可在下方微调后确定')">复制历史月份信息</button>
           <label class="calc-month">
             <span>月份</span>
-            <select v-model.number="month">
-              <option v-for="item in months" :key="item" :value="item">{{ item }} 月</option>
-            </select>
+            <SpecSelect
+              :model-value="month"
+              :options="months.map(item => ({ label: `${item} 月`, value: item }))"
+              @update:model-value="month = Number($event)"
+            />
           </label>
           <button class="close" aria-label="关闭" @click="emit('close')">×</button>
         </div>
@@ -207,7 +210,7 @@ function submit() {
 .calc-sub { margin: 4px 0 0; font-size: 12px; font-weight: 400; color: var(--text-hue-3, #909399); }
 .calc-head-actions { display: flex; align-items: center; gap: 12px; flex: none; }
 .calc-month { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-hue-2, #606266); }
-.calc-month select { width: 92px; height: 32px; }
+.calc-month .spec-select { width: 92px; }
 .close { flex: none; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: #909399; }
 
 .calc-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px; }

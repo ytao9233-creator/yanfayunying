@@ -1,6 +1,7 @@
 ﻿<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { deptOf } from './people'
+import SpecSelect from '#/components/SpecSelect.vue'
 
 /** 六种轻量动作用一个弹窗承载：字段少、形状相近，拆成六个组件反而更散 */
 export type ActionMode = 'assign' | 'notify' | 'urge' | 'revise' | 'append-org' | 'flow'
@@ -188,10 +189,12 @@ function submit() {
         <template v-if="mode === 'assign'">
           <label class="act-field is-required">
             <span>任务负责人</span>
-            <select :value="picked[0] || ''" @change="picked = [($event.target as HTMLSelectElement).value, ...picked.slice(1)].filter(Boolean)">
-              <option value="">请选择负责人</option>
-              <option v-for="person in people" :key="person" :value="person">{{ person }}（{{ deptOf(person) }}）</option>
-            </select>
+            <SpecSelect
+              :model-value="picked[0] || ''"
+              placeholder="请选择负责人"
+              :options="people.map(person => ({ label: `${person}（${deptOf(person)}）`, value: person }))"
+              @update:model-value="picked = [String($event), ...picked.slice(1)].filter(Boolean)"
+            />
           </label>
           <label class="act-field">
             <span>协同人（可多选）</span>
@@ -288,14 +291,18 @@ function submit() {
           <div class="act-field">
             <span>新增落地组织与填报人</span>
             <div v-for="(row, index) in orgRows" :key="index" class="org-row">
-              <select :value="row.org" @change="onOrg(index, ($event.target as HTMLSelectElement).value)">
-                <option value="">请选择落地组织</option>
-                <option v-for="org in orgOptions" :key="org" :value="org">{{ org }}</option>
-              </select>
-              <select :value="row.person" @change="orgRows = orgRows.map((item, i) => i === index ? { ...item, person: ($event.target as HTMLSelectElement).value } : item)">
-                <option value="">请选择填报人</option>
-                <option v-for="person in people" :key="person" :value="person">{{ person }}</option>
-              </select>
+              <SpecSelect
+                :model-value="row.org"
+                placeholder="请选择落地组织"
+                :values="orgOptions"
+                @update:model-value="onOrg(index, String($event))"
+              />
+              <SpecSelect
+                :model-value="row.person"
+                placeholder="请选择填报人"
+                :values="people"
+                @update:model-value="orgRows = orgRows.map((item, i) => i === index ? { ...item, person: String($event) } : item)"
+              />
               <button v-if="orgRows.length > 1" type="button" class="org-del" :aria-label="'删除第 ' + (index + 1) + ' 行'" @click="removeOrgRow(index)">×</button>
             </div>
             <button type="button" class="act-add" @click="addOrgRow">＋ 添加一行</button>

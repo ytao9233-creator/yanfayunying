@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import { personnelContacts, personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
 import { vStickyShadow } from './sticky-shadow'
+import SpecSelect from '#/components/SpecSelect.vue'
 const dialogOpen = ref(false)
 const deleting = ref<Config | null>(null)
 const editingId = ref<number | null>(null)
@@ -61,10 +62,10 @@ function remove() {
         <section class="personnel-dialog" role="dialog" aria-modal="true" :aria-label="dialogTitle">
           <header><h3>{{ dialogTitle }}</h3><button aria-label="关闭" @click="dialogOpen = false">×</button></header>
           <form @submit.prevent="save">
-            <label><span>AI+方向</span><select v-model="form.direction"><option v-for="option in directionOptions" :key="option" :value="option">{{ option }}</option></select></label>
-            <label><span>AI+细分方向</span><select v-model="form.subdivision"><option v-for="option in subdivisionOptions" :key="option" :value="option">{{ option }}</option></select></label>
-            <label><span>业务领域</span><select v-model="form.domain"><option v-for="option in domainOptions" :key="option" :value="option">{{ option }}</option></select></label>
-            <label class="is-required"><span>接口人</span><select v-model="form.contact"><option disabled value="">请选择接口人</option><option v-for="option in contactOptions" :key="option" :value="option">{{ option }}</option></select></label>
+            <label><span>AI+方向</span><SpecSelect v-model="form.direction" :values="directionOptions" /></label>
+            <label><span>AI+细分方向</span><SpecSelect v-model="form.subdivision" :values="subdivisionOptions" /></label>
+            <label><span>业务领域</span><SpecSelect v-model="form.domain" :values="domainOptions" /></label>
+            <label class="is-required"><span>接口人</span><SpecSelect v-model="form.contact" placeholder="请选择接口人" :values="contactOptions" /></label>
             <p v-if="error" class="personnel-error" role="alert">{{ error }}</p>
             <footer><button type="button" class="personnel-secondary" @click="dialogOpen = false">取消</button><button type="submit" class="personnel-primary">保存</button></footer>
           </form>
@@ -146,8 +147,8 @@ button { cursor:pointer; font:inherit; }
 .personnel-dialog label { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; margin-bottom:16px; }
 .personnel-dialog label > span { text-align:right; }
 
-.personnel-dialog select { width:100%; height:34px; padding:0 10px; background:var(--bg-hue-1,#fcfcfc); color:inherit; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:var(--border-radius-base,4px); }
-.personnel-dialog select:focus { outline:1px solid var(--color-primary-hue-6,#0081ff); outline-offset:0; border-color:var(--color-primary-hue-6,#0081ff); }
+/* 弹窗里的下拉与同排输入框同高（34px），外观交给规范下拉控件 */
+.personnel-dialog .spec-select { --spec-select-h: 34px; width: 100%; }
 .personnel-dialog footer { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
 .personnel-confirm > p { padding:20px 24px 0; margin:0; }
 .personnel-confirm footer { padding:0 24px 20px; }

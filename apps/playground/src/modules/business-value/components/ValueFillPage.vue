@@ -4,6 +4,7 @@ import { IconChevronLeft, IconTime } from '@opentiny/vue-icon'
 import ValueStatusTag from './ValueStatusTag.vue'
 import ValueCalcDialog from './ValueCalcDialog.vue'
 import OrgSystemPanels, { type OrgSystemItem } from './OrgSystemPanels.vue'
+import SpecSelect from '#/components/SpecSelect.vue'
 import {
   COST_ROWS as COST_ROWS_DATA,
   INNOVATION_ROWS as INNOVATION_ROWS_DATA,
@@ -480,10 +481,12 @@ const activeText = computed({
         <div class="node-config">
           <label v-for="node in FLOW_NODES" :key="node.key">
             <span>{{ node.label }}</span>
-            <select v-model="approverForm[node.key]" :disabled="node.key === 'owner'">
-              <option v-if="!approverForm[node.key]" value="">请选择审批人</option>
-              <option v-for="person in approvers || []" :key="person" :value="person">{{ person }}</option>
-            </select>
+            <SpecSelect
+              v-model="approverForm[node.key]"
+              placeholder="请选择审批人"
+              :disabled="node.key === 'owner'"
+              :values="approvers || []"
+            />
           </label>
         </div>
         <footer>
@@ -736,7 +739,7 @@ const activeText = computed({
 .node-config { display: grid; gap: 10px; margin: 16px 0; }
 .node-config label { display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .node-config label > span { flex: none; width: 120px; color: var(--secondary); text-align: right; }
-.node-config select { flex: 1 1 0; min-width: 0; }
+.node-config .spec-select { flex: 1 1 0; min-width: 0; }
 .submit-dialog footer { display: flex; justify-content: flex-end; gap: 8px; }
 @media (max-width: 1200px) {
   .fill-workspace { grid-template-columns: 174px minmax(0, 1fr); }

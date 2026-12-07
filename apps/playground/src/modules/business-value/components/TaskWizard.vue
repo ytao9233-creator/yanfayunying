@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import SpecSelect from '#/components/SpecSelect.vue'
 
 export interface WizardProject {
   id: number
@@ -250,15 +251,14 @@ function exportPreview() {
         <div class="grid-2">
           <label class="field is-required">
             <span>填报周期 · 年份</span>
-            <select v-model="form.year">
-              <option v-for="y in ['2024', '2025', '2026', '2027', '2028']" :key="y" :value="y">{{ y }} 年</option>
-            </select>
+            <SpecSelect
+              v-model="form.year"
+              :options="['2024', '2025', '2026', '2027', '2028'].map(y => ({ label: `${y} 年`, value: y }))"
+            />
           </label>
           <label class="field is-required">
             <span>填报周期 · 季度</span>
-            <select v-model="form.quarter">
-              <option v-for="q in ['Q1', 'Q2', 'Q3', 'Q4']" :key="q" :value="q">{{ q }}</option>
-            </select>
+            <SpecSelect v-model="form.quarter" :values="['Q1', 'Q2', 'Q3', 'Q4']" />
           </label>
         </div>
         <div class="grid-2">
@@ -299,19 +299,19 @@ function exportPreview() {
         <div class="scope-filter">
           <label class="sf">
             <span>AI+方向</span>
-            <select v-model="scopeFilter.direction"><option value="全部">全部</option><option v-for="v in options('direction')" :key="v">{{ v }}</option></select>
+            <SpecSelect v-model="scopeFilter.direction" all-label="全部" :values="options('direction')" />
           </label>
           <label class="sf">
             <span>AI+细分方向</span>
-            <select v-model="scopeFilter.detail"><option value="全部">全部</option><option v-for="v in options('detail')" :key="v">{{ v }}</option></select>
+            <SpecSelect v-model="scopeFilter.detail" all-label="全部" :values="options('detail')" />
           </label>
           <label class="sf">
             <span>业务领域</span>
-            <select v-model="scopeFilter.field"><option value="全部">全部</option><option v-for="v in options('field')" :key="v">{{ v }}</option></select>
+            <SpecSelect v-model="scopeFilter.field" all-label="全部" :values="options('field')" />
           </label>
           <label class="sf">
             <span>项目状态</span>
-            <select v-model="scopeFilter.lifecycle"><option value="全部">全部</option><option v-for="v in options('lifecycle')" :key="v">{{ v }}</option></select>
+            <SpecSelect v-model="scopeFilter.lifecycle" all-label="全部" :values="options('lifecycle')" />
           </label>
           <label class="sf">
             <span>项目名称</span>
@@ -395,19 +395,27 @@ function exportPreview() {
                 <td class="col-name"><b>{{ p.name }}</b><small>{{ p.code }}</small></td>
                 <td>{{ p.pm }}</td>
                 <td>
-                  <select class="cell-select" :value="fillerOf(p)" @change="fillers[p.id] = ($event.target as HTMLSelectElement).value">
-                    <option v-for="person in people" :key="person">{{ person }}</option>
-                  </select>
+                  <SpecSelect
+                    class="cell-select"
+                    size="sm"
+                    :model-value="fillerOf(p)"
+                    :values="people"
+                    @change="fillers[p.id] = String($event)"
+                  />
                 </td>
                 <td>
                   <div class="chips">
                     <span v-for="person in notifierOf(p)" :key="person" class="chip">
                       {{ person }}<button type="button" :aria-label="'移除 ' + person" @click="removeNotifier(p, person)">×</button>
                     </span>
-                    <select class="chip-add" :value="''" aria-label="添加知会人" @change="addNotifier(p, ($event.target as HTMLSelectElement).value)">
-                      <option value="">＋ 添加</option>
-                      <option v-for="person in people.filter(item => !notifierOf(p).includes(item))" :key="person">{{ person }}</option>
-                    </select>
+                    <SpecSelect
+                      class="chip-add"
+                      aria-label="添加知会人"
+                      placeholder="＋ 添加"
+                      :model-value="''"
+                      :values="people.filter(item => !notifierOf(p).includes(item))"
+                      @change="addNotifier(p, String($event))"
+                    />
                   </div>
                 </td>
               </tr>
@@ -468,6 +476,12 @@ function exportPreview() {
 /* 第 2/3 步内容撑满剩余高度，由内部列表/表格各自滚动，避免整块被弹窗底边切断 */
 .wiz-body.is-fill { overflow: hidden; gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-hue-2, #606266); }
+/* 竖向排布的字段里，下拉占满整列 */
+.field .spec-select,
+.sf .spec-select { width: 100%; }
+/* 竖向排布的字段里，下拉占满整列 */
+.field .spec-select,
+.sf .spec-select { width: 100%; }
 .field > span { font-weight: 500; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .hint { margin: 0; font-size: 12px; color: var(--text-hue-3, #909399); }
@@ -549,11 +563,15 @@ function exportPreview() {
 .preview-wrap th { position: sticky; top: 0; z-index: 1; background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; }
 .preview-wrap .col-name b { display: block; font-size: 12px; }
 .preview-wrap .col-name small { color: var(--text-hue-3, #909399); }
-.cell-select { height: 28px; min-width: 96px; }
+/* 表格行内下拉：尺寸压到 28，宽度下限保证人名不被截断 */
+.cell-select { min-width: 96px; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .chip { display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; height: 22px; border-radius: 11px; background: rgba(0, 129, 255, .1); color: var(--color-primary-hue-6, #0081ff); font-size: 11px; }
 .chip button { border: 0; background: none; padding: 0 2px; color: inherit; cursor: pointer; font-size: 12px; line-height: 1; }
-.chip-add { height: 24px; width: 68px; padding: 0 4px; font-size: 11px; }
+/* 「＋ 添加」小下拉：尺寸跟着 chip 行走，外观仍由规范控件提供 */
+.chip-add { width: 68px; }
+.chip-add :deep(.spec-select-trigger) { height: 24px; padding: 0 2px 0 6px; font-size: 11px; }
+.chip-add :deep(.spec-select-caret) { width: 12px; height: 12px; }
 
 .wiz-modal > footer { display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--divider-hue-2, #e1e4eb); background: var(--bg-hue-1, #fcfcfc); }
 .foot-gap { flex: 1; }

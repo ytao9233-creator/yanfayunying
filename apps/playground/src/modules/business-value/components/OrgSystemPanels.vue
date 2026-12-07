@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import SpecSelect from '#/components/SpecSelect.vue'
 
 /**
  * 落地组织 + 系统信息：两个面板左右同排（产品要求横排，原来上下叠）。
@@ -134,14 +135,14 @@ function onChangeOnline(index: number, event: Event) {
           <tbody>
             <tr v-for="(system, index) in systems" :key="index">
               <td>
-                <select
+                <SpecSelect
                   v-if="systemEditable"
-                  :value="system.name"
+                  size="cell"
+                  :model-value="system.name"
                   :aria-label="`第 ${index + 1} 个系统名称`"
-                  @change="onRenameSystem(index, $event)"
-                >
-                  <option v-for="option in systemOptions" :key="option" :value="option">{{ option }}</option>
-                </select>
+                  :values="systemOptions"
+                  @update:model-value="onRenameSystem(index, String($event))"
+                />
                 <span v-else class="sys-name">{{ system.name }}</span>
               </td>
               <td>
@@ -267,7 +268,7 @@ function onChangeOnline(index: number, event: Event) {
 .sys-table td { padding: 7px 8px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: left; vertical-align: middle; }
 .sys-table th { color: var(--text-hue-3, #909399); font-size: 11.5px; font-weight: 500; }
 .sys-table tbody tr:last-child td { border-bottom: 0; }
-.sys-table td select,
+.sys-table td .spec-select,
 .sys-table td input { width: 100%; min-width: 0; height: 30px; }
 .sys-name { color: var(--text-hue-1, #303133); }
 .sys-date,

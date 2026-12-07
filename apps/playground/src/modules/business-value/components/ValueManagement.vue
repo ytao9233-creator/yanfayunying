@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import ProjectValueDetail from './ProjectValueDetail.vue'
 import ProjectValueTable from './ProjectValueTable.vue'
 import ValueFillPage, { type FillDraft } from './ValueFillPage.vue'
+import SpecSelect from '#/components/SpecSelect.vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import TaskWizard, { type WizardPayload, type WizardProject } from './TaskWizard.vue'
 import DistributeDialog, { type DistRow } from './DistributeDialog.vue'
@@ -987,38 +988,23 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </label>
           <label>
             <span>AI+方向</span>
-            <select v-model="taskDirection">
-              <option value="全部">全部 AI+方向</option>
-              <option v-for="d in [...new Set(readProjects.map(p=>p.direction))]" :key="d">{{ d }}</option>
-            </select>
+            <SpecSelect v-model="taskDirection" all-label="全部 AI+方向" :values="[...new Set(readProjects.map(p=>p.direction))]" />
           </label>
           <label>
             <span>AI+细分方向</span>
-            <select v-model="taskSubdivision">
-              <option value="全部">全部 AI+细分方向</option>
-              <option v-for="d in [...new Set(readProjects.map(p=>p.detail))]" :key="d">{{ d }}</option>
-            </select>
+            <SpecSelect v-model="taskSubdivision" all-label="全部 AI+细分方向" :values="[...new Set(readProjects.map(p=>p.detail))]" />
           </label>
           <label>
             <span>业务领域</span>
-            <select v-model="taskField">
-              <option value="全部">全部业务领域</option>
-              <option v-for="d in [...new Set(readProjects.map(p=>p.field))]" :key="d">{{ d }}</option>
-            </select>
+            <SpecSelect v-model="taskField" all-label="全部业务领域" :values="[...new Set(readProjects.map(p=>p.field))]" />
           </label>
           <label>
             <span>业务细分领域</span>
-            <select v-model="taskBusinessSubdivision">
-              <option value="全部">全部业务细分领域</option>
-              <option v-for="d in [...new Set(taskProjectRows.map(businessSubdivision))]" :key="d">{{ d }}</option>
-            </select>
+            <SpecSelect v-model="taskBusinessSubdivision" all-label="全部业务细分领域" :values="[...new Set(taskProjectRows.map(businessSubdivision))]" />
           </label>
           <label>
             <span>项目状态</span>
-            <select v-model="taskStatus">
-              <option value="全部">全部项目状态</option>
-              <option v-for="s in [...new Set(taskProjectRows.map(projectLifecycle))]" :key="s">{{ s }}</option>
-            </select>
+            <SpecSelect v-model="taskStatus" all-label="全部项目状态" :values="[...new Set(taskProjectRows.map(projectLifecycle))]" />
           </label>
         </div>
       </div>
@@ -1070,27 +1056,16 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </label>
           <label v-if="section==='价值收集'||section==='价值填报'">
             <span>填报周期</span>
-            <select v-model="period">
-              <option value="全部">全部填报周期</option>
-              <option>2026年Q4</option>
-              <option>2026年Q3</option>
-              <option>2027年Q1</option>
-            </select>
+            <SpecSelect v-model="period" all-label="全部填报周期" :values="['2026年Q4', '2026年Q3', '2027年Q1']" />
           </label>
           <label v-if="section==='价值审核'||section==='价值阅知'">
             <span>落地组织</span>
-            <select v-model="organizationFilter">
-              <option value="全部">全部落地组织</option>
-              <option v-for="v in [...new Set(projects.map(p=>p.organization))]" :key="v">{{ v }}</option>
-            </select>
+            <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
           </label>
           <template v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
             <label>
               <span>AI+方向</span>
-              <select v-model="direction">
-                <option value="全部">全部 AI+方向</option>
-                <option v-for="d in [...new Set(projects.map(p=>p.direction))]" :key="d">{{ d }}</option>
-              </select>
+              <SpecSelect v-model="direction" all-label="全部 AI+方向" :values="[...new Set(projects.map(p=>p.direction))]" />
             </label>
           </template>
           <!--
@@ -1103,40 +1078,25 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           <template v-if="hasMoreFilters">
             <label v-show="filtersExpanded">
               <span>AI+细分方向</span>
-              <select v-model="detailFilter">
-                <option value="全部">全部 AI+细分方向</option>
-                <option v-for="v in [...new Set(projects.map(p=>p.detail))]" :key="v">{{ v }}</option>
-              </select>
+              <SpecSelect v-model="detailFilter" all-label="全部 AI+细分方向" :values="[...new Set(projects.map(p=>p.detail))]" />
             </label>
             <label v-show="filtersExpanded">
               <span>业务领域</span>
-              <select v-model="fieldFilter">
-                <option value="全部">全部业务领域</option>
-                <option v-for="v in [...new Set(projects.map(p=>p.field))]" :key="v">{{ v }}</option>
-              </select>
+              <SpecSelect v-model="fieldFilter" all-label="全部业务领域" :values="[...new Set(projects.map(p=>p.field))]" />
             </label>
             <label v-show="filtersExpanded">
               <span>业务细分领域</span>
-              <select v-model="businessSubfieldFilter">
-                <option value="全部">全部业务细分领域</option>
-                <option v-for="v in businessSubfieldOptions" :key="v">{{ v }}</option>
-              </select>
+              <SpecSelect v-model="businessSubfieldFilter" all-label="全部业务细分领域" :values="businessSubfieldOptions" />
             </label>
             <template v-if="section==='价值填报'">
               <label v-show="filtersExpanded">
                 <span>落地组织</span>
-                <select v-model="organizationFilter">
-                  <option value="全部">全部落地组织</option>
-                  <option v-for="v in [...new Set(projects.map(p=>p.organization))]" :key="v">{{ v }}</option>
-                </select>
+                <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
               </label>
             </template>
             <label v-show="filtersExpanded">
               <span>状态</span>
-              <select v-model="statusFilter">
-                <option value="全部">全部状态</option>
-                <option v-for="v in projectFilterStatusOptions" :key="v">{{ v }}</option>
-              </select>
+              <SpecSelect v-model="statusFilter" all-label="全部状态" :values="projectFilterStatusOptions" />
             </label>
           </template>
         </div>
@@ -1568,7 +1528,7 @@ td.col-name .col-name-text { vertical-align: 1px; }
   text-align: right;
   white-space: nowrap;
 }
-.filter-grid :is(input, select) {
+.filter-grid :is(input, select, .spec-select) {
   box-sizing: border-box;
   flex: 1 1 0;
   min-width: 0;
@@ -1732,7 +1692,7 @@ td.col-name .col-name-text { vertical-align: 1px; }
 .dist-label { width:100%; color:var(--text-hue-2,#606266); font-size:13px; }
 .dist-orgs label { display:flex; align-items:center; gap:6px; font-size:13px; }
 .dist-field { display:grid; gap:6px; margin-bottom:14px; color:var(--text-hue-2,#606266); font-size:13px; }
-.dist-field select { height:32px; padding:0 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:#fff; color:inherit; font:inherit; }
+.dist-field .spec-select { width: 100%; }
 .dist-field textarea { padding:8px 10px; border:1px solid var(--divider-hue-3,#d7dae0); border-radius:4px; background:#fff; color:inherit; font:inherit; resize:vertical; }
 .value-toast { position:fixed; left:50%; bottom:40px; z-index:1200; transform:translateX(-50%); padding:10px 20px; border-radius:6px; background:rgba(48,49,51,.92); color:#fff; font-size:13px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
 </style>

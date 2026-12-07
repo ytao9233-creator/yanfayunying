@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { personLabel } from './people'
+import SpecSelect from '#/components/SpecSelect.vue'
 
 export interface DistTarget {
   id: number
@@ -108,17 +109,21 @@ function submit() {
           <div v-for="(row, index) in rows" :key="index" class="dist-row">
             <label class="dist-field">
               <span>落地组织 {{ index + 1 }}</span>
-              <select :value="row.org" @change="onOrg(index, ($event.target as HTMLSelectElement).value)">
-                <option value="">请选择落地组织</option>
-                <option v-for="org in orgOptions" :key="org" :value="org">{{ org }}</option>
-              </select>
+              <SpecSelect
+                :model-value="row.org"
+                placeholder="请选择落地组织"
+                :values="orgOptions"
+                @update:model-value="onOrg(index, String($event))"
+              />
             </label>
             <label class="dist-field">
               <span>填报人 {{ index + 1 }}</span>
-              <select :value="row.person" @change="rows = rows.map((item, i) => i === index ? { ...item, person: ($event.target as HTMLSelectElement).value } : item)">
-                <option value="">请选择填报人</option>
-                <option v-for="person in people" :key="person" :value="person">{{ personLabel(person) }}</option>
-              </select>
+              <SpecSelect
+                :model-value="row.person"
+                placeholder="请选择填报人"
+                :options="people.map(person => ({ label: personLabel(person), value: person }))"
+                @update:model-value="rows = rows.map((item, i) => i === index ? { ...item, person: String($event) } : item)"
+              />
             </label>
             <button
               v-if="!(locked && index === 0)"
