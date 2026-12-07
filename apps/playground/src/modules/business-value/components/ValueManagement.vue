@@ -280,11 +280,11 @@ const selectedFills = ref<number[]>([])
 const filtersExpanded = ref(false)
 const hasMoreFilters = computed(() => section.value !== '价值收集')
 // 当前可见的筛选项数量：少于等于 2 项时没有重置意义，不显示重置按钮
-// 填报 / 审核 / 阅知 都固定放满一排 4 项；填报多一个「落地组织」在展开区，所以展开后是 8 项
+// 收起态固定 3 项，正好占一排；展开后 填报 8 项、审核 / 阅知 7 项
 const visibleFilterCount = computed(() => {
   if (section.value === '价值收集') return 2
-  const extra = section.value === '价值填报' ? 4 : 3
-  return filtersExpanded.value ? 4 + extra : 4
+  if (!filtersExpanded.value) return 3
+  return section.value === '价值填报' ? 8 : 7
 })
 const showReset = computed(() => visibleFilterCount.value > 2)
 const distTargets = ref<Project[]>([])
@@ -1060,7 +1060,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       <div class="filter-bar">
         <div
           class="filters filter-grid"
-          :class="{ 'filter-grid--collection': section === '价值收集' }"
+          :class="{ 'filter-grid--collection': section === '价值收集', 'filter-grid--collapsed': !filtersExpanded }"
           role="group"
           :aria-label="section + '筛选'"
         >
@@ -1092,37 +1092,46 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
                 <option v-for="d in [...new Set(projects.map(p=>p.direction))]" :key="d">{{ d }}</option>
               </select>
             </label>
-            <label>
+          </template>
+          <!--
+            收起态只留一排（3 项）：第 4 项在窄屏会单独掉到第二行，反而更乱。
+            这里用 v-show 而不是 v-if：标签列宽度是按「当前渲染的最长标题」量出来的
+            （--filter-label-w），收起时若把这几项从 DOM 里摘掉，量到的最长标题只剩
+            「AI+方向」，点「更多筛选」的瞬间整排输入框会横移一段。留在 DOM 里只是
+            display:none——不进栅格、但仍参与测量，宽度就稳定了。
+          -->
+          <template v-if="hasMoreFilters">
+            <label v-show="filtersExpanded">
               <span>AI+细分方向</span>
               <select v-model="detailFilter">
                 <option value="全部">全部 AI+细分方向</option>
                 <option v-for="v in [...new Set(projects.map(p=>p.detail))]" :key="v">{{ v }}</option>
               </select>
             </label>
-          </template>
-          <template v-if="hasMoreFilters && filtersExpanded">
-            <label>
+            <label v-show="filtersExpanded">
               <span>业务领域</span>
               <select v-model="fieldFilter">
                 <option value="全部">全部业务领域</option>
                 <option v-for="v in [...new Set(projects.map(p=>p.field))]" :key="v">{{ v }}</option>
               </select>
             </label>
-            <label>
+            <label v-show="filtersExpanded">
               <span>业务细分领域</span>
               <select v-model="businessSubfieldFilter">
                 <option value="全部">全部业务细分领域</option>
                 <option v-for="v in businessSubfieldOptions" :key="v">{{ v }}</option>
               </select>
             </label>
-            <label v-if="section==='价值填报'">
-              <span>落地组织</span>
-              <select v-model="organizationFilter">
-                <option value="全部">全部落地组织</option>
-                <option v-for="v in [...new Set(projects.map(p=>p.organization))]" :key="v">{{ v }}</option>
-              </select>
-            </label>
-            <label>
+            <template v-if="section==='价值填报'">
+              <label v-show="filtersExpanded">
+                <span>落地组织</span>
+                <select v-model="organizationFilter">
+                  <option value="全部">全部落地组织</option>
+                  <option v-for="v in [...new Set(projects.map(p=>p.organization))]" :key="v">{{ v }}</option>
+                </select>
+              </label>
+            </template>
+            <label v-show="filtersExpanded">
               <span>状态</span>
               <select v-model="statusFilter">
                 <option value="全部">全部状态</option>
@@ -1534,6 +1543,11 @@ td.col-name .col-name-text { vertical-align: 1px; }
   align-items: center;
   gap: 12px 16px;
   margin: 0;
+}
+/* 收起态只有 3 项：用 3 列让字段铺满整行，不然第 4 列空着，看起来像少了东西。
+ * 选择器带上两个类，是为了压过下面容器查询里 2 列的断点——收起态不该再拆行。 */
+.filters.filter-grid.filter-grid--collapsed:not(.filter-grid--collection) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 /* 价值收集只有两个字段，给固定宽度而不是均分，免得搜索框被拉成一整行 */
 .filters.filter-grid--collection {
