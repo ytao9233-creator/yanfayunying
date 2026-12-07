@@ -557,8 +557,22 @@ function exportPreview() {
 .wiz-modal > footer { display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--divider-hue-2, #e1e4eb); background: var(--bg-hue-1, #fcfcfc); }
 .foot-gap { flex: 1; }
 
-/* 确认发送（盖在向导之上） */
-.confirm-mask { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #0006; padding: 20px; }
+/*
+ * 确认发送（盖在向导之上）。
+ * 蒙版必须显式给 z-index：预览表的吸顶表头是 position:sticky + z-index:1，
+ * 蒙版留 auto（=0）时会被表头压住，表面上看就是「表头那一行没被蒙版盖到」。
+ * 用 fixed 而不是 absolute，也不再依赖某个祖先恰好是定位元素。
+ */
+.confirm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .45);
+  padding: 20px;
+}
 .confirm-card { width: min(600px, 100%); max-height: 86%; overflow: auto; background: var(--bg-elevated, #fff); border-radius: 8px; padding: 18px 22px; box-shadow: 0 8px 24px #0003; }
 .confirm-card header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--divider-hue-2, #e1e4eb); padding-bottom: 12px; }
 .pub-grid { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }
