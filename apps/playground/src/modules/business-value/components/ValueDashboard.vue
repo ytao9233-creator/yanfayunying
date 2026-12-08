@@ -77,7 +77,7 @@ function exportOverview() {
 
 <template>
   <div class="value-dashboard">
-    <div class="dashboard-heading"><h2>价值看板 <span class="draft-note">（需求待定）</span></h2><button class="dashboard-button" type="button" @click="exportOverview">导出总览</button></div>
+    <div class="dashboard-heading"><h2>价值看板</h2><button class="dashboard-button" type="button" @click="exportOverview">导出总览</button></div>
     <section class="metrics" aria-label="价值总览">
       <div v-for="item in metrics" :key="item.title" class="metric"><div class="muted">{{ item.title }}</div><div class="metric-number">{{ item.value }} <span>{{ item.unit }}</span></div><div class="muted note"><span v-if="item.trend" :class="`trend-${item.trend.direction}`">{{ item.trend.label }}</span><span v-if="item.trend">　</span><span v-for="(part, index) in item.note" :key="index" :class="{ 'note-emphasis': part.emphasis }">{{ part.text }}</span></div></div>
     </section>
@@ -98,7 +98,6 @@ function exportOverview() {
 .value-dashboard { display: grid; gap: 16px; color: var(--text-hue-1, #303133); font-size: 14px; }
 .dashboard-heading,.panel-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 h2,h3 { margin:0; font-weight:600; color:var(--color-primary-hue-10,#00366b); } h2 { font-size:18px; } h3 { font-size:15px; }
-.draft-note { color:#C0392B; font-size:13px; font-weight:500; }
 .dashboard-button { height:32px; padding:0 16px; border:1px solid var(--color-primary-hue-6,#0081ff); color:var(--color-primary-hue-6,#0081ff); background:var(--bg-hue-1,#fcfcfc); border-radius:4px; cursor:pointer; } .dashboard-button:hover { background:var(--color-primary-hue-1,#e6f2ff); }
 .metrics,.flow-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .metric,.panel { background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; }
