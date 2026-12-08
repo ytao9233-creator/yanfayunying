@@ -47,7 +47,6 @@ function remove() {
       <h2>人员配置</h2>
       <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
     </div>
-    <div class="personnel-summary"><strong>{{ rows.length }} 条配置</strong><span>未选择 AI+细分方向或业务领域时，统一按“全选”匹配</span></div>
     <div v-sticky-shadow class="personnel-table-wrap">
       <table class="personnel-table">
         <thead><tr><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>接口人</th><th>操作</th></tr></thead>
@@ -87,8 +86,6 @@ function remove() {
 h2 { margin:0; font-size:18px; font-weight:600; }
 /* 「全选」是兜底值不是真实配置，按原型压成正常墨色加粗，和具体方向区分开 */
 .staff-all { color:var(--text-hue-1,#303133); font-weight:500; }
-.personnel-summary { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
-.personnel-summary span { color:var(--text-hue-3,#909399); font-size:12px; }
 .personnel-table-wrap { overflow-x:auto; background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:4px; }
 .personnel-table { border-collapse:collapse; width:100%; min-width:650px; text-align:left; }
 .personnel-table th,.personnel-table td { padding:12px 16px; border-bottom:1px solid var(--divider-hue-2,#e1e4eb); }
@@ -154,5 +151,5 @@ button { cursor:pointer; font:inherit; }
 .personnel-confirm > p { padding:20px 24px 0; margin:0; }
 .personnel-confirm footer { padding:0 24px 20px; }
 .personnel-error { margin:0; font-size:13px; }
-@media (max-width:700px) { .personnel-header,.personnel-summary { flex-direction:column; } .personnel-dialog label { grid-template-columns:1fr; gap:6px; } }
+@media (max-width:700px) { .personnel-header { flex-direction:column; align-items:flex-start; } .personnel-dialog label { grid-template-columns:1fr; gap:6px; } }
 </style>
