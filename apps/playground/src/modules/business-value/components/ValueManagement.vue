@@ -1236,7 +1236,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       <div class="filter-bar">
         <!--
           展开/收起和重置是用户单独要求保留的交互：收起态留一排 4 项，
-          展开后铺开全部字段。标签列宽仍由 refreshFilterLabelWidths() 量出并右对齐。
+          展开后铺开全部字段。窄屏放不下时不折行，而是把末尾字段收进「更多筛选」。
+          标签列宽仍由 refreshFilterLabelWidths() 量出并右对齐。
           隐藏字段用 v-show 而非 v-if：它们不进栅格，但仍参与标签宽度测量，
           点「更多筛选」时输入框左端不会横移。
         -->
@@ -1250,20 +1251,20 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
             <span>{{ section === '价值收集' ? '任务搜索' : '项目搜索' }}</span>
             <input v-model="keyword" type="search" :placeholder="section === '价值收集' ? '搜索任务名称' : '项目名称 / 项目编号'" />
           </label>
-          <label v-if="section==='价值收集'||section==='价值填报'">
+          <label v-if="section==='价值收集'||section==='价值填报'" class="filter-field-small">
             <span>填报周期</span>
             <SpecSelect v-model="period" all-label="全部填报周期" :values="['2026年Q4', '2026年Q3', '2027年Q1']" />
           </label>
-          <label v-if="section==='价值审核'||section==='价值阅知'">
+          <label v-if="section==='价值审核'||section==='价值阅知'" class="filter-field-small">
             <span>落地组织</span>
             <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
           </label>
           <template v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
-            <label>
+            <label class="filter-field-medium filter-field-small">
               <span>AI+方向</span>
               <SpecSelect v-model="direction" all-label="全部 AI+方向" :values="[...new Set(projects.map(p=>p.direction))]" />
             </label>
-            <label>
+            <label class="filter-field-narrow filter-field-medium filter-field-small">
               <span>AI+细分方向</span>
               <SpecSelect v-model="detailFilter" all-label="全部 AI+细分方向" :values="[...new Set(projects.map(p=>p.detail))]" />
             </label>
@@ -1770,17 +1771,23 @@ td.col-name .col-name-text { vertical-align: 1px; }
 }
 .filter-toggle .caret svg { display: block; width: 14px; height: 14px; }
 .filter-toggle .caret.up { transform: rotate(180deg); }
-/* 容器变窄时逐级减少列数；字段始终保持等宽，操作区跟着栅格一起退 */
+/*
+ * 收起态不折行：容器放不下 4 个时，把末尾字段直接收进「更多筛选」，
+ * 列数和可见字段数始终相等。展开态不受这些隐藏规则影响，可以正常换行。
+ */
 @container value-filters (max-width: 1079px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter-grid--collapsed .filter-field-narrow { display: none; }
 }
 @container value-filters (max-width: 719px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-grid--collapsed .filter-field-medium { display: none; }
   .filters.filter-grid--collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container value-filters (max-width: 479px) {
   .filters.filter-grid:not(.filter-grid--collection),
   .filters.filter-grid--collection { grid-template-columns: minmax(0, 1fr); }
+  .filter-grid--collapsed .filter-field-small { display: none; }
 }
 /* 容器本身不能在自己触发的容器查询里改样式，所以换行用媒体查询兜底：
  * 窄到「字段 + 按钮」挤在一行会把控件压到 120px 以下（下拉文案都要截断）时，
