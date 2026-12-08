@@ -12,6 +12,8 @@
 /* ==================== 卡片容器 ==================== */
 .card-container {
   @apply rounded-lg p-5 border border-white/85 overflow-hidden bg-gradient-to-b from-[rgba(248,251,255,0.65)] to-[rgba(248,251,255,0.85)] shadow-[0px_4px_10px_0px_rgba(0,0,0,0.06)];
+  background: linear-gradient(180deg, rgba(248,249,255,.851) 0%, rgba(247,248,251,1) 100%);
+  border-radius: 4px;
 }
 
 .card-container-sm {
@@ -25,8 +27,8 @@
 [theme-mode='dark'] .card-container,
 [theme-mode='dark'] .card-container-sm,
 [theme-mode='dark'] .card-bg-base {
-  background: linear-gradient(180deg, rgba(33, 41, 56, 0.65) 0%, rgba(33, 41, 56, 0.85) 100%);
-  border-color: var(--color-black-15);
+  background: linear-gradient(180deg, rgba(33, 41, 56, .851) 0%, rgba(33, 41, 56, 1) 100%);
+  border-color: rgba(49,49,49,.851);
 }
 
 /* ==================== 按钮样式 ==================== */
@@ -163,7 +165,7 @@
 
 /* ==================== 页面布局 ==================== */
 .page-container {
-  @apply flex flex-col h-full px-6 pb-5 font-sans overflow-hidden;
+  @apply flex flex-col h-full font-sans overflow-hidden;
 }
 
 .page-header {

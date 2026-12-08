@@ -20,14 +20,14 @@ const current = computed(() => modules.find(item => item.id === active.value) ||
     <nav v-if="modules.length > 1 && !detailOpen" class="value-tabs" aria-label="业务价值模块">
       <button v-for="item in modules" :key="item.id" type="button" :class="{ active: active === item.id }" :aria-current="active === item.id ? 'page' : undefined" @click="active = item.id">{{ item.label }}</button>
     </nav>
-    <main class="value-content card-container">
+    <main class="value-content card-container boe-content-surface boe-content-surface--content">
       <KeepAlive><component :is="current.component" @detail-change="detailOpen = $event" /></KeepAlive>
     </main>
   </div>
 </template>
 
 <style scoped>
-.value-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; box-sizing: border-box; }
+.value-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; }
 .value-tabs { display: flex; flex-shrink: 0; align-items: center; overflow-x: auto; }
 .value-tabs button { position:relative; flex-shrink: 0; height:40px; min-width:120px; border:1px solid var(--divider-hue-3,#d7dae0); margin-left:-1px; padding:0 28px; color:var(--text-hue-1,#303133); background:var(--bg-hue-1,#fcfcfc); cursor:pointer; font-size:14px; white-space:nowrap; }
 .value-tabs button:first-child { margin-left:0; border-radius:6px 0 0 6px; }
@@ -35,7 +35,6 @@ const current = computed(() => modules.find(item => item.id === active.value) ||
 .value-tabs button:hover { color:var(--color-primary-hue-6,#0081ff); }
 .value-tabs button.active { z-index:1; color:var(--color-primary-hue-6,#0081ff); border-color:var(--color-primary-hue-6,#0081ff); background:var(--color-primary-hue-1,#e6f2ff); font-weight:700; }
 .value-content { flex: 1; min-height: 0; overflow: auto; }
-@media (max-width: 700px) { .value-page { padding: 16px; } }
 </style>
 
 <style>
