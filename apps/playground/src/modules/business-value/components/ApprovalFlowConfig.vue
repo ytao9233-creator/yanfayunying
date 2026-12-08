@@ -229,9 +229,13 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
 
 /* 节点列表 */
 .ap-list { display: grid; gap: 8px; min-width: 0; }
-.ap-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); }
+/*
+ * 第三列（审批人）给固定比例而不是 auto：auto 会让这一列按内容撑开，
+ * 审批人一多就把左侧节点名挤成一条，也压不住添加框的宽度。比例列 + 内部 flex-wrap 才能稳定换行。
+ */
+.ap-row { display: grid; grid-template-columns: 28px minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); }
 .ap-row.is-group { grid-template-columns: 28px minmax(0, 1fr); align-items: start; }
-.ap-row.is-custom { grid-template-columns: 28px minmax(150px, 1.1fr) minmax(0, 1.6fr) auto; }
+.ap-row.is-custom { grid-template-columns: 28px minmax(150px, 1fr) minmax(0, 1.3fr) auto; }
 .ap-idx { width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
 .ap-main { min-width: 0; }
 .ap-name { font-size: 13px; font-weight: 600; color: var(--text-hue-1, #303133); }
@@ -241,11 +245,17 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
 .ap-sub-name { min-width: 0; }
 
 /* 多人审批：tag 列表 + 下拉添加 */
-.ap-person-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ap-person-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
 .ap-person-tag { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 8px; border: 1px solid var(--color-primary-hue-2, #cfe4ff); border-radius: 4px; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; white-space: nowrap; }
 .ap-person-tag button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: inherit; font-size: 12px; line-height: 14px; text-align: center; cursor: pointer; opacity: .7; }
 .ap-person-tag button:hover { opacity: 1; }
-.ap-person-add { min-width: 150px; flex: 1 1 150px; }
+/*
+ * 添加审批人的下拉框：固定宽度、贴右对齐，不跟着剩余空间撑满。
+ * 原来 flex:1 让它把整行的空余宽度全吃掉，已选的审批人 tag 反而没地方待（多选两个人就换行）。
+ * 定成 200px 够放「输入姓名添加，可多选」这行提示；margin-left:auto 让各行框的右边缘对齐成一条竖线，
+ * 左边remaining的空间全留给 tag。
+ */
+.ap-person-add { flex: 0 0 200px; width: 200px; min-width: 0; margin-left: auto; }
 .ap-empty { font-size: 13px; color: var(--text-hue-3, #909399); }
 .ap-person-fixed { display: flex; gap: 6px; }
 .ap-fixed-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-2, #eef1f6); color: var(--text-hue-2, #606266); font-size: 12px; }
@@ -268,5 +278,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
 @media (max-width: 720px) {
   .ap-row.is-custom { grid-template-columns: 28px minmax(0, 1fr); }
   .ap-sub-row { grid-template-columns: minmax(0, 1fr); }
+  /* 窄屏两列本来就紧，添加框回到可伸缩，免得 200px 固定宽把 tag 挤没 */
+  .ap-person-add { flex: 1 1 160px; width: auto; }
 }
 </style>

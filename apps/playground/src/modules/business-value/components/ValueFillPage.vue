@@ -1091,11 +1091,16 @@ const peoplePool = computed(() => {
 .month-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding-left: 12px; white-space: nowrap; font-weight: 600; }
 .cell-num { display: inline-block; min-width: 34px; color: var(--text-hue-2, #606266); font-variant-numeric: tabular-nums; }
 /* 「点击计算」：原型里本期可录月份就是这条文字按钮 */
-.cell-calc { padding: 2px 6px; border: 0; border-radius: 4px; background: var(--primary-light); color: var(--primary); font: inherit; font-size: 11.5px; line-height: 16px; cursor: pointer; }
-.cell-calc:hover { background: var(--color-primary-hue-2, #cce5ff); }
-/* 已经录过金额的格子：数字比「点击计算」更需要被一眼看到 */
-.cell-calc.has-value { background: transparent; color: var(--text-hue-1, #303133); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cell-calc.has-value:hover { background: var(--primary-light); color: var(--primary); }
+/*
+ * 「点击计算」：表格里的行内操作，走规范的文字链接样式（主色文字、无底色），
+ * 和列表页的「详情 / 编辑」一致。原来做成浅蓝底小按钮，一屏十几个格子全是色块，太重了。
+ */
+.cell-calc { padding: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--primary); font: inherit; font-size: 12px; line-height: 16px; cursor: pointer; }
+.cell-calc:hover { text-decoration: underline; }
+.cell-calc:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary-hue-1, #e6f2ff); }
+/* 已经录过金额的格子：数字比「点击计算」更需要被一眼看到，悬浮再回到主色提示可点 */
+.cell-calc.has-value { color: var(--text-hue-1, #303133); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell-calc.has-value:hover { color: var(--primary); }
 .month-total { background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; font-variant-numeric: tabular-nums; }
 .month-summary-row th, .month-summary-row td { background: var(--bg-card-hue-1, #f5f7fa); font-weight: 600; color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
 .is-muted { opacity: .55; }
