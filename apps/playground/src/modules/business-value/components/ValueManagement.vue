@@ -327,6 +327,18 @@ watch(
 )
 const fillDrafts = reactive<Record<string, FillDraft>>({})
 const selectedFills = ref<number[]>([])
+/*
+ * 筛选区的展开/收起与重置是用户单独要求保留的交互：
+ * 收起态只留一排 3 项，展开后铺开全部字段；「重置」把所有筛选和状态页签恢复默认。
+ */
+const filtersExpanded = ref(false)
+const hasMoreFilters = computed(() => section.value !== '价值收集')
+const visibleFilterCount = computed(() => {
+  if (section.value === '价值收集') return 2
+  if (!filtersExpanded.value) return 3
+  return section.value === '价值填报' || section.value === '价值审核' ? 8 : 7
+})
+const showReset = computed(() => visibleFilterCount.value > 2)
 const distTargets = ref<Project[]>([])
 const toastMsg = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -422,7 +434,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onDocumentKeydown)
   window.removeEventListener('resize', closeRowMore)
 })
-watch([section, taskDetail, filter], () => {
+watch([section, filtersExpanded, taskDetail, filter], () => {
   refreshLayoutMetrics()
   // 表格换行/换列后宽度要等一次布局重排才稳定，下一帧再量一次兜底。
   requestAnimationFrame(syncTableStickyOffset)
@@ -436,6 +448,7 @@ watch([section, taskDetail, filter], () => {
 watch(currentRole, role => {
   taskDetail.value = null
   section.value = defaultSectionOf(role)
+  filtersExpanded.value = false
   resetFilters()
 })
 
@@ -470,7 +483,7 @@ function resetFilters() {
   selectedIds.value = []
   selectedFills.value = []
 }
-function switchSection(s: string) { section.value = s; resetFilters(); taskDetail.value = null }
+function switchSection(s: string) { section.value = s; filtersExpanded.value = false; resetFilters(); taskDetail.value = null }
 function openTaskDetail(task: Task) {
   taskDetail.value = task
   detailSearch.value = ''
@@ -1212,13 +1225,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </button>
         </div>
         <div v-if="section === '价值审核'" class="status-actions">
-          <input
-            type="checkbox"
-            aria-label="全选本页可审核项目"
-            :checked="pagedAuditable.length > 0 && pagedAuditable.every(p => selectedIds.includes(p.id))"
-            @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p => p.id) : []"
-          />
-          <span class="audit-selected">已选 <b>{{ selectedIds.length }}</b> 条</span>
           <button class="normal" :disabled="!projectList.length" @click="exportAudit">导出</button>
           <button
             class="primary"
@@ -1229,12 +1235,14 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       </div>
       <div class="filter-bar">
         <!--
-          筛选字段按原型一次铺开：没有「更多筛选 / 收起 / 重置」。
-          标签列宽统一由 refreshFilterLabelWidths() 量出，输入框左端始终对齐成一列。
+          展开/收起和重置是用户单独要求保留的交互：收起态只留一排 3 项，
+          展开后铺开全部字段。标签列宽仍由 refreshFilterLabelWidths() 量出并右对齐。
+          隐藏字段用 v-show 而非 v-if：它们不进栅格，但仍参与标签宽度测量，
+          点「更多筛选」时输入框左端不会横移。
         -->
         <div
           class="filters filter-grid"
-          :class="{ 'filter-grid--collection': section === '价值收集' }"
+          :class="{ 'filter-grid--collection': section === '价值收集', 'filter-grid--collapsed': !filtersExpanded }"
           role="group"
           :aria-label="section + '筛选'"
         >
@@ -1246,38 +1254,56 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
             <span>填报周期</span>
             <SpecSelect v-model="period" all-label="全部填报周期" :values="['2026年Q4', '2026年Q3', '2027年Q1']" />
           </label>
+          <label v-if="section==='价值审核'||section==='价值阅知'">
+            <span>落地组织</span>
+            <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
+          </label>
           <template v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
             <label>
               <span>AI+方向</span>
               <SpecSelect v-model="direction" all-label="全部 AI+方向" :values="[...new Set(projects.map(p=>p.direction))]" />
             </label>
-            <label>
+          </template>
+          <template v-if="hasMoreFilters">
+            <label v-show="filtersExpanded">
               <span>AI+细分方向</span>
               <SpecSelect v-model="detailFilter" all-label="全部 AI+细分方向" :values="[...new Set(projects.map(p=>p.detail))]" />
             </label>
-            <label>
+            <label v-show="filtersExpanded">
               <span>业务领域</span>
               <SpecSelect v-model="fieldFilter" all-label="全部业务领域" :values="[...new Set(projects.map(p=>p.field))]" />
             </label>
-            <label>
+            <label v-show="filtersExpanded">
               <span>业务细分领域</span>
               <SpecSelect v-model="businessSubfieldFilter" all-label="全部业务细分领域" :values="businessSubfieldOptions" />
             </label>
+            <label v-if="section==='价值审核'" v-show="filtersExpanded">
+              <span>价值类型</span>
+              <SpecSelect v-model="valueTypeFilter" all-label="全部价值类型" :values="['营收支撑', '降本增效']" />
+            </label>
+            <template v-if="section==='价值填报'">
+              <label v-show="filtersExpanded">
+                <span>落地组织</span>
+                <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
+              </label>
+            </template>
+            <label v-show="filtersExpanded">
+              <span>{{ section === '价值审核' ? '审核状态' : '状态' }}</span>
+              <SpecSelect v-model="statusFilter" :all-label="section === '价值审核' ? '全部审核状态' : '全部状态'" :values="projectFilterStatusOptions" />
+            </label>
           </template>
-          <label v-if="section==='价值审核'">
-            <span>价值类型</span>
-            <SpecSelect v-model="valueTypeFilter" all-label="全部价值类型" :values="['营收支撑', '降本增效']" />
-          </label>
-          <label v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
-            <span>落地组织</span>
-            <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
-          </label>
-          <label v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
-            <span>{{ section === '价值审核' ? '审核状态' : '状态' }}</span>
-            <SpecSelect v-model="statusFilter" :all-label="section === '价值审核' ? '全部审核状态' : '全部状态'" :values="projectFilterStatusOptions" />
-          </label>
         </div>
         <div class="filter-actions">
+          <button
+            v-if="hasMoreFilters"
+            type="button"
+            class="link filter-toggle"
+            :aria-expanded="filtersExpanded"
+            @click="filtersExpanded = !filtersExpanded"
+          >{{ filtersExpanded ? '收起筛选' : '更多筛选' }}<span class="caret" :class="{ up: filtersExpanded }" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span></button>
+          <button v-if="showReset" type="button" class="normal" @click="resetFilters">重置</button>
           <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
         </div>
       </div>
@@ -1345,7 +1371,9 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 <thead>
 <!-- 表头也照原型：价值金额并列成「填报价值（万元）」下的两列，审核状态单独成列 -->
 <tr>
-<th v-if="section==='价值审核'" class="col-select" rowspan="2"></th>
+<th v-if="section==='价值审核'" class="col-select" rowspan="2">
+<input type="checkbox" aria-label="全选本页可审核项目" :checked="pagedAuditable.length > 0 && pagedAuditable.every(p=>selectedIds.includes(p.id))" @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p => p.id) : []" />
+</th>
 <th class="col-name" rowspan="2">项目名称</th>
 <th rowspan="2">落地组织</th>
 <th rowspan="2">AI+方向</th>
@@ -1683,6 +1711,11 @@ td.col-name .col-name-text { vertical-align: 1px; }
   gap: 12px 16px;
   margin: 0;
 }
+/* 收起态只有 3 项：用 3 列让字段铺满整行，不然第 4 列空着，看起来像少了东西。
+ * 选择器带上两个类，是为了压过下面容器查询里 2 列的断点——收起态不该再拆行。 */
+.filters.filter-grid.filter-grid--collapsed:not(.filter-grid--collection) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 /* 价值收集只有两个字段，给固定宽度而不是均分，免得搜索框被拉成一整行 */
 .filters.filter-grid--collection {
   grid-template-columns: minmax(0, 280px) minmax(0, 260px);
@@ -1723,6 +1756,24 @@ td.col-name .col-name-text { vertical-align: 1px; }
 }
 .filter-actions .normal,
 .filter-actions .primary { flex: none; white-space: nowrap; }
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.filter-toggle .caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  /* 用 SVG 而不是 ⌄ 字符：字符基线随字体浮动，和文字对不齐 */
+  transition: transform .15s ease;
+}
+.filter-toggle .caret svg { display: block; width: 14px; height: 14px; }
+.filter-toggle .caret.up { transform: rotate(180deg); }
 /* 容器变窄时逐级减少列数；字段始终保持等宽，操作区跟着栅格一起退 */
 @container value-filters (max-width: 1079px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
