@@ -3,6 +3,10 @@ export type CostKey = 'eff' | 'qual' | 'down' | 'hro' | 'other'
 
 export interface FillDraft {
   hasValue: boolean
+  /** 营收支撑：勾选「填报周期暂未产生价值」后本期月份清零且不再录入 */
+  revenueEmpty: boolean
+  /** 降本增效：同上 */
+  costEmpty: boolean
   revenue: MonthValues
   cost: Record<CostKey, MonthValues>
   innovation: Record<string, number>
@@ -34,6 +38,8 @@ export function emptyMonths(): MonthValues {
 export function emptyFillDraft(): FillDraft {
   return {
     hasValue: true,
+    revenueEmpty: false,
+    costEmpty: false,
     revenue: emptyMonths(),
     cost: { eff: emptyMonths(), qual: emptyMonths(), down: emptyMonths(), hro: emptyMonths(), other: emptyMonths() },
     innovation: Object.fromEntries(INNOVATION_ROWS.map(row => [row.key, 0])),
