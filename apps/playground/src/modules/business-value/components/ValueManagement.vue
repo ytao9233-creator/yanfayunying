@@ -13,7 +13,7 @@ import CosignReviewDialog from './CosignReviewDialog.vue'
 import ActionDialog, { type ActionMode, type ActionPayload } from './ActionDialog.vue'
 import { defaultContact, personnelContacts } from './personnel-rules'
 import { peopleNames, personLabel } from './people'
-import { approvedValue, innovationValue, periodValue } from './project-value-data'
+import { approvedValue, periodValue } from './project-value-data'
 import { projectValueColumns, type ProjectValueRow } from './project-value-columns'
 import { vStickyShadow } from './sticky-shadow'
 import { currentRole, defaultSectionOf, sectionsOf } from '../role-view'
@@ -33,7 +33,7 @@ const sections = ['价值收集', '价值填报', '价值审核', '价值阅知'
 /** 非统筹推进组看不到「价值收集」：收集是发起任务的动作，填报人和审核人不参与 */
 const visibleSections = computed(() => sectionsOf(currentRole.value, sections))
 const section = ref(defaultSectionOf(currentRole.value))
-const filter = ref('全部')
+const filter = ref(defaultSectionOf(currentRole.value) === '价值审核' ? '待审核' : '全部')
 /*
  * 原型 fillScopeTasks()：`if (S.role === 'pm' || S.role === 'auditor') return []`。
  * 三个演示角色里只有项目经理A 是「直接填报人」，统筹推进组由 AI+接口人与项目经理B 维护，
@@ -53,6 +53,7 @@ const detailFilter = ref('全部')
 const fieldFilter = ref('全部')
 const organizationFilter = ref('全部')
 const businessSubfieldFilter = ref('全部')
+const valueTypeFilter = ref('全部')
 const statusFilter = ref('全部')
 const detailSearch = ref('')
 const taskDirection = ref('全部')
@@ -274,6 +275,7 @@ const projectList = computed(() => projects.value.filter(p => {
     && (fieldFilter.value === '全部' || p.field === fieldFilter.value)
     && (organizationFilter.value === '全部' || p.organization === organizationFilter.value)
     && (businessSubfieldFilter.value === '全部' || businessSubdivision(p) === businessSubfieldFilter.value)
+    && (valueTypeFilter.value === '全部' || projectValueType(p) === valueTypeFilter.value)
     && (statusFilter.value === '全部' || currentStatus === statusFilter.value)
     && searchable.includes(keyword.value.trim().toLowerCase())
 }))
@@ -325,16 +327,6 @@ watch(
 )
 const fillDrafts = reactive<Record<string, FillDraft>>({})
 const selectedFills = ref<number[]>([])
-const filtersExpanded = ref(false)
-const hasMoreFilters = computed(() => section.value !== '价值收集')
-// 当前可见的筛选项数量：少于等于 2 项时没有重置意义，不显示重置按钮
-// 收起态固定 3 项，正好占一排；展开后 填报 8 项、审核 / 阅知 7 项
-const visibleFilterCount = computed(() => {
-  if (section.value === '价值收集') return 2
-  if (!filtersExpanded.value) return 3
-  return section.value === '价值填报' ? 8 : 7
-})
-const showReset = computed(() => visibleFilterCount.value > 2)
 const distTargets = ref<Project[]>([])
 const toastMsg = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -364,12 +356,11 @@ const projectFilterStatusOptions = computed(() => {
   if (section.value === '价值阅知') return ['待阅', '已阅']
   return [...new Set(projects.value.map(project => project.status))]
 })
-watch([section, filter, keyword, period, direction, detailFilter, fieldFilter, organizationFilter, businessSubfieldFilter, statusFilter], () => { selectedIds.value = []; selectedFills.value = []; page.value = 1 })
+watch([section, filter, keyword, period, direction, detailFilter, fieldFilter, organizationFilter, businessSubfieldFilter, valueTypeFilter, statusFilter], () => { selectedIds.value = []; selectedFills.value = []; page.value = 1 })
 
 /**
- * 展开态才需要统一样式：算出当前筛选区里最长标题的文字宽度，写进 --filter-label-w
- * 让两排输入框左端对齐成列。未展开时标签是按自己字数的自然宽度（见 CSS），
- * 这里算出来的值不会被用到，但仍要算：点开「更多筛选」时能立刻用上，不用等一帧。
+ * 算出当前筛选区里最长标题的文字宽度，写进 --filter-label-w，
+ * 让所有输入框左端对齐成一列（原型筛选栏就是统一标签列宽）。
  */
 let labelCanvas: HTMLCanvasElement | null = null
 
@@ -431,7 +422,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onDocumentKeydown)
   window.removeEventListener('resize', closeRowMore)
 })
-watch([section, filtersExpanded, taskDetail, filter], () => {
+watch([section, taskDetail, filter], () => {
   refreshLayoutMetrics()
   // 表格换行/换列后宽度要等一次布局重排才稳定，下一帧再量一次兜底。
   requestAnimationFrame(syncTableStickyOffset)
@@ -444,7 +435,6 @@ watch([section, filtersExpanded, taskDetail, filter], () => {
  */
 watch(currentRole, role => {
   taskDetail.value = null
-  filtersExpanded.value = false
   section.value = defaultSectionOf(role)
   resetFilters()
 })
@@ -465,7 +455,9 @@ function businessSubdivision(project: Project) {
   return mapping[project.field] || project.organization
 }
 function resetFilters() {
-  filter.value = section.value === '价值阅知' ? '待阅' : '全部'
+  if (section.value === '价值阅知') filter.value = '待阅'
+  else if (section.value === '价值审核') filter.value = '待审核'
+  else filter.value = '全部'
   keyword.value = ''
   period.value = '全部'
   direction.value = '全部'
@@ -473,11 +465,12 @@ function resetFilters() {
   fieldFilter.value = '全部'
   organizationFilter.value = '全部'
   businessSubfieldFilter.value = '全部'
+  valueTypeFilter.value = '全部'
   statusFilter.value = '全部'
   selectedIds.value = []
   selectedFills.value = []
 }
-function switchSection(s: string) { section.value = s; filtersExpanded.value = false; resetFilters(); taskDetail.value = null }
+function switchSection(s: string) { section.value = s; resetFilters(); taskDetail.value = null }
 function openTaskDetail(task: Task) {
   taskDetail.value = task
   detailSearch.value = ''
@@ -577,6 +570,13 @@ function periodAmounts(project: Project) {
   }
   const value = periodValue(project.name, project.reportPeriod || '2026年Q4', projectSchedule[project.name]?.start)
   return { revenue: value.revenue, savings: value.savings }
+}
+/** 原型审核筛选区的「价值类型」只有营收支撑 / 降本增效，按金额列里非零的一侧归类 */
+function projectValueType(project: Project) {
+  const { revenue, savings } = periodAmounts(project)
+  if (revenue && (!savings || revenue >= savings)) return '营收支撑'
+  if (savings) return '降本增效'
+  return '—'
 }
 function approvedAmounts(project: Project) {
   if (!['已通过', '已审核'].includes(project.status)) return { revenue: undefined, savings: undefined }
@@ -976,33 +976,6 @@ function onAuditSubmit(payload: AuditResult) {
   selectedIds.value = []
 }
 
-/* ---------- 列表行展开：审核表点 ▸ 展开价值概览，不跳详情页也能快速扫 ---------- */
-const isExpandable = computed(() => section.value === '价值审核')
-const expandedIds = ref<number[]>([])
-function toggleExpand(id: number) {
-  expandedIds.value = expandedIds.value.includes(id)
-    ? expandedIds.value.filter(item => item !== id)
-    : [...expandedIds.value, id]
-}
-/** 概览文案按项目属性拼，指标取自与列表同源的金额，避免两处数字打架 */
-function expandInfo(project: Project) {
-  const amounts = periodAmounts(project)
-  const period = project.reportPeriod || '2026年Q4'
-  const innovation = innovationValue(project.name, period).reduce((sum, item) => sum + item.count, 0)
-  const schedule = projectSchedule[project.name]
-  return {
-    overview: `对齐${project.direction}主线，围绕「${project.detail}」在${project.organization}形成可交付能力，${project.field}方向的重复投入与人工核对明显减少。`,
-    metrics: [
-      { k: '营收支撑', v: amounts.revenue === undefined ? '—' : `${amounts.revenue} 万元` },
-      { k: '降本增效', v: amounts.savings === undefined ? '—' : `${amounts.savings} 万元` },
-      { k: '创新成果', v: `${innovation} 个` },
-    ],
-    voice: '业务方反馈：上线后人工核对环节减少，月度关账提前 2 天完成，异常单据可当天定位。',
-    evidence: `验收报告 · 财务台账 · 立项材料（${schedule?.start || '—'}）`,
-    note: '营收支撑与财务确认收入口径一致；降本增效按人力工时与物料节省测算，未经财务复核前按预估口径列示。',
-  }
-}
-
 function openProjectDetails(project: Project, event: MouseEvent, fromTask = false) {
   const page = management.value?.closest('.value-content')
   const trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null
@@ -1239,18 +1212,29 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </button>
         </div>
         <div v-if="section === '价值审核'" class="status-actions">
+          <input
+            type="checkbox"
+            aria-label="全选本页可审核项目"
+            :checked="pagedAuditable.length > 0 && pagedAuditable.every(p => selectedIds.includes(p.id))"
+            @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p => p.id) : []"
+          />
+          <span class="audit-selected">已选 <b>{{ selectedIds.length }}</b> 条</span>
           <button class="normal" :disabled="!projectList.length" @click="exportAudit">导出</button>
           <button
             class="primary"
             :disabled="!selectedIds.length"
             @click="batchAudit()"
-          >批量审核（{{ selectedIds.length }}）</button>
+          >批量审核</button>
         </div>
       </div>
       <div class="filter-bar">
+        <!--
+          筛选字段按原型一次铺开：没有「更多筛选 / 收起 / 重置」。
+          标签列宽统一由 refreshFilterLabelWidths() 量出，输入框左端始终对齐成一列。
+        -->
         <div
           class="filters filter-grid"
-          :class="{ 'filter-grid--collection': section === '价值收集', 'filter-grid--collapsed': !filtersExpanded }"
+          :class="{ 'filter-grid--collection': section === '价值收集' }"
           role="group"
           :aria-label="section + '筛选'"
         >
@@ -1262,65 +1246,38 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
             <span>填报周期</span>
             <SpecSelect v-model="period" all-label="全部填报周期" :values="['2026年Q4', '2026年Q3', '2027年Q1']" />
           </label>
-          <label v-if="section==='价值审核'||section==='价值阅知'">
-            <span>落地组织</span>
-            <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
-          </label>
           <template v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
             <label>
               <span>AI+方向</span>
               <SpecSelect v-model="direction" all-label="全部 AI+方向" :values="[...new Set(projects.map(p=>p.direction))]" />
             </label>
-          </template>
-          <!--
-            收起态只留一排（3 项）：第 4 项在窄屏会单独掉到第二行，反而更乱。
-            这里用 v-show 而不是 v-if：标签列宽度是按「当前渲染的最长标题」量出来的
-            （--filter-label-w），收起时若把这几项从 DOM 里摘掉，量到的最长标题只剩
-            「AI+方向」，点「更多筛选」的瞬间整排输入框会横移一段。留在 DOM 里只是
-            display:none——不进栅格、但仍参与测量，宽度就稳定了。
-          -->
-          <template v-if="hasMoreFilters">
-            <label v-show="filtersExpanded">
+            <label>
               <span>AI+细分方向</span>
               <SpecSelect v-model="detailFilter" all-label="全部 AI+细分方向" :values="[...new Set(projects.map(p=>p.detail))]" />
             </label>
-            <label v-show="filtersExpanded">
+            <label>
               <span>业务领域</span>
               <SpecSelect v-model="fieldFilter" all-label="全部业务领域" :values="[...new Set(projects.map(p=>p.field))]" />
             </label>
-            <label v-show="filtersExpanded">
+            <label>
               <span>业务细分领域</span>
               <SpecSelect v-model="businessSubfieldFilter" all-label="全部业务细分领域" :values="businessSubfieldOptions" />
             </label>
-            <template v-if="section==='价值填报'">
-              <label v-show="filtersExpanded">
-                <span>落地组织</span>
-                <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
-              </label>
-            </template>
-            <label v-show="filtersExpanded">
-              <span>状态</span>
-              <SpecSelect v-model="statusFilter" all-label="全部状态" :values="projectFilterStatusOptions" />
-            </label>
           </template>
+          <label v-if="section==='价值审核'">
+            <span>价值类型</span>
+            <SpecSelect v-model="valueTypeFilter" all-label="全部价值类型" :values="['营收支撑', '降本增效']" />
+          </label>
+          <label v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
+            <span>落地组织</span>
+            <SpecSelect v-model="organizationFilter" all-label="全部落地组织" :values="[...new Set(projects.map(p=>p.organization))]" />
+          </label>
+          <label v-if="section==='价值填报'||section==='价值审核'||section==='价值阅知'">
+            <span>{{ section === '价值审核' ? '审核状态' : '状态' }}</span>
+            <SpecSelect v-model="statusFilter" :all-label="section === '价值审核' ? '全部审核状态' : '全部状态'" :values="projectFilterStatusOptions" />
+          </label>
         </div>
-        <!--
-          操作区从字段栅格里拿出来：留在栅格里会占掉一个字段位，
-          第一行少一个字段、后面几行的字段又会落进 auto 宽度的操作列，
-          列宽和列内容都对不齐（这就是之前「落地组织」那格偏窄的原因）。
-          现在按钮组贴在最后一行的右端，和 AntD 折叠表单的位置一致。
-        -->
         <div class="filter-actions">
-          <button
-            v-if="hasMoreFilters"
-            type="button"
-            class="link filter-toggle"
-            :aria-expanded="filtersExpanded"
-            @click="filtersExpanded = !filtersExpanded"
-          >{{ filtersExpanded ? '收起筛选' : '更多筛选' }}<span class="caret" :class="{ up: filtersExpanded }" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </span></button>
-          <button v-if="showReset" type="button" class="normal" @click="resetFilters">重置</button>
           <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
         </div>
       </div>
@@ -1386,26 +1343,28 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       <div v-else class="table-wrap" v-sticky-shadow>
 <table>
 <thead>
+<!-- 表头也照原型：价值金额并列成「填报价值（万元）」下的两列，审核状态单独成列 -->
 <tr>
-<th v-if="section==='价值审核'" class="col-select">
-<input type="checkbox" aria-label="全选本页可审核项目" :checked="pagedAuditable.length > 0 && pagedAuditable.every(p=>selectedIds.includes(p.id))" @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p=>p.id) : []" />
-</th>
-<th class="col-name">项目名称</th>
-<th>落地组织</th>
-<th>AI+方向</th>
-<th>AI+细分方向</th>
-<th>业务领域</th>
-<th>业务细分领域</th>
-<th>PM</th>
-<th>立项时间</th>
-<th>结项时间</th>
-<th>项目状态</th>
-<th>填报周期</th>
-<th>填报人</th>
+<th v-if="section==='价值审核'" class="col-select" rowspan="2"></th>
+<th class="col-name" rowspan="2">项目名称</th>
+<th rowspan="2">落地组织</th>
+<th rowspan="2">AI+方向</th>
+<th rowspan="2">AI+细分方向</th>
+<th rowspan="2">业务领域</th>
+<th rowspan="2">业务细分领域</th>
+<th rowspan="2">PM</th>
+<th rowspan="2">立项时间</th>
+<th rowspan="2">结项时间</th>
+<th rowspan="2">项目状态</th>
+<th rowspan="2">填报周期</th>
+<th rowspan="2">填报人</th>
+<th colspan="2" class="value-group">填报价值（万元）</th>
+<th rowspan="2">{{ section === '价值审核' ? '审核状态' : '阅知状态' }}</th>
+<th class="col-actions" rowspan="2">操作</th>
+</tr>
+<tr>
 <th class="col-amount">营收支撑</th>
 <th class="col-amount">降本增效</th>
-<th>状态</th>
-<th class="col-actions">操作</th>
 </tr>
 </thead>
 <tbody>
@@ -1414,10 +1373,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 <td v-if="section==='价值审核'" class="col-select">
 <input v-model="selectedIds" type="checkbox" :value="p.id" :disabled="p.status!=='待审核'" :aria-label="'选择 '+p.name" />
 </td>
-<td class="col-name">
-<button v-if="isExpandable" type="button" class="row-expand" :class="{ on: expandedIds.includes(p.id) }" :aria-expanded="expandedIds.includes(p.id)" :aria-label="`${expandedIds.includes(p.id) ? '收起' : '展开'} ${p.name} 的价值概览`" @click="toggleExpand(p.id)">▸</button>
-<span class="col-name-text">{{ p.name }}</span>
-</td>
+<td class="col-name"><span class="col-name-text">{{ p.name }}</span></td>
 <td class="col-org">
 <template v-if="p.organization === '多组织'">
 <span v-for="org in organizationsOf(p)" :key="org" class="org-chip">{{ org }}</span>
@@ -1461,35 +1417,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 <button class="link" @click="openAuditDialog('cosign', [p])">发起会签</button>
 </template>
 </template>
-</td>
-</tr>
-<!-- 行展开：不离开列表就能看价值概述、指标、佐证与口径，和原型 toggleAuditRow 一个意思 -->
-<tr v-if="isExpandable && expandedIds.includes(p.id)" class="expand-row">
-<td :colspan="section==='价值审核'?17:16">
-<div class="expand-grid">
-<div class="expand-block">
-<span class="expand-k">价值概述</span>
-<p class="expand-v">{{ expandInfo(p).overview }}</p>
-</div>
-<div class="expand-block">
-<span class="expand-k">核心量化指标</span>
-<div class="expand-metrics">
-<span v-for="metric in expandInfo(p).metrics" :key="metric.k" class="expand-metric">{{ metric.k }}<b>{{ metric.v }}</b></span>
-</div>
-</div>
-<div class="expand-block">
-<span class="expand-k">客户 / 用户反馈</span>
-<p class="expand-v">{{ expandInfo(p).voice }}</p>
-</div>
-<div class="expand-block">
-<span class="expand-k">佐证材料</span>
-<p class="expand-v">{{ expandInfo(p).evidence }}</p>
-</div>
-<div class="expand-block expand-full">
-<span class="expand-k">口径与备注</span>
-<p class="expand-v">{{ expandInfo(p).note }}</p>
-</div>
-</div>
 </td>
 </tr>
 </template>
@@ -1668,46 +1595,9 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 /* 多组织项目在列表里铺成一排小标签，和原型的 B10 / B11 一致 */
 .col-org { white-space: normal; }
 .org-chip { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; height: 20px; line-height: 20px; border-radius: 3px; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-7, #0072e0); font-size: 11px; }
-/*
- * 行展开：三角放在项目名左侧，和不展开时的文字起点对齐 —— 固定列宽不变，
- * 展开与否列表都不会横向抖动。旋转靠 transform，不用换字符。
- */
-.row-expand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-right: 4px;
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--text-hue-3, #909399);
-  font-size: 11px;
-  line-height: 1;
-  vertical-align: 1px;
-  cursor: pointer;
-  transition: transform .15s ease, color .15s ease;
-}
-.row-expand:hover { color: var(--color-primary-hue-6, #0081ff); background: var(--color-primary-hue-1, #e6f2ff); }
-.row-expand.on { transform: rotate(90deg); }
+/* 原型审核表是两层表头，金额两列并到「填报价值（万元）」下面 */
+.value-group { text-align: center; }
 td.col-name .col-name-text { vertical-align: 1px; }
-.expand-row > td { padding: 0; background: var(--bg-hue-1, #fcfcfc); }
-.expand-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
-  padding: 14px 18px 16px 22px;
-  border-left: 2px solid var(--color-primary-hue-4, #5caeff);
-}
-.expand-block { min-width: 0; }
-.expand-full { grid-column: 1 / -1; }
-.expand-k { display: block; margin-bottom: 4px; color: var(--text-hue-3, #909399); font-size: 11px; }
-.expand-v { margin: 0; color: var(--text-hue-2, #606266); font-size: 12.5px; line-height: 1.6; white-space: normal; }
-.expand-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
-.expand-metric { display: inline-flex; align-items: baseline; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); color: var(--text-hue-2, #606266); font-size: 11.5px; line-height: 22px; }
-.expand-metric b { color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
 .task-meta { padding:2px 8px; border-radius:10px; background:var(--bg-card-hue-1,#f5f7fa); color:var(--text-hue-2,#606266); font-size:12px; white-space:nowrap; }
 /* 任务级审批流程：入口只出现一次，导入后一直挂在详情页顶部 */
 .flow-strip { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:6px; background:var(--bg-hue-1,#fcfcfc); font-size:12px; }
@@ -1793,11 +1683,6 @@ td.col-name .col-name-text { vertical-align: 1px; }
   gap: 12px 16px;
   margin: 0;
 }
-/* 收起态只有 3 项：用 3 列让字段铺满整行，不然第 4 列空着，看起来像少了东西。
- * 选择器带上两个类，是为了压过下面容器查询里 2 列的断点——收起态不该再拆行。 */
-.filters.filter-grid.filter-grid--collapsed:not(.filter-grid--collection) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 /* 价值收集只有两个字段，给固定宽度而不是均分，免得搜索框被拉成一整行 */
 .filters.filter-grid--collection {
   grid-template-columns: minmax(0, 280px) minmax(0, 260px);
@@ -1838,24 +1723,6 @@ td.col-name .col-name-text { vertical-align: 1px; }
 }
 .filter-actions .normal,
 .filter-actions .primary { flex: none; white-space: nowrap; }
-.filter-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.filter-toggle .caret {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  /* 用 SVG 而不是 ⌄ 字符：字符基线随字体浮动，和文字对不齐 */
-  transition: transform .15s ease;
-}
-.filter-toggle .caret svg { display: block; width: 14px; height: 14px; }
-.filter-toggle .caret.up { transform: rotate(180deg); }
 /* 容器变窄时逐级减少列数；字段始终保持等宽，操作区跟着栅格一起退 */
 @container value-filters (max-width: 1079px) {
   .filters.filter-grid:not(.filter-grid--collection) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
