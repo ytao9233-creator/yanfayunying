@@ -18,7 +18,7 @@ import { projectValueColumns, type ProjectValueRow } from './project-value-colum
 import { vStickyShadow } from './sticky-shadow'
 import { currentRole, defaultSectionOf, sectionsOf } from '../role-view'
 
-type Task = { id: number; name: string; period: string; count: number; done: number; start: string; end: string; status: string; description: string; projects: string[]; categories?: string[]; owner?: string; flow?: string[]; importFile?: string; importTime?: string }
+type Task = { id: number; name: string; period: string; count: number; done: number; start: string; end: string; status: string; description: string; projects: string[]; categories?: string[]; owner?: string; importFile?: string; importTime?: string }
 type HistoryEntry = { action: string; actor: string; detail: string }
 type Project = { id: number; name: string; direction: string; detail: string; field: string; organization: string; pm: string; value: string; status: string; read: boolean; reportPeriod?: string; history?: HistoryEntry[]; distributedTo?: string[] }
 const sections = ['价值收集', '价值填报', '价值审核', '价值阅知']
@@ -240,7 +240,20 @@ const detailReportedTotal = computed(() => {
   const total = row.reportedRevenue + (row.reportedSavings || 0)
   return total.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 })
-const tabs = computed(() => section.value === '价值收集' ? ['全部','进行中','已完成'] : section.value === '价值填报' ? ['全部','待分发','待填报','已填报','已分发'] : section.value === '价值审核' ? ['全部','待审核','已审核'] : ['待阅','已阅','全部'])
+/*
+ * 页签照原型 tabDefs：项目经理A 没有「待分发」这一档——
+ * 未分发项目对他就是「去分发」的动作，不需要单独开一个页签。
+ */
+const tabs = computed(() => {
+  if (section.value === '价值收集') return ['全部', '进行中', '已完成']
+  if (section.value === '价值填报') {
+    return currentRole.value === 'pmA'
+      ? ['全部', '待填报', '已填报', '已分发']
+      : ['全部', '待分发', '待填报', '已填报', '已分发']
+  }
+  if (section.value === '价值审核') return ['全部', '待审核', '已审核']
+  return ['待阅', '已阅', '全部']
+})
 const taskList = computed(() => tasks.value.filter(t => (filter.value === '全部' || t.status === filter.value) && (period.value === '全部' || t.period === period.value) && t.name.toLowerCase().includes(keyword.value.toLowerCase())))
 
 function matchesStatusTab(project: Project, tab: string) {
@@ -336,7 +349,8 @@ const hasMoreFilters = computed(() => section.value !== '价值收集')
 const visibleFilterCount = computed(() => {
   if (section.value === '价值收集') return 2
   if (!filtersExpanded.value) return 4
-  return section.value === '价值填报' || section.value === '价值审核' ? 8 : 7
+  /* 填报 / 审核 / 阅知 展开后都是 8 项（原型三张页的 filter-bar 字段数一致） */
+  return 8
 })
 const showReset = computed(() => visibleFilterCount.value > 2)
 const distTargets = ref<Project[]>([])
@@ -366,7 +380,10 @@ const distributionOptions = computed(() => [...new Set(valueProjects.value
 const businessSubfieldOptions = computed(() => [...new Set(projects.value.map(businessSubdivision))])
 const projectFilterStatusOptions = computed(() => {
   if (section.value === '价值阅知') return ['待阅', '已阅']
-  return [...new Set(projects.value.map(project => project.status))]
+  const all = [...new Set(projects.value.map(project => project.status))]
+  /* 原型 statusDefs 里项目经理A 也没有「未分发」这一档 */
+  if (section.value === '价值填报' && currentRole.value === 'pmA') return all.filter(status => status !== '待分发')
+  return all
 })
 watch([section, filter, keyword, period, direction, detailFilter, fieldFilter, organizationFilter, businessSubfieldFilter, valueTypeFilter, statusFilter], () => { selectedIds.value = []; selectedFills.value = []; page.value = 1 })
 
@@ -804,9 +821,10 @@ function distributeSelected() {
   openDistribute(targets)
 }
 
-/* ---------- 指派 / 知会 / 催办 / 修订 / 追加落地组织 / 流程导入 ----------
- * 六个动作共用 ActionDialog：都是「选人 / 选范围 + 写说明」的形状，
- * 拆成六个组件会让入口散落在各处，这里统一从列表行或详情页头部调起。
+/* ---------- 指派 / 知会 / 催办 / 修订 / 追加落地组织 ----------
+ * 这些动作共用 ActionDialog：都是「选人 / 选范围 + 写说明」的形状，
+ * 拆成多个组件会让入口散落在各处，这里统一从列表行或详情页头部调起。
+ * 审批流程不在任务详情里配置（原型放在发起任务向导里），所以这里没有流程导入。
  */
 /** 催办只针对还没走完的项目，已通过的不该再被催 */
 const actionPending = computed(() => {
@@ -861,11 +879,6 @@ function onActionConfirm(payload: ActionPayload) {
       })
     })
     showToast(`已追加 ${orgs.length} 个落地组织的填报待办`)
-  } else if (mode === 'flow' && task) {
-    // 界面演示：导入后按三层链路展示，不解析真实 Excel
-    const nodes = ['填报人提交', '部门负责人审核', '业务价值评审']
-    task.flow = [...nodes]
-    showToast(`已导入审批流程，共 ${nodes.length} 个节点，覆盖本任务全部项目`)
   }
   actionOpen.value = false
   actionProjects.value = []
@@ -1137,11 +1150,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           <span v-if="taskDetail.owner" class="task-meta">负责人 {{ taskDetail.owner }}</span>
         </div>
         <div class="detail-actions">
+          <!-- 照原型 viewTaskDetail() 的 headActions：导出明细常驻；草稿有导入/编辑/删除；进行中才有催办与终止；知会常驻 -->
           <button class="normal" @click="exportTask">导出明细</button>
-          <button class="normal" @click="openAction('assign', [taskDetail.name], [], taskDetail)">指派</button>
-          <button class="normal" @click="openAction('urge', [taskDetail.name], [], taskDetail)">催办</button>
-          <button class="normal" @click="openAction('notify', [taskDetail.name], [], taskDetail)">知会</button>
-          <button class="normal" @click="openAction('flow', [taskDetail.name], [], taskDetail)">流程导入</button>
           <template v-if="taskDetail.status==='草稿'">
             <label class="normal file-trigger">
               导入数据
@@ -1150,19 +1160,17 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
             <button class="normal" @click="openWizard(taskDetail)">编辑</button>
             <button class="normal" @click="removeTask(taskDetail)">删除</button>
           </template>
+          <button v-if="taskDetail.status==='进行中'" class="normal" @click="openAction('urge', [taskDetail.name], [], taskDetail)">催办</button>
+          <button class="normal" @click="openAction('notify', [taskDetail.name], [], taskDetail)">知会</button>
           <span v-if="taskDetail.importFile" class="import-badge" :title="taskDetail.importFile">已导入数据</span>
           <button v-if="taskDetail.status==='进行中'" class="normal" @click="dialog='stop'">终止任务</button>
         </div>
       </header>
       <div class="value-summary"><section v-for="(group,index) in ['已填报','已审核（通过）','待审核']" :key="group" :class="'summary-group summary-group-'+index"><h3>{{ group }}</h3><div v-for="directionName in ['AI+制造','AI+显示','AI+创新','AI+运营']" :key="directionName" class="summary-row"><b>{{ directionName }}</b><span>营收支撑 <strong>150</strong>万元</span><span>降本增效 <strong>80</strong>万元</span></div></section></div>
-      <div v-if="taskDetail.flow && taskDetail.flow.length" class="flow-strip">
-        <span class="flow-strip-label">审批流程</span>
-        <template v-for="(node, index) in taskDetail.flow" :key="node">
-          <span class="flow-node">{{ node }}</span>
-          <i v-if="index < taskDetail.flow.length - 1" class="flow-arrow" aria-hidden="true">→</i>
-        </template>
-        <button class="link" type="button" @click="openAction('flow', [taskDetail.name], [], taskDetail)">重新导入</button>
-      </div>
+      <!--
+        原型 viewTaskDetail() 里没有审批流程条：流程只在发起任务的向导里配置，
+        任务详情不重复展示，也不给「流程导入 / 重新导入」这类入口。
+      -->
       <h3 class="detail-section-title">任务包含项目 <small>覆盖{{ taskDetail.count }}个项目（已填报{{ taskDetail.done }}个、待填报{{ Math.max(0, taskDetail.count-taskDetail.done) }}个）</small></h3>
       <div class="filter-bar">
         <div class="filters filter-grid" role="group" aria-label="筛选任务包含项目">
@@ -1278,7 +1286,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
               <span>业务细分领域</span>
               <SpecSelect v-model="businessSubfieldFilter" all-label="全部业务细分领域" :values="businessSubfieldOptions" />
             </label>
-            <label v-if="section==='价值审核'" v-show="filtersExpanded">
+            <label v-if="section==='价值审核' || section==='价值阅知'" v-show="filtersExpanded">
               <span>价值类型</span>
               <SpecSelect v-model="valueTypeFilter" all-label="全部价值类型" :values="['营收支撑', '降本增效']" />
             </label>
@@ -1308,7 +1316,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
         </div>
       </div>
-      <div class="table-wrap" v-sticky-shadow v-if="section==='价值收集'"><table><thead><tr><th class="col-name">任务名称</th><th>填报周期</th><th>项目</th><th>填报进度</th><th>开始时间</th><th>结束时间</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="t in pagedTasks" :key="t.id"><td class="col-name">{{ t.name }}</td><td>{{ t.period }}</td><td>{{ t.count }}</td><td>{{ t.done }}/{{ t.count }}</td><td>{{ t.start }}</td><td>{{ t.end }}</td><td><ValueStatusTag :status="t.status" /></td><td class="col-actions"><button class="link" @click="openTaskDetail(t)">详情</button><button v-if="t.status==='进行中'" class="link" @click="openAction('assign', [t.name], [], t)">指派</button><button v-if="t.status==='草稿'" class="link" @click="openWizard(t)">编辑</button><button v-if="t.status==='草稿'" class="link" @click="removeTask(t)">删除</button></td></tr><tr v-if="!pagedTasks.length"><td colspan="8" class="empty">没有匹配的任务</td></tr></tbody></table></div>
+      <div class="table-wrap" v-sticky-shadow v-if="section==='价值收集'"><table><thead><tr><th class="col-name">任务名称</th><th>填报周期</th><th>项目</th><th>填报进度</th><th>开始时间</th><th>结束时间</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="t in pagedTasks" :key="t.id"><td class="col-name">{{ t.name }}</td><td>{{ t.period }}</td><td>{{ t.count }}</td><td>{{ t.done }}/{{ t.count }}</td><td>{{ t.start }}</td><td>{{ t.end }}</td><td><ValueStatusTag :status="t.status" /></td><td class="col-actions"><button class="link" @click="openTaskDetail(t)">详情</button><button v-if="t.status==='草稿'" class="link" @click="openWizard(t)">编辑</button><button v-if="t.status==='草稿'" class="link" @click="removeTask(t)">删除</button></td></tr><tr v-if="!pagedTasks.length"><td colspan="8" class="empty">没有匹配的任务</td></tr></tbody></table></div>
       <template v-else-if="section === '价值填报'">
         <div v-if="filter === '待分发'" class="fill-toolbar">
           <span class="fill-selected">已选 <b>{{ selectedFills.length }}</b> 个项目</span>
@@ -1374,8 +1382,30 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       <div v-else class="table-wrap" v-sticky-shadow>
 <table>
 <thead>
-<!-- 表头也照原型：价值金额并列成「填报价值（万元）」下的两列，审核状态单独成列 -->
-<tr>
+<!--
+  表头照原型分两种：
+  价值审核是两层——「填报价值（万元）」下拆营收支撑 / 降本增效，审核状态单独成列；
+  价值阅知是单层平铺——营收支撑、降本增效各占一列，最后一列叫「状态」。
+-->
+<tr v-if="section==='价值阅知'">
+<th class="col-name">项目名称</th>
+<th>落地组织</th>
+<th>AI+方向</th>
+<th>AI+细分方向</th>
+<th>业务领域</th>
+<th>业务细分领域</th>
+<th>PM</th>
+<th>立项时间</th>
+<th>结项时间</th>
+<th>项目状态</th>
+<th>填报周期</th>
+<th>填报人</th>
+<th class="col-amount">营收支撑</th>
+<th class="col-amount">降本增效</th>
+<th>状态</th>
+<th class="col-actions">操作</th>
+</tr>
+<tr v-else>
 <th v-if="section==='价值审核'" class="col-select" rowspan="2">
 <input type="checkbox" aria-label="全选本页可审核项目" :checked="pagedAuditable.length > 0 && pagedAuditable.every(p=>selectedIds.includes(p.id))" @change="selectedIds = ($event.target as HTMLInputElement).checked ? pagedAuditable.map(p => p.id) : []" />
 </th>
@@ -1395,7 +1425,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 <th rowspan="2">{{ section === '价值审核' ? '审核状态' : '阅知状态' }}</th>
 <th class="col-actions" rowspan="2">操作</th>
 </tr>
-<tr>
+<tr v-if="section!=='价值阅知'">
 <th class="col-amount">营收支撑</th>
 <th class="col-amount">降本增效</th>
 </tr>
@@ -1535,7 +1565,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       @confirm="onCosignReviewConfirm"
     />
 
-    <!-- 指派 / 知会 / 催办 / 修订 / 追加落地组织 / 流程导入 -->
+    <!-- 指派 / 知会 / 催办 / 修订 / 追加落地组织 -->
     <ActionDialog
       :open="actionOpen"
       :mode="actionMode"
@@ -1632,11 +1662,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 .value-group { text-align: center; }
 td.col-name .col-name-text { vertical-align: 1px; }
 .task-meta { padding:2px 8px; border-radius:10px; background:var(--bg-card-hue-1,#f5f7fa); color:var(--text-hue-2,#606266); font-size:12px; white-space:nowrap; }
-/* 任务级审批流程：入口只出现一次，导入后一直挂在详情页顶部 */
-.flow-strip { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:6px; background:var(--bg-hue-1,#fcfcfc); font-size:12px; }
-.flow-strip-label { color:var(--text-hue-3,#909399); }
-.flow-node { padding:2px 10px; border:1px solid var(--color-primary-hue-4,#5caeff); border-radius:11px; background:rgba(0,129,255,.06); color:var(--color-primary-hue-6,#0081ff); }
-.flow-arrow { color:var(--text-hue-3,#909399); font-style:normal; }
 .status-bar {
   display: flex;
   align-items: center;
