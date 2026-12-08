@@ -33,6 +33,8 @@ const props = withDefaults(defineProps<{
   ariaLabel?: string
   /** default 32 / cell 30（表格单元格内）/ sm 28（密集工具条） */
   size?: 'default' | 'cell' | 'sm'
+  /** 浮层最小宽度：放进多选输入框这类窄容器时，面板要比触发器宽才看得全选项 */
+  panelMinWidth?: number
 }>(), {
   modelValue: '',
   options: undefined,
@@ -42,6 +44,7 @@ const props = withDefaults(defineProps<{
   disabled: false,
   ariaLabel: '',
   size: 'default',
+  panelMinWidth: 120,
 })
 
 const emit = defineEmits<{
@@ -83,7 +86,7 @@ function updatePosition() {
   const spaceBelow = window.innerHeight - rect.bottom - 8
   const spaceAbove = rect.top - 8
   const up = spaceBelow < Math.min(maxPanel, normalized.value.length * 32 + 12) && spaceAbove > spaceBelow
-  const width = Math.max(rect.width, 120)
+  const width = Math.max(rect.width, props.panelMinWidth)
   panelStyle.value = {
     left: `${Math.min(rect.left, window.innerWidth - width - 8)}px`,
     width: `${width}px`,

@@ -87,6 +87,17 @@ function onPickPerson(node: ApNode, value: string | number) {
 }
 
 const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg)))
+
+/**
+ * 点输入框的空白处也打开选人下拉：现在是「框内 tag + 末尾输入位」，
+ * 用户直觉是点框任意位置都能继续加人，只有文字那一小块能点会很别扭。
+ */
+function openPickerOnBlank(event: MouseEvent) {
+  const target = event.target as HTMLElement
+  if (target.closest('.ap-person-tag') || target.closest('.ap-person-add')) return
+  const trigger = (event.currentTarget as HTMLElement).querySelector<HTMLElement>('.spec-select-trigger')
+  trigger?.click()
+}
 </script>
 
 <template>
@@ -125,7 +136,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
         <div v-if="row.kind === 'group'" class="ap-main ap-sub-list">
           <div v-for="node in row.nodes" :key="node.id" class="ap-sub-row">
             <div class="ap-sub-name"><div class="ap-name">{{ node.name }}</div><div class="ap-sub">固定节点</div></div>
-            <div class="ap-person-editor">
+            <div class="ap-person-editor" @click="openPickerOnBlank">
               <span v-for="name in node.persons" :key="name" class="ap-person-tag">
                 {{ name }}
                 <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', node.id, name)">×</button>
@@ -136,6 +147,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
                 :model-value="''"
                 :placeholder="personHint(node)"
                 :values="remaining(node)"
+                :panel-min-width="240"
                 :aria-label="`${node.name} 添加审批人`"
                 @change="onPickPerson(node, $event)"
               />
@@ -153,7 +165,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
           <div v-if="row.node.fixed === 'finance'" class="ap-person-fixed">
             <span class="ap-fixed-badge">{{ row.node.persons[0] || '史文婷' }}</span>
           </div>
-          <div v-else class="ap-person-editor">
+          <div v-else class="ap-person-editor" @click="openPickerOnBlank">
             <span v-for="name in row.node.persons" :key="name" class="ap-person-tag">
               {{ name }}
               <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', row.node.id, name)">×</button>
@@ -164,6 +176,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
               :model-value="''"
               :placeholder="personHint(row.node)"
               :values="remaining(row.node)"
+              :panel-min-width="240"
               :aria-label="`${row.node.name} 添加审批人`"
               @change="onPickPerson(row.node, $event)"
             />
@@ -181,7 +194,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
             :aria-label="`第 ${row.seq} 个节点名称`"
             @input="emit('rename-node', row.node.id, ($event.target as HTMLInputElement).value)"
           />
-          <div class="ap-person-editor">
+          <div class="ap-person-editor" @click="openPickerOnBlank">
             <span v-for="name in row.node.persons" :key="name" class="ap-person-tag">
               {{ name }}
               <button v-if="editing" type="button" :aria-label="`移除 ${name}`" @click="emit('remove-person', row.node.id, name)">×</button>
@@ -192,6 +205,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
               :model-value="''"
               placeholder="填写审批人，可多选"
               :values="remaining(row.node)"
+              :panel-min-width="240"
               :aria-label="`第 ${row.seq} 个节点添加审批人`"
               @change="onPickPerson(row.node, $event)"
             />
@@ -244,20 +258,65 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
 .ap-sub-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 1.4fr); align-items: center; gap: 10px; }
 .ap-sub-name { min-width: 0; }
 
-/* 多人审批：tag 列表 + 下拉添加 */
-.ap-person-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
-.ap-person-tag { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 8px; border: 1px solid var(--color-primary-hue-2, #cfe4ff); border-radius: 4px; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; white-space: nowrap; }
-.ap-person-tag button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: inherit; font-size: 12px; line-height: 14px; text-align: center; cursor: pointer; opacity: .7; }
-.ap-person-tag button:hover { opacity: 1; }
 /*
- * 添加审批人的下拉框：固定宽度、贴右对齐，不跟着剩余空间撑满。
- * 原来 flex:1 让它把整行的空余宽度全吃掉，已选的审批人 tag 反而没地方待（多选两个人就换行）。
- * 定成 200px 够放「输入姓名添加，可多选」这行提示；margin-left:auto 让各行框的右边缘对齐成一条竖线，
- * 左边remaining的空间全留给 tag。
+ * 多人审批：整块就是一个多选输入框（对齐原型 apPersonEditorHtml / .ap-person-editor）。
+ * 已选人做成框内的 tag 顺着流排，输入区嵌在末尾占剩余宽度；人多时在框内换行、框变高，
+ * 而不是把 tag 摆在框外、右边再挂一个下拉——那样超过三个人就被挤成两截，很别扭。
  */
-.ap-person-add { flex: 0 0 200px; width: 200px; min-width: 0; margin-left: auto; }
+.ap-person-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 3px 4px 3px 6px;
+  border: 1px solid var(--input-border-hue-1, #d7dae0);
+  border-radius: 4px;
+  background: var(--input-bg-hue-1, #fff);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ap-person-editor:focus-within {
+  border-color: var(--color-primary-hue-6, #0081ff);
+  box-shadow: 0 0 0 2px var(--color-primary-hue-1, #e6f2ff);
+}
+/* 只读态不画框线，只留 tag 本身 */
+.ap-cfg.is-readonly .ap-person-editor { min-height: 0; padding: 0; border: 0; background: transparent; }
+
+.ap-person-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 2px 0 6px;
+  border-radius: 3px;
+  background: var(--color-primary-hue-1, #e6f2ff);
+  color: var(--color-primary-hue-7, #0072e0);
+  font-size: 12px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.ap-person-tag button { width: 15px; height: 15px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: inherit; font-size: 12px; line-height: 15px; text-align: center; cursor: pointer; opacity: .7; }
+.ap-person-tag button:hover { opacity: 1; background: var(--color-primary-hue-2, #cfe4ff); }
+
+/*
+ * 输入区嵌在框内：去掉自己的边框/底色/内边距，只保留文字和箭头，
+ * 视觉上就是「框内最后的那个输入位」。浮层给 240 宽，否则选项里的「姓名（工号 · 部门）」会被截断。
+ */
+.ap-person-add { flex: 1 1 130px; min-width: 96px; margin-left: 0; }
+.ap-person-add :deep(.spec-select-trigger) {
+  height: 24px;
+  padding: 0 2px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 12.5px;
+}
+.ap-person-add :deep(.spec-select-trigger:hover:not(:disabled):not([aria-expanded='true'])) { border-color: transparent; }
+.ap-person-add :deep(.spec-select-caret) { width: 14px; height: 14px; }
 .ap-empty { font-size: 13px; color: var(--text-hue-3, #909399); }
-.ap-person-fixed { display: flex; gap: 6px; }
+/* 固定单人（中心财务 / 统筹推进组）：靠右，和其它行的输入框右边缘对齐 */
+.ap-person-fixed { display: flex; gap: 6px; justify-content: flex-end; }
 .ap-fixed-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-2, #eef1f6); color: var(--text-hue-2, #606266); font-size: 12px; }
 
 /* 自定义节点：名称输入 + 顺序操作 */
@@ -278,7 +337,7 @@ const orgIndex = computed(() => Math.max(0, props.orgs.indexOf(props.activeOrg))
 @media (max-width: 720px) {
   .ap-row.is-custom { grid-template-columns: 28px minmax(0, 1fr); }
   .ap-sub-row { grid-template-columns: minmax(0, 1fr); }
-  /* 窄屏两列本来就紧，添加框回到可伸缩，免得 200px 固定宽把 tag 挤没 */
-  .ap-person-add { flex: 1 1 160px; width: auto; }
+  /* 窄屏下节点名和输入框上下排，输入框给整行 */
+  .ap-person-add { flex: 1 1 100%; }
 }
 </style>
