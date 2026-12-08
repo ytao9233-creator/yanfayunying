@@ -957,6 +957,8 @@ const peoplePool = computed(() => {
   --secondary: var(--text-hue-2, #606266);
   color: var(--text-hue-1, #303133);
   font-size: 14px;
+  /* 窄屏断点按「可用宽度」算而不是视口：外面还有应用侧边栏，1280 的窗口里面只有 800 出头 */
+  container: fill-page / inline-size;
 }
 
 /* ---------- 头部：标题三行 + 右侧操作 ---------- */
@@ -1042,10 +1044,14 @@ const peoplePool = computed(() => {
 .category-menu button:hover { background: var(--bg-card-hue-1, #f5f7fa); }
 .category-menu button[aria-pressed="true"] { background: var(--primary-light); color: var(--primary); font-weight: 600; }
 
-/* 主内容列既是容器也是栅格；子项必须 min-width:0，否则内部表格的最小宽度会把轨道顶宽 */
-.fill-main { min-width: 0; display: grid; gap: 14px; container: fill-main / inline-size; }
+/*
+ * 主内容列既是容器也是栅格；子项必须 min-width:0，否则内部表格的最小宽度会把轨道顶宽。
+ * 列定义写死 minmax(0,1fr)：隐式 auto 列在 min-content 大于容器时会直接溢出，
+ * 小屏下 900px 的月表就是这么把「单位：万元 / 三张卡」顶到视口外的。
+ */
+.fill-main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; container: fill-main / inline-size; }
 .fill-main > * { min-width: 0; }
-.fill-sec { display: grid; gap: 12px; padding: 14px 16px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); scroll-margin-top: 12px; }
+.fill-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 16px; border: 1px solid var(--divider); border-radius: 6px; background: var(--surface); scroll-margin-top: 12px; }
 .sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .sec-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
 .sec-flag { color: var(--secondary); font-size: 13px; }
@@ -1083,7 +1089,8 @@ const peoplePool = computed(() => {
 .year-tabs button:hover { background: var(--surface); }
 .year-tabs button.on { border-color: var(--color-primary-hue-3, #99ccff); background: var(--surface); color: var(--primary); font-weight: 600; }
 .month-scroll { overflow-x: auto; }
-.month-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 12px; }
+/* 13 列（维度 + 12 月 + 合计）的实际最小可读宽度约 750，原来写 900 撑出了多余的横向滚动 */
+.month-table { width: 100%; min-width: 750px; border-collapse: collapse; font-size: 12px; }
 .month-table th, .month-table td { padding: 7px 4px; border-bottom: 1px solid var(--divider-hue-1, #f0f2f5); text-align: center; }
 .month-table tbody tr:last-child th, .month-table tbody tr:last-child td { border-bottom: 0; }
 .month-table thead th { background: var(--bg-card-hue-1, #f5f7fa); color: var(--secondary); font-weight: 600; white-space: nowrap; }
@@ -1152,7 +1159,7 @@ const peoplePool = computed(() => {
 .sec-counter { margin-top: -4px; color: var(--text-hue-3, #909399); font-size: 12px; }
 
 /* ---------- 审批记录时间线 ---------- */
-.fill-track { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fill-track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .fill-track li { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 8px 0 8px 2px; }
 /* 竖线：从圆点下方连到下一项，最后一项不画 */
 .fill-track li:not(:last-child)::before { position: absolute; top: 30px; bottom: -4px; left: 12px; width: 1px; background: var(--divider-hue-2, #e1e4eb); content: ''; }
@@ -1185,7 +1192,8 @@ const peoplePool = computed(() => {
   .econ-grid { grid-template-columns: 1fr; }
   .innov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
+/* 可用宽度不够时左导航改横排铺在上方，主内容占满整行（860 是「导航 174 + 表格可读宽度」的下限） */
+@container fill-page (max-width: 860px) {
   .fill-workspace { grid-template-columns: minmax(0, 1fr); }
   .category-menu { position: static; display: flex; flex-wrap: wrap; align-items: center; }
   .sec-unit { margin-left: 0; }
