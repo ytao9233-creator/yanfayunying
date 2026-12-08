@@ -56,23 +56,6 @@ const title = computed(() => ({
 const single = computed(() => props.rows[0])
 const isCosign = computed(() => props.mode === 'cosign' || props.mode === 'cosign-review')
 
-/**
- * 审核摘要：营收 / 降本 / 合计，跟列表里的口径保持一致。
- * 单条按本条汇总，批量按勾选的条目加总——审核的人先看数再下结论，
- * 所以审核、批量审核、发起会签、完成会签四个弹窗都带这块。
- */
-const summary = computed(() => {
-  if (!props.rows.length) return null
-  const revenue = props.rows.reduce((sum, row) => sum + (row.reportedRevenue || 0), 0)
-  const savings = props.rows.reduce((sum, row) => sum + (row.reportedSavings || 0), 0)
-  return {
-    label: props.mode === 'batch' ? '所选合计' : '经济价值合计',
-    revenue: revenue.toLocaleString('zh-CN'),
-    savings: savings.toLocaleString('zh-CN'),
-    total: (revenue + savings).toLocaleString('zh-CN'),
-  }
-})
-
 const nextNode = computed(() => '业务价值评审')
 const nextApprover = computed(() => '评审委员会')
 
@@ -139,11 +122,11 @@ function submit() {
       </header>
 
       <div class="audit-body">
-        <!-- 审核摘要：先看数，再下结论。四种模式（单条/批量/发起会签/完成会签）都有 -->
-        <div v-if="summary" class="audit-sum">
-          <div class="sum-main"><span>{{ summary.label }}</span><b>{{ summary.total }}</b><i>万元</i></div>
-          <div class="sum-split"><span>营收支撑 {{ summary.revenue }} 万元</span><span>降本增效 {{ summary.savings }} 万元</span></div>
-        </div>
+        <!--
+          照原型 openAuditReviewLayer / auditApproveBatch：审核弹窗只有「审核结果 + 审核意见」，
+          不放经济价值卡片——金额已经在列表的填报价值列里看得到，弹窗不重复一遍。
+          批量审核额外列出所选的条目，方便确认这次到底批了哪几条。
+        -->
         <ul v-if="mode === 'batch'" class="audit-batch-list">
           <li v-for="row in rows" :key="row.id"><b>{{ row.name }}</b><small>{{ row.organization }} · {{ row.reporter || '—' }}</small></li>
         </ul>
@@ -241,12 +224,6 @@ function submit() {
 .audit-body { padding: 16px 24px; display: flex; flex-direction: column; gap: 14px; max-height: 64vh; overflow: auto; }
 .audit-label { font-size: 13px; font-weight: 500; color: var(--text-hue-2, #606266); }
 .hint { margin: 0; font-size: 12px; color: var(--text-hue-3, #909399); }
-
-.audit-sum { display: flex; align-items: center; gap: 20px; padding: 14px 16px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-card-hue-1, #f5f7fa); }
-.sum-main { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text-hue-2, #606266); }
-.sum-main b { font-size: 24px; line-height: 1; color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
-.sum-main i { font-style: normal; font-size: 12px; color: var(--text-hue-3, #909399); }
-.sum-split { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-hue-2, #606266); }
 
 .audit-batch-list { margin: 0; padding: 10px 14px; list-style: none; max-height: 160px; overflow: auto; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; }
 .audit-batch-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--divider-hue-2, #e1e4eb); font-size: 12px; }

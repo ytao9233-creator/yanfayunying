@@ -1531,7 +1531,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       :code="cosignReviewRow?.code"
       :field="cosignReviewRow?.field"
       :cosigners="cosignReviewProject ? (cosigners[cosignReviewProject.id] || []) : []"
-      :amounts="cosignReviewRow ? { revenue: cosignReviewRow.reportedRevenue || 0, savings: cosignReviewRow.reportedSavings || 0 } : null"
       @close="cosignReviewRow = null; cosignReviewProject = null"
       @confirm="onCosignReviewConfirm"
     />
