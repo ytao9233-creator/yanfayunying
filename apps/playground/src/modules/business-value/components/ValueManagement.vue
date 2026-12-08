@@ -1341,7 +1341,12 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
                 <td><ValueStatusTag :status="p.status" /></td>
                 <td class="col-amount">{{ amountText(periodAmounts(p).revenue) }}</td><td class="col-amount">{{ amountText(periodAmounts(p).savings) }}</td>
                 <td class="col-actions fill-actions-cell">
-                  <!-- 查看详情每行都有，固定放第一格，其余状态动作跟在后面，保证同名操作上下对齐 -->
+                  <!--
+                    查看详情每行都有，固定放第一格，其余状态动作跟在后面，保证同名操作上下对齐。
+                    照原型 viewWorkbench()：填报页只管「填」——待分发=分发，待填报/已退回=去填报+去分发，
+                    已分发=撤回分发；待审核与会签中只留「查看详情」，审核/会签动作只在价值审核页出现。
+                    填报页的人（项目经理A、AI+接口人）本身没有审核权，这里给审核按钮是越权。
+                  -->
                   <button class="link" @click="openProjectDetails(p, $event)">查看详情</button>
                   <button v-if="p.status === '待分发'" class="link" @click="openDistribute([p])">分发</button>
                   <template v-else-if="p.status === '待填报' || p.status === '已退回'">
@@ -1359,7 +1364,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
                       @click="toggleRowMore(p, $event)"
                     >更多<span class="row-more-caret" aria-hidden="true">▾</span></button>
                   </template>
-                  <button v-else-if="p.status === '待审核' || p.status === '会签中'" class="link" @click="openAuditDialog(p.status === '会签中' ? 'cosign-review' : 'audit', [p])">{{ p.status === '会签中' ? '完成会签' : '审核' }}</button>
                 </td>
               </tr>
               <tr v-if="!pagedProjects.length"><td :colspan="filter === '待分发' ? 16 : 15" class="empty">暂无匹配数据</td></tr>
@@ -1527,6 +1531,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       :code="cosignReviewRow?.code"
       :field="cosignReviewRow?.field"
       :cosigners="cosignReviewProject ? (cosigners[cosignReviewProject.id] || []) : []"
+      :amounts="cosignReviewRow ? { revenue: cosignReviewRow.reportedRevenue || 0, savings: cosignReviewRow.reportedSavings || 0 } : null"
       @close="cosignReviewRow = null; cosignReviewProject = null"
       @confirm="onCosignReviewConfirm"
     />

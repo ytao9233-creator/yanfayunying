@@ -56,13 +56,17 @@ const title = computed(() => ({
 const single = computed(() => props.rows[0])
 const isCosign = computed(() => props.mode === 'cosign' || props.mode === 'cosign-review')
 
-/** 审核摘要：营收 / 降本 / 合计，跟列表里的口径保持一致 */
+/**
+ * 审核摘要：营收 / 降本 / 合计，跟列表里的口径保持一致。
+ * 单条按本条汇总，批量按勾选的条目加总——审核的人先看数再下结论，
+ * 所以审核、批量审核、发起会签、完成会签四个弹窗都带这块。
+ */
 const summary = computed(() => {
-  const row = single.value
-  if (!row) return null
-  const revenue = row.reportedRevenue || 0
-  const savings = row.reportedSavings || 0
+  if (!props.rows.length) return null
+  const revenue = props.rows.reduce((sum, row) => sum + (row.reportedRevenue || 0), 0)
+  const savings = props.rows.reduce((sum, row) => sum + (row.reportedSavings || 0), 0)
   return {
+    label: props.mode === 'batch' ? '所选合计' : '经济价值合计',
     revenue: revenue.toLocaleString('zh-CN'),
     savings: savings.toLocaleString('zh-CN'),
     total: (revenue + savings).toLocaleString('zh-CN'),
@@ -135,24 +139,22 @@ function submit() {
       </header>
 
       <div class="audit-body">
-        <!-- 审核摘要：先看数，再下结论 -->
-        <template v-if="!isCosign">
-          <div v-if="summary && mode !== 'batch'" class="audit-sum">
-            <div class="sum-main"><span>经济价值合计</span><b>{{ summary.total }}</b><i>万元</i></div>
-            <div class="sum-split"><span>营收支撑 {{ summary.revenue }} 万元</span><span>降本增效 {{ summary.savings }} 万元</span></div>
-          </div>
-          <ul v-else-if="mode === 'batch'" class="audit-batch-list">
-            <li v-for="row in rows" :key="row.id"><b>{{ row.name }}</b><small>{{ row.organization }} · {{ row.reporter || '—' }}</small></li>
-          </ul>
+        <!-- 审核摘要：先看数，再下结论。四种模式（单条/批量/发起会签/完成会签）都有 -->
+        <div v-if="summary" class="audit-sum">
+          <div class="sum-main"><span>{{ summary.label }}</span><b>{{ summary.total }}</b><i>万元</i></div>
+          <div class="sum-split"><span>营收支撑 {{ summary.revenue }} 万元</span><span>降本增效 {{ summary.savings }} 万元</span></div>
+        </div>
+        <ul v-if="mode === 'batch'" class="audit-batch-list">
+          <li v-for="row in rows" :key="row.id"><b>{{ row.name }}</b><small>{{ row.organization }} · {{ row.reporter || '—' }}</small></li>
+        </ul>
 
-          <div class="seg-block">
-            <span class="audit-label">审核结果</span>
-            <div class="seg" role="group" aria-label="审核结果">
-              <button type="button" :class="{ on: result === 'pass' }" :aria-pressed="result === 'pass'" @click="result = 'pass'; confirmStep = false">审核通过</button>
-              <button type="button" :class="{ on: result === 'reject' }" :aria-pressed="result === 'reject'" @click="result = 'reject'; confirmStep = false">退回</button>
-            </div>
+        <div v-if="!isCosign" class="seg-block">
+          <span class="audit-label">审核结果</span>
+          <div class="seg" role="group" aria-label="审核结果">
+            <button type="button" :class="{ on: result === 'pass' }" :aria-pressed="result === 'pass'" @click="result = 'pass'; confirmStep = false">审核通过</button>
+            <button type="button" :class="{ on: result === 'reject' }" :aria-pressed="result === 'reject'" @click="result = 'reject'; confirmStep = false">退回</button>
           </div>
-        </template>
+        </div>
 
         <!-- 发起会签：选人 + 留言 -->
         <template v-if="mode === 'cosign'">

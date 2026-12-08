@@ -14,6 +14,8 @@ const props = defineProps<{
   code?: string
   field?: string
   cosigners: string[]
+  /** 本条项目的申报价值：会签人同样需要先看数再签字，合计口径与审核弹窗一致 */
+  amounts?: { revenue: number; savings: number } | null
 }>()
 
 const emit = defineEmits<{
@@ -36,6 +38,19 @@ const nextNode = '归档阅知'
 const nextApprover = '统筹推进组'
 
 const displayRemark = computed(() => remark.value.trim() || '会签完成，同意通过')
+
+/** 经济价值合计：营收支撑 + 降本增效，两个环节都显示，避免会签时看不到数 */
+const summary = computed(() => {
+  const a = props.amounts
+  if (!a) return null
+  const revenue = a.revenue || 0
+  const savings = a.savings || 0
+  return {
+    revenue: revenue.toLocaleString('zh-CN'),
+    savings: savings.toLocaleString('zh-CN'),
+    total: (revenue + savings).toLocaleString('zh-CN'),
+  }
+})
 
 function goConfirm() {
   error.value = ''
@@ -63,6 +78,10 @@ function submit() {
       </header>
 
       <div class="cosign-body">
+        <div v-if="summary" class="cosign-sum">
+          <div class="sum-main"><span>经济价值合计</span><b>{{ summary.total }}</b><i>万元</i></div>
+          <div class="sum-split"><span>营收支撑 {{ summary.revenue }} 万元</span><span>降本增效 {{ summary.savings }} 万元</span></div>
+        </div>
         <template v-if="step === 1">
           <label class="cosign-field">
             <span>会签意见</span>
@@ -113,6 +132,12 @@ function submit() {
 .close { border: 0; background: none; font-size: 24px; line-height: 1; color: #909399; cursor: pointer; }
 
 .cosign-body { display: grid; gap: 14px; padding: 16px 24px; overflow: auto; }
+/* 与 AuditDialog 的 .audit-sum 同款，会签人在签字前也能看到本条申报的合计 */
+.cosign-sum { display: flex; align-items: center; gap: 20px; padding: 14px 16px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 6px; background: var(--bg-card-hue-1, #f5f7fa); }
+.cosign-sum .sum-main { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text-hue-2, #606266); }
+.cosign-sum .sum-main b { font-size: 24px; line-height: 1; color: var(--text-hue-1, #303133); font-variant-numeric: tabular-nums; }
+.cosign-sum .sum-main i { font-style: normal; font-size: 12px; color: var(--text-hue-3, #909399); }
+.cosign-sum .sum-split { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-hue-2, #606266); }
 .cosign-field { position: relative; display: grid; gap: 6px; font-size: 13px; color: var(--text-hue-2, #606266); }
 .cosign-field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-1, #303133); font: inherit; font-size: 14px; line-height: 1.6; resize: vertical; }
 .cosign-field textarea:focus { border-color: var(--color-primary-hue-6, #0081ff); box-shadow: 0 0 0 2px var(--color-primary-hue-1, #e6f2ff); outline: none; }
