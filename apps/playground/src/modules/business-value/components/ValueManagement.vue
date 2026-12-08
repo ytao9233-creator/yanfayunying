@@ -329,13 +329,13 @@ const fillDrafts = reactive<Record<string, FillDraft>>({})
 const selectedFills = ref<number[]>([])
 /*
  * 筛选区的展开/收起与重置是用户单独要求保留的交互：
- * 收起态只留一排 3 项，展开后铺开全部字段；「重置」把所有筛选和状态页签恢复默认。
+ * 收起态一排放 4 项，展开后铺开全部字段；「重置」把所有筛选和状态页签恢复默认。
  */
 const filtersExpanded = ref(false)
 const hasMoreFilters = computed(() => section.value !== '价值收集')
 const visibleFilterCount = computed(() => {
   if (section.value === '价值收集') return 2
-  if (!filtersExpanded.value) return 3
+  if (!filtersExpanded.value) return 4
   return section.value === '价值填报' || section.value === '价值审核' ? 8 : 7
 })
 const showReset = computed(() => visibleFilterCount.value > 2)
@@ -1235,7 +1235,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       </div>
       <div class="filter-bar">
         <!--
-          展开/收起和重置是用户单独要求保留的交互：收起态只留一排 3 项，
+          展开/收起和重置是用户单独要求保留的交互：收起态留一排 4 项，
           展开后铺开全部字段。标签列宽仍由 refreshFilterLabelWidths() 量出并右对齐。
           隐藏字段用 v-show 而非 v-if：它们不进栅格，但仍参与标签宽度测量，
           点「更多筛选」时输入框左端不会横移。
@@ -1263,12 +1263,12 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
               <span>AI+方向</span>
               <SpecSelect v-model="direction" all-label="全部 AI+方向" :values="[...new Set(projects.map(p=>p.direction))]" />
             </label>
-          </template>
-          <template v-if="hasMoreFilters">
-            <label v-show="filtersExpanded">
+            <label>
               <span>AI+细分方向</span>
               <SpecSelect v-model="detailFilter" all-label="全部 AI+细分方向" :values="[...new Set(projects.map(p=>p.detail))]" />
             </label>
+          </template>
+          <template v-if="hasMoreFilters">
             <label v-show="filtersExpanded">
               <span>业务领域</span>
               <SpecSelect v-model="fieldFilter" all-label="全部业务领域" :values="[...new Set(projects.map(p=>p.field))]" />
@@ -1711,11 +1711,7 @@ td.col-name .col-name-text { vertical-align: 1px; }
   gap: 12px 16px;
   margin: 0;
 }
-/* 收起态只有 3 项：用 3 列让字段铺满整行，不然第 4 列空着，看起来像少了东西。
- * 选择器带上两个类，是为了压过下面容器查询里 2 列的断点——收起态不该再拆行。 */
-.filters.filter-grid.filter-grid--collapsed:not(.filter-grid--collection) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
+/* 收起态同样放 4 项，沿用上面的 4 列；窄屏由下面的容器查询逐级降列。 */
 /* 价值收集只有两个字段，给固定宽度而不是均分，免得搜索框被拉成一整行 */
 .filters.filter-grid--collection {
   grid-template-columns: minmax(0, 280px) minmax(0, 260px);
