@@ -37,15 +37,9 @@ const filter = ref(defaultSectionOf(currentRole.value) === '价值审核' ? '待
 /*
  * 原型 fillScopeTasks()：`if (S.role === 'pm' || S.role === 'auditor') return []`。
  * 三个演示角色里只有项目经理A 是「直接填报人」，统筹推进组由 AI+接口人与项目经理B 维护，
- * 价值审核人只审不填，这两者进「价值填报」都只看得到空表 + 一句视角说明。
+ * 价值审核人只审不填，这两者进「价值填报」只看得到空表（视角说明文案按用户要求去掉了）。
  */
 const hasFillTasks = computed(() => currentRole.value === 'pmA')
-/** 价值填报页头那句视角说明，文案照原型 wbDesc 逐字取 */
-const fillDesc = computed(() => {
-  if (currentRole.value === 'pm') return '统筹推进组视角：价值填报由 AI+接口人与项目经理B维护，本页不展示填报任务。'
-  if (currentRole.value === 'auditor') return '价值审核人视角：本页不展示填报任务。'
-  return '项目经理A视角：待填报任务可直接去填报，或分发给其他负责人；分发完成后在「已分发」页签查看详情。'
-})
 const keyword = ref('')
 const period = ref('全部')
 const direction = ref('全部')
@@ -1220,12 +1214,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       </div>
     </template>
     <template v-else>
-      <!--
-        价值填报的视角说明：原型把它放在页面标题下的 page-desc 里。
-        本页的「标题」就是上面那排页签，所以紧跟在页签下面画一行灰字，
-        位置和原型一致——它是页面说明，不是表格的提示条，不该跑进卡片里。
-      -->
-      <p v-if="section === '价值填报'" class="page-desc">{{ fillDesc }}</p>
       <div class="status-bar">
         <div class="status-tabs" role="group" aria-label="按状态切换">
           <button v-for="t in tabs" :key="t" :class="{ active: filter === t }" :aria-pressed="filter === t" @click="filter = t">
@@ -1626,19 +1614,6 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 .value-management{color:var(--text-hue-1,#303133);font-size:14px}.subnav{display:flex;gap:24px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);overflow:auto}.subnav button{border:0;background:none;padding:12px 2px;color:var(--text-hue-2,#606266);white-space:nowrap;cursor:pointer}.subnav button.active{color:var(--color-primary-hue-6,#0081ff);font-weight:600;box-shadow:inset 0 -2px var(--color-primary-hue-6,#0081ff)}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:var(--bg-elevated,#fff)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
 /* sticky 只吸附到内容盒底部，卡片 20px 内边距会留一条空白，用同色块补齐到卡片边缘 */
 .pager::after{content:'';position:absolute;left:0;right:0;top:100%;height:20px;background:var(--bg-hue-1,#fcfcfc)}.pager-info{margin-right:4px;color:var(--text-hue-3,#909399)}.pager button{min-width:28px;height:28px;padding:0 8px}.pager .page-active{color:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);font-weight:600}.muted{color:var(--text-hue-3,#909399)}.summary{display:flex;gap:16px;margin:20px 0}.summary div{flex:1;padding:16px;background:var(--bg-card-hue-1,#f5f7fa);border-radius:4px}.summary b{display:block;font-size:24px;color:var(--color-primary-hue-6,#0081ff);margin-top:8px}.modal-backdrop{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--bg-elevated,#fff);color:var(--text-hue-1,#303133);border-radius:8px;padding:20px 24px;box-shadow:var(--box-shadow-base,0 4px 16px #0002)}.modal header{display:flex;align-items:center;justify-content:space-between;font-size:16px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);padding-bottom:14px}.close{border:0;background:none;font-size:24px;cursor:pointer;color:#909399}.steps{padding:18px 0;color:var(--color-primary-hue-6,#0081ff);font-weight:600}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid label,.modal>label{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}.choices,.project-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.choices label,.project-options label{display:flex;flex-direction:row;align-items:center;gap:4px}.project-options{display:grid;grid-template-columns:1fr 1fr;max-height:300px;overflow:auto}textarea{height:80px;resize:vertical;padding:8px}.modal footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--divider-hue-2,#e1e4eb);margin-top:24px;padding-top:16px}@media(max-width:700px){.form-grid,.project-options{grid-template-columns:1fr}.wide{grid-column:auto}.summary{flex-wrap:wrap}.summary div{min-width:120px}}
-
-/*
- * 页签下的视角说明（原型 .page-desc：12.5px / --ink-3 / max-width 820px）。
- * 页签栏画了 1px 下边框，说明文字要跟它错开一点距离，否则会像页签的一部分；
- * 下面 .status-bar 自带 14px 上内边距，所以这里只补上边距。
- */
-.page-desc {
-  margin: 10px 0 0;
-  max-width: 820px;
-  color: var(--text-hue-3, #909399);
-  font-size: 12.5px;
-  line-height: 1.6;
-}
 
 .value-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:16px; margin:24px 0; background:var(--bg-hue-1,#fcfcfc); border:1px solid var(--divider-hue-2,#e1e4eb); border-radius:8px; }
 .summary-group { border:1px solid var(--divider-hue-2,#e1e4eb); border-top:4px solid var(--color-primary-hue-6,#0081ff); border-radius:6px; padding:16px; }
