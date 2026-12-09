@@ -1,51 +1,48 @@
 <template>
-  <div
-    class="menu-container h-full flex flex-col transition-all duration-300"
+  <nav
+    class="boe-menu theme-blue menu-container h-full flex flex-col transition-all duration-300"
     :class="{ 'is-collapsed': isCollapsed, 'is-presentation-hidden': isPresentationHidden }"
-    :style="{ width: isPresentationHidden ? '0px' : isCollapsed ? '80px' : '192px' }"
     :aria-hidden="isPresentationHidden"
+    aria-label="主导航"
+    data-boe-component="menu"
   >
-    <!-- Header with Logo -->
-    <div class="menu-header flex items-center justify-center">
-      <div class="logo cursor-pointer flex items-center justify-center w-full" @click="onClickLogo">
-        <img src="./logo.png" alt="BOE Logo" class="h-6 w-auto mx-auto" />
-      </div>
+    <div class="menu-logo menu-header">
+      <button type="button" class="logo" aria-label="返回首页" @click="onClickLogo">
+        <span class="boe-logo-mark" role="img" aria-label="BOE"></span>
+      </button>
     </div>
 
-    <!-- 可滚动的菜单区域 -->
-    <div class="menu-scroll-area flex-1 overflow-y-auto overflow-x-hidden">
-      <!-- 自定义菜单 -->
+    <div class="menu-scroll menu-scroll-area">
       <slot name="custom-header" :collapsed="isCollapsed"></slot>
       <template v-if="customMenuList.length && pluginConfig?.menu?.showCustom">
         <RenderMenu :menu-data="customMenuList" class="custom-menu">
-          <template #node="slotProps">
+          <template v-if="$slots.node" #node="slotProps">
             <slot name="node" v-bind="slotProps"></slot>
           </template>
         </RenderMenu>
       </template>
       <RenderMenu :menu-data="menuData">
-        <template #node="slotProps">
+        <template v-if="$slots.node" #node="slotProps">
           <slot name="node" v-bind="slotProps"></slot>
         </template>
       </RenderMenu>
     </div>
 
-    <!-- Footer -->
-    <div class="menu-footer">
+    <div class="menu-collapse menu-footer">
       <slot name="footer" :collapsed="isCollapsed"></slot>
 
-      <!-- 折叠按钮 - 右侧对齐 -->
       <button
         type="button"
         class="toggle-button flex items-center justify-center cursor-pointer opacity-80 hover:opacity-100 transition-opacity"
         :aria-label="isCollapsed ? '展开导航' : '收起导航'"
         :title="isCollapsed ? '展开导航' : '收起导航'"
+        :aria-expanded="String(!isCollapsed)"
         @click="toggleMenu"
       >
-        <img :src="menuToggleIcon" alt="" width="24" height="24" />
+        <span class="side-nav-collapse-icon" aria-hidden="true"></span>
       </button>
     </div>
-  </div>
+  </nav>
 </template>
 
 <script setup lang="ts">
@@ -53,7 +50,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from '@boe/plugin-router'
 import { useStore } from '@boe/plugin-model'
 import RenderMenu from './RenderMenu.vue'
-import menuToggleIcon from './menu-toggle.svg'
 
 import { pluginConfig } from '../../config'
 
@@ -135,9 +131,16 @@ const menuData = computed(() => {
 
 const toggleMenu = () => {
   store.toggleMenu()
+  try { localStorage.setItem('boe-side-menu-collapsed', String(store.state.isMenuCollapsed)) } catch {}
 }
 
-onMounted(() => window.addEventListener('boe:presentation-mode', onPresentationModeChange))
+onMounted(() => {
+  try {
+    const saved = localStorage.getItem('boe-side-menu-collapsed')
+    if (saved !== null && (saved === 'true') !== store.state.isMenuCollapsed) store.toggleMenu()
+  } catch {}
+  window.addEventListener('boe:presentation-mode', onPresentationModeChange)
+})
 onBeforeUnmount(() => window.removeEventListener('boe:presentation-mode', onPresentationModeChange))
 
 const onClickLogo = () => {

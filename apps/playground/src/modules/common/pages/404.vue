@@ -4,7 +4,7 @@ import { useRouter } from 'boe'
 const router = useRouter()
 
 const goHome = () => {
-  router.push('/dashboard')
+  router.push('/technical-management/technical-list')
 }
 </script>
 

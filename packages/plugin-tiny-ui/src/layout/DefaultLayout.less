@@ -1,78 +1,13 @@
-.fade-transform-enter-active,
-.fade-transform-leave-active {
-  transition: all 0.3s;
-}
-
-.fade-transform-enter-from {
-  opacity: 0;
-  transform: translateX(-30px);
-}
-
-.fade-transform-leave-to {
-  opacity: 0;
-  transform: translateX(30px);
-}
-
-/* ============================================ */
-/* 布局背景变量默认值 - 可在 app 的 style 中注入覆盖 */
-/* 例如：:root { --boe-layout-app-bg: #fff; } */
-/* ============================================ */
-:root {
-  --boe-layout-app-bg: #f5f6f7;
-  --boe-layout-app-bg-dark: var(--bg-hue-1);
-  --boe-layout-bg-image: url('./components/bg-FP.png');
-  --boe-layout-bg-image-dark: url('./components/bg-FP-dark.png');
-  --boe-layout-content-wrapper-bg: transparent;
-  --boe-layout-page-bg: rgba(255, 255, 255, 0.65);
-}
-
-/* 布局容器样式 */
-.app-wrapper {
-  background-color: var(--boe-layout-app-bg);
-}
-
-:root[theme-mode='dark'] .app-wrapper {
-  background-color: var(--boe-layout-app-bg-dark);
-}
-
-.right-container {
-  position: relative;
-  min-height: 100vh;
-}
-
-.right-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: var(--boe-layout-bg-image);
-  background-size: cover;
-  background-position: right top;
-  background-repeat: no-repeat;
-  z-index: 0;
-  pointer-events: none;
-}
-
-:root[theme-mode='dark'] .right-container::before {
-  background-image: var(--boe-layout-bg-image-dark);
-}
-
-.right-container > * {
-  position: relative;
-  z-index: 1;
-}
-
-.content-wrapper {
-  background-color: var(--boe-layout-content-wrapper-bg);
-  max-height: calc(100vh - 40px);
-}
-
-.page-view {
-  background-color: var(--boe-layout-page-bg);
-}
-
+.fade-transform-enter-active, .fade-transform-leave-active { transition: opacity .15s; }
+.fade-transform-enter-from, .fade-transform-leave-to { opacity: 0; }
+.boe-app-layout { display: flex; width: 100%; height: 100vh; height: 100dvh; min-width: 0; overflow: hidden; background: url('./components/boe-assets/page-deco-light.png') right top / 1388px 873px no-repeat, #f5f7fa; }
+:root[theme-mode='dark'] .boe-app-layout { background: url('./components/boe-assets/page-deco-dark.png') right top / 1920px 1080px no-repeat, #1a253b; }
+.boe-app-layout .tpl-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: transparent; }
+.boe-app-layout .tpl-content { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px; background: transparent; box-sizing: border-box; overflow: hidden; }
+.boe-app-layout .tpl-content.is-presentation-mode { padding: 0; }
+.boe-page-view { flex: 1; min-width: 0; min-height: 0; height: 100%; }
+.boe-content-surface { background: linear-gradient(180deg, rgba(248,249,255,.851) 0%, rgba(247,248,251,1) 100%); border: 1px solid rgba(255,255,255,.851); border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,.059); }
+:root[theme-mode='dark'] .boe-content-surface { background: linear-gradient(180deg, rgba(33,41,56,.851) 0%, rgba(33,41,56,1) 100%); border-color: rgba(49,49,49,.851); }
 /* ============================================ */
 /* 自定义按钮样式 - 导入、下载、新增、编辑、上传、删除、保存按钮 */
 /* ============================================ */

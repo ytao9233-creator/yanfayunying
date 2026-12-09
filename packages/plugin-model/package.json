@@ -62,6 +62,7 @@
   "devDependencies": {
     "@boe/build-utils": "workspace:*",
     "@boe/cli": "workspace:*",
+    "@boe/tsconfig": "workspace:*",
     "tsup": "catalog:",
     "typescript": "catalog:"
   }

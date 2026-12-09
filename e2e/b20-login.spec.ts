@@ -81,7 +81,7 @@ test.describe('B20 应用端到端测试', () => {
     // 等待导航完成或登录成功
     try {
       // 等待跳转到主页面或仪表板
-      await page.waitForURL('**/dashboard**', { timeout: 15000 })
+      await page.waitForURL('**/technical-management/technical-list**', { timeout: 15000 })
     } catch {
       // 如果没有跳转，检查是否有错误提示
       const errorMsg = await page
@@ -143,14 +143,14 @@ test.describe('B20 应用端到端测试', () => {
     await page.locator('input[type="password"]').fill('H@ppy8888')
     await page.locator('.a-login-submit-btn').click()
 
-    // 等待跳转到dashboard
-    await page.waitForURL('**/dashboard**', { timeout: 15000 })
+    // 等待跳转到默认业务页面
+    await page.waitForURL('**/technical-management/technical-list**', { timeout: 15000 })
 
     // 等待页面加载完成
     await page.waitForTimeout(3000)
 
     // 截图保存主界面
-    await page.screenshot({ path: 'test-results/main-dashboard.png', fullPage: true })
+    await page.screenshot({ path: 'test-results/main-page.png', fullPage: true })
 
     // 打印控制台错误
     if (errors.length > 0) {

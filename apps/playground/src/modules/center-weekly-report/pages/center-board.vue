@@ -193,7 +193,7 @@ const endResize = () => {
 <style scoped>
 .center-board {
   min-height: 100%;
-  padding: 16px;
+  padding: 0;
   background: transparent;
   color: #303133;
   font-size: 14px;

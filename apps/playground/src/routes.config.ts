@@ -3,6 +3,6 @@
 export const layoutRoutes = [
   {
     path: '/',
-    redirect: '/production-data/sales-substrate',
+    redirect: '/technical-management/technical-list',
   },
 ]

@@ -1030,7 +1030,7 @@ onBeforeUnmount(() => {
       '--planning-presentation-scale': presentationScale,
     }"
   >
-    <div class="task-bar-card card-container" :class="{ 'is-editing': isEditing }">
+    <div class="task-bar-card card-container boe-content-surface boe-content-surface--filter" :class="{ 'is-editing': isEditing }">
       <div class="task-bar">
         <strong class="task-bar-title" :title="barTitle">{{ barTitle }}</strong>
         <span class="task-bar-counter">
@@ -1113,7 +1113,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="page-content planning-body card-container">
+    <div class="page-content planning-body card-container boe-content-surface boe-content-surface--content">
       <div v-if="!isEditing && !taskNames.length" class="management-empty">当前中心暂无显示页面，请进入编辑模式调整页面设置。</div>
       <section v-else-if="isManagementTask" class="management-panel" aria-labelledby="management-title">
         <header class="management-head">
@@ -2094,7 +2094,7 @@ onBeforeUnmount(() => {
 .performance-planning-page:not(.is-presentation-mode) {
   display: block;
   box-sizing: border-box;
-  padding: 16px;
+  padding: 0;
   overflow: auto;
 }
 

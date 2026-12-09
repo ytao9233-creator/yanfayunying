@@ -2,15 +2,20 @@
   <!-- 外层固定容器 - 固定高度，防止滚动条影响布局 -->
   <div v-if="store.state.tabs.length > 0" class="tabs-container">
     <!-- 内层滚动容器 -->
-    <div class="tabs-bar-wrapper">
+    <div class="tabs-bar-wrapper" role="tablist" aria-label="打开的页面">
       <div
         v-for="tab in store.state.tabs"
         :key="tab.path"
         :class="['tab-item', { 'tab-item-active': activeTabName === tab.path }]"
+        role="tab"
+        tabindex="0"
+        :aria-selected="activeTabName === tab.path"
         @click="onClickTab(tab)"
+        @keydown.enter.prevent="onClickTab(tab)"
+        @keydown.space.prevent="onClickTab(tab)"
       >
         <span class="tab-label">{{ tab.label }}</span>
-        <button class="tab-close" @click.stop="onCloseTab(tab.path)">
+        <button type="button" class="tab-close" :aria-label="`关闭${tab.label}`" @click.stop="onCloseTab(tab.path)">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"

@@ -19,8 +19,8 @@ const guideSteps = [
 
 <template>
   <div class="page-container">
-    <div class="blank-action-bar card-container"><slot name="actions" /></div>
-    <div class="page-content card-container blank-content-card">
+    <div class="blank-action-bar card-container boe-content-surface boe-content-surface--filter"><slot name="actions" /></div>
+    <div class="page-content card-container boe-content-surface boe-content-surface--content blank-content-card">
       <slot />
       <div v-if="showGuide" class="blank-content-layout">
         <nav class="step-guide" aria-label="目标规划步骤">
@@ -45,10 +45,6 @@ const guideSteps = [
 </template>
 
 <style scoped>
-.page-container {
-  padding-top: 24px;
-}
-
 .blank-action-bar {
   flex: 0 0 auto;
   min-height: 60px;

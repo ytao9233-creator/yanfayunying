@@ -1,6 +1,5 @@
 import { reactive, watch } from 'vue'
 import { authRequestClient } from '@boe/plugin-request'
-import { getModel } from '@boe/plugin-model'
 import routes from '../.boe/routes'
 import { canSeePersonnel, currentRole } from '../modules/business-value/role-view'
 
@@ -26,11 +25,15 @@ interface IMenuNode {
  */
 const HIDDEN_ROUTES = new Set(['/', '/login', '/center-board'])
 
-/** 隐藏的一级菜单分组 path */
-const HIDDEN_GROUPS = new Set(['/task-list'])
-
 /** 隐藏的二级菜单路由 path */
-const HIDDEN_CHILD_ROUTES = new Set(['/setting/opTracker'])
+const HIDDEN_CHILD_ROUTES = new Set([
+  '/setting/opTracker',
+  '/project-management/project-detail/:id',
+  '/technical-management/project-view/:id',
+  '/technical-management/technical-detail/:id',
+  '/technical-management/board/:id',
+  '/technical-management/weekly/:id',
+])
 
 const TOP_LEVEL_LABELS: Record<string, string> = {
   'performance-planning': '业绩目标规划',
@@ -38,6 +41,8 @@ const TOP_LEVEL_LABELS: Record<string, string> = {
   'center-weekly-report-2': '中心周报 2',
   'business-value': '业务价值',
   'production-data': '生产数据',
+  'project-management': '项目管理',
+  'technical-management': '技术管理',
   'performance-compensation': '业绩补偿',
   'data-warehouse': '数据仓库',
   setting: '系统设置',
@@ -57,10 +62,10 @@ const GROUP_ORDER: string[] = [
   '/center-weekly-report-2',
   '/business-value',
   '/production-data',
+  '/project-management',
+  '/technical-management',
   '/performance-compensation',
   '/data-warehouse',
-  '/task-list',
-  '/dashboard',
   '/setting',
 ]
 
@@ -81,6 +86,8 @@ const CHILD_ORDER: Record<string, string[]> = {
     '/production-data/capacity-utilization',
     '/production-data/inventory-turnover',
   ],
+  '/project-management': ['/project-management/project-list'],
+  '/technical-management': ['/technical-management/technical-list'],
   '/data-warehouse': ['/data-warehouse/m0-p0-edit', '/data-warehouse/substrate-generate'],
   '/performance-compensation': ['/performance-compensation/plan'],
 }
@@ -109,18 +116,12 @@ function sortMenuTree(nodes: IMenuNode[], order = GROUP_ORDER): IMenuNode[] {
 
 /** 菜单编码映射：path → code，用于权限配置 */
 const MENU_CODES: Record<string, string> = {
-  '/production-data': '10',
-  '/production-data/capacity-utilization': '1001',
-  '/production-data/yoy-analysis': '1002',
-  '/production-data/qoq-analysis': '1003',
-  '/production-data/income-substrate': '1004',
-  '/production-data/sales-substrate': '1005',
-  '/production-data/action-plan': '1006',
-  '/production-data/target-gap': '1007',
-  '/production-data/inventory-turnover': '1008',
+  '/project-management': '10',
+  '/project-management/project-list': '1001',
+  '/technical-management': '20',
+  '/technical-management/technical-list': '2001',
   '/performance-compensation': '40',
   '/performance-compensation/plan': '4001',
-  '/task-list': '20',
   '/data-warehouse': '30',
   '/data-warehouse/m0-p0-edit': '3001',
   '/data-warehouse/substrate-generate': '3002',
@@ -242,28 +243,23 @@ function applyTemplateLabels(nodes: IMenuNode[], depth = 0): IMenuNode[] {
   }))
 }
 
-/**
- * 过滤隐藏的一级菜单和二级菜单路由（后端返回与前端生成的均生效）。
- */
-function filterHiddenGroups(nodes: IMenuNode[]): IMenuNode[] {
-  return nodes
-    .filter((node) => !node.path || !HIDDEN_GROUPS.has(node.path))
-    .map((node) => {
-      if (node.children && node.children.length) {
-        return {
-          ...node,
-          children: node.children.filter(
-            (child) => !child.path || !HIDDEN_CHILD_ROUTES.has(child.path)
-          ),
-        }
-      }
-      return node
-    })
+function filterHiddenChildren(nodes: IMenuNode[]): IMenuNode[] {
+  return nodes.map((node) => {
+    if (!node.children?.length) return node
+    return {
+      ...node,
+      children: node.children
+        .filter((child) => !child.path || !HIDDEN_CHILD_ROUTES.has(child.path))
+        .map((child) =>
+          child.children ? { ...child, children: filterHiddenChildren(child.children) } : child
+        ),
+    }
+  })
 }
 
 function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
-  return filterHiddenGroups(
-    sortMenuTree(applyTemplateLabels(flattenSingleChildGroups(nodes)))
+  return sortMenuTree(
+    applyTemplateLabels(flattenSingleChildGroups(filterHiddenChildren(nodes)))
   )
 }
 
