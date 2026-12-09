@@ -184,16 +184,23 @@ function openPickerOnBlank(event: MouseEvent) {
           </div>
         </template>
 
-        <!-- 自定义节点 -->
+        <!-- 自定义节点：名称和它的增删移按钮同一格，审批人列才能和固定节点等宽 -->
         <template v-else>
-          <input
-            class="ap-name-input"
-            :value="row.node.name"
-            :disabled="!editing"
-            placeholder="填写节点名称（如：财务 BP 复核）"
-            :aria-label="`第 ${row.seq} 个节点名称`"
-            @input="emit('rename-node', row.node.id, ($event.target as HTMLInputElement).value)"
-          />
+          <div class="ap-name-cell">
+            <input
+              class="ap-name-input"
+              :value="row.node.name"
+              :disabled="!editing"
+              placeholder="填写节点名称"
+              :aria-label="`第 ${row.seq} 个节点名称`"
+              @input="emit('rename-node', row.node.id, ($event.target as HTMLInputElement).value)"
+            />
+            <div v-if="editing" class="ap-node-ops">
+              <button type="button" :disabled="!canMove(row.node, -1)" aria-label="上移" @click="emit('move-node', row.node.id, -1)">↑</button>
+              <button type="button" :disabled="!canMove(row.node, 1)" aria-label="下移" @click="emit('move-node', row.node.id, 1)">↓</button>
+              <button type="button" aria-label="删除节点" @click="emit('remove-node', row.node.id)">×</button>
+            </div>
+          </div>
           <div class="ap-person-editor" @click="openPickerOnBlank">
             <span v-for="name in row.node.persons" :key="name" class="ap-person-tag">
               {{ name }}
@@ -211,11 +218,6 @@ function openPickerOnBlank(event: MouseEvent) {
             />
             <span v-else-if="!row.node.persons.length" class="ap-empty">—</span>
           </div>
-          <div v-if="editing" class="ap-node-ops">
-            <button type="button" :disabled="!canMove(row.node, -1)" aria-label="上移" @click="emit('move-node', row.node.id, -1)">↑</button>
-            <button type="button" :disabled="!canMove(row.node, 1)" aria-label="下移" @click="emit('move-node', row.node.id, 1)">↓</button>
-            <button type="button" aria-label="删除节点" @click="emit('remove-node', row.node.id)">×</button>
-          </div>
         </template>
       </div>
     </div>
@@ -230,7 +232,13 @@ function openPickerOnBlank(event: MouseEvent) {
 </template>
 
 <style scoped>
-.ap-cfg { display: grid; gap: 12px; min-width: 0; }
+.ap-cfg {
+  --ap-node-col: minmax(150px, 0.85fr);
+  --ap-person-col: minmax(0, 1.15fr);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
 
 /* 多组织切换 */
 .ap-org-switch { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); }
@@ -244,18 +252,19 @@ function openPickerOnBlank(event: MouseEvent) {
 /* 节点列表 */
 .ap-list { display: grid; gap: 8px; min-width: 0; }
 /*
- * 第三列（审批人）给固定比例而不是 auto：auto 会让这一列按内容撑开，
- * 审批人一多就把左侧节点名挤成一条，也压不住添加框的宽度。比例列 + 内部 flex-wrap 才能稳定换行。
+ * 节点名 / 审批人两列的比例只在这里定义一次。
+ * 单行节点是「序号 + 名称 + 审批人」，部门负责人/PMO 这种合并节点是「名称 + 审批人」两列，
+ * 两套列宽公式只要有一点差别，选人框的左右边缘就对不上（之前 1fr/1.4fr vs 0.85fr/1.15fr 差 6px）。
+ * 合并行的两列可用宽度与单行相同，所以共用变量就能完全对齐。
  */
-.ap-row { display: grid; grid-template-columns: 28px minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); }
+.ap-row { display: grid; grid-template-columns: 28px var(--ap-node-col) var(--ap-person-col); align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); }
 .ap-row.is-group { grid-template-columns: 28px minmax(0, 1fr); align-items: start; }
-.ap-row.is-custom { grid-template-columns: 28px minmax(150px, 1fr) minmax(0, 1.3fr) auto; }
 .ap-idx { width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary-hue-1, #e6f2ff); color: var(--color-primary-hue-6, #0081ff); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
 .ap-main { min-width: 0; }
 .ap-name { font-size: 13px; font-weight: 600; color: var(--text-hue-1, #303133); }
 .ap-sub { font-size: 12px; color: var(--text-hue-3, #909399); }
 .ap-sub-list { display: grid; gap: 10px; }
-.ap-sub-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 1.4fr); align-items: center; gap: 10px; }
+.ap-sub-row { display: grid; grid-template-columns: var(--ap-node-col) var(--ap-person-col); align-items: center; gap: 10px; }
 .ap-sub-name { min-width: 0; }
 
 /*
@@ -319,11 +328,12 @@ function openPickerOnBlank(event: MouseEvent) {
 .ap-person-fixed { display: flex; gap: 6px; justify-content: flex-end; }
 .ap-fixed-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; background: var(--bg-card-hue-2, #eef1f6); color: var(--text-hue-2, #606266); font-size: 12px; }
 
-/* 自定义节点：名称输入 + 顺序操作 */
-.ap-name-input { width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-1, #303133); font: inherit; font-size: 13px; }
+/* 自定义节点：名称输入 + 顺序操作同一格（操作不单独占列，审批人列才能和固定节点等宽） */
+.ap-name-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ap-name-input { flex: 1 1 auto; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--input-border-hue-1, #d7dae0); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-1, #303133); font: inherit; font-size: 13px; }
 .ap-name-input:focus { border-color: var(--color-primary-hue-6, #0081ff); box-shadow: 0 0 0 2px var(--color-primary-hue-1, #e6f2ff); outline: none; }
-.ap-node-ops { display: flex; gap: 4px; }
-.ap-node-ops button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font: inherit; font-size: 12px; line-height: 1; cursor: pointer; }
+.ap-node-ops { display: flex; flex: none; gap: 3px; }
+.ap-node-ops button { width: 22px; height: 22px; padding: 0; border: 1px solid var(--divider-hue-2, #e1e4eb); border-radius: 4px; background: var(--input-bg-hue-1, #fff); color: var(--text-hue-2, #606266); font: inherit; font-size: 11px; line-height: 1; cursor: pointer; }
 .ap-node-ops button:hover:not(:disabled) { border-color: var(--color-primary-hue-6, #0081ff); color: var(--color-primary-hue-6, #0081ff); }
 .ap-node-ops button:disabled { color: var(--text-hue-4, #c0c4cc); cursor: not-allowed; }
 
@@ -335,9 +345,11 @@ function openPickerOnBlank(event: MouseEvent) {
 .ap-modal-tip { margin: 0; padding: 8px 12px; border-radius: 4px; background: var(--bg-card-hue-1, #f5f7fa); color: var(--text-hue-2, #606266); font-size: 12px; }
 
 @media (max-width: 720px) {
-  .ap-row.is-custom { grid-template-columns: 28px minmax(0, 1fr); }
+  /* 窄屏下节点名和审批人上下排：审批人框落回第二列，不会掉到序号那一列里 */
+  .ap-row:not(.is-group) { grid-template-columns: 28px minmax(0, 1fr); }
+  .ap-row:not(.is-group) .ap-person-editor,
+  .ap-row:not(.is-group) .ap-person-fixed { grid-column: 2; }
   .ap-sub-row { grid-template-columns: minmax(0, 1fr); }
-  /* 窄屏下节点名和输入框上下排，输入框给整行 */
   .ap-person-add { flex: 1 1 100%; }
 }
 </style>
