@@ -152,6 +152,11 @@ const calcMonth = ref(1)
 type CalcTarget = { kind: 'revenue' } | { kind: 'cost'; key: CostKey; label: string }
 const calcTarget = ref<CalcTarget>({ kind: 'revenue' })
 const calcDimension = computed(() => (calcTarget.value.kind === 'cost' ? calcTarget.value.label : '营收支撑'))
+/** 计算弹窗的维度键：营收走明细表，降本按原型维度键（「其他」对应原型的 oerev） */
+const calcDimKey = computed(() => {
+  if (calcTarget.value.kind === 'revenue') return 'revenue'
+  return calcTarget.value.key === 'other' ? 'oerev' : calcTarget.value.key
+})
 
 function openCalc(kind: 'revenue' | 'cost', monthIndex: number, key?: CostKey, label?: string) {
   calcTarget.value = kind === 'revenue' ? { kind: 'revenue' } : { kind: 'cost', key: key as CostKey, label: label || '降本增效' }
@@ -938,6 +943,7 @@ const peoplePool = computed(() => {
 
     <ValueCalcDialog
       :open="calcOpen"
+      :dim-key="calcDimKey"
       :dimension="calcDimension"
       :year="String(currentYear)"
       :month="calcMonth"
