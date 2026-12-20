@@ -25,9 +25,11 @@ interface IMenuNode {
  */
 const HIDDEN_ROUTES = new Set(['/', '/login', '/center-board'])
 
+/** 已下线的历史业务菜单组 */
+const HIDDEN_GROUPS = new Set(['/performance-compensation', '/data-warehouse', '/setting'])
+
 /** 隐藏的二级菜单路由 path */
 const HIDDEN_CHILD_ROUTES = new Set([
-  '/setting/opTracker',
   '/project-management/project-detail/:id',
   '/technical-management/project-view/:id',
   '/technical-management/technical-detail/:id',
@@ -43,9 +45,6 @@ const TOP_LEVEL_LABELS: Record<string, string> = {
   'production-data': '生产数据',
   'project-management': '项目管理',
   'technical-management': '技术管理',
-  'performance-compensation': '业绩补偿',
-  'data-warehouse': '数据仓库',
-  setting: '系统设置',
 }
 
 const getTopLevelLabel = (path?: string) => {
@@ -64,9 +63,6 @@ const GROUP_ORDER: string[] = [
   '/production-data',
   '/project-management',
   '/technical-management',
-  '/performance-compensation',
-  '/data-warehouse',
-  '/setting',
 ]
 
 /** 二级菜单顺序按业务流程固定，不依赖路由文件扫描顺序或后端返回顺序。 */
@@ -88,8 +84,6 @@ const CHILD_ORDER: Record<string, string[]> = {
   ],
   '/project-management': ['/project-management/project-list'],
   '/technical-management': ['/technical-management/technical-list'],
-  '/data-warehouse': ['/data-warehouse/m0-p0-edit', '/data-warehouse/substrate-generate'],
-  '/performance-compensation': ['/performance-compensation/plan'],
 }
 
 function sortNodesByOrder(nodes: IMenuNode[], order: string[]): IMenuNode[] {
@@ -120,11 +114,6 @@ const MENU_CODES: Record<string, string> = {
   '/project-management/project-list': '1001',
   '/technical-management': '20',
   '/technical-management/technical-list': '2001',
-  '/performance-compensation': '40',
-  '/performance-compensation/plan': '4001',
-  '/data-warehouse': '30',
-  '/data-warehouse/m0-p0-edit': '3001',
-  '/data-warehouse/substrate-generate': '3002',
 }
 
 function buildMenuFromRoutes(): IMenuNode[] {
@@ -257,9 +246,19 @@ function filterHiddenChildren(nodes: IMenuNode[]): IMenuNode[] {
   })
 }
 
+function filterHiddenGroups(nodes: IMenuNode[]): IMenuNode[] {
+  return nodes
+    .filter((node) => !HIDDEN_GROUPS.has(node.path || ''))
+    .map((node) =>
+      node.children ? { ...node, children: filterHiddenGroups(node.children) } : node
+    )
+}
+
 function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
   return sortMenuTree(
-    applyTemplateLabels(flattenSingleChildGroups(filterHiddenChildren(nodes)))
+    applyTemplateLabels(
+      flattenSingleChildGroups(filterHiddenChildren(filterHiddenGroups(nodes)))
+    )
   )
 }
 

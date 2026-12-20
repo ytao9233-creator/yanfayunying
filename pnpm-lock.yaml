@@ -317,9 +317,6 @@ importers:
       '@boe/plugin-tiny-ui':
         specifier: workspace:*
         version: link:../../packages/plugin-tiny-ui
-      '@boe/plugin-track':
-        specifier: workspace:*
-        version: link:../../packages/plugin-track
       '@boe/preset-buildin':
         specifier: workspace:*
         version: link:../../packages/preset-buildin

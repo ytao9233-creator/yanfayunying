@@ -24,7 +24,6 @@ export default () => ({
     '@boe/plugin-access/plugin',
     '@boe/plugin-enums/plugin',
     '@boe/plugin-icon/plugin',
-    '@boe/plugin-track/plugin',
     '@boe/plugin-tiny-ui/plugin',
   ],
 })

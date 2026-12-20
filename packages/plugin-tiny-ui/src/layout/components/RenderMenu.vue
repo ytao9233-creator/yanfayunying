@@ -44,8 +44,6 @@
                 'mr-4',
                 'align-middle',
                 { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
-                { 'menu-root-icon--config': getRootMenuIcon(data) === ConfigIcon },
-                { 'menu-root-icon--garage': getRootMenuIcon(data) === GarageIcon },
                 { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
               ]"
               aria-hidden="true"
@@ -110,8 +108,6 @@
               'mr-4',
               'align-middle',
               { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
-              { 'menu-root-icon--config': getRootMenuIcon(data) === ConfigIcon },
-              { 'menu-root-icon--garage': getRootMenuIcon(data) === GarageIcon },
               { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
             ]"
             aria-hidden="true"
@@ -154,8 +150,6 @@ import {
   DropdownItem as TinyDropdownItem,
 } from '@opentiny/vue'
 import ChartLineIcon from './icons/ChartLineIcon.vue'
-import ConfigIcon from './icons/ConfigIcon.vue'
-import GarageIcon from './icons/GarageIcon.vue'
 import PivotTableIcon from './icons/PivotTableIcon.vue'
 import businessValueActiveIcon from './icons/business-value-active.svg'
 import businessValueInactiveIcon from './icons/business-value-inactive.svg'
@@ -180,12 +174,10 @@ const ROOT_MENU_ICONS: Record<string, any> = {
   '/performance-planning': ChartLineIcon,
   '/center-weekly-report': IconRichTextTaskList(),
   '/center-weekly-report-2': IconRichTextTaskList(),
-  '/production-data': PivotTableIcon,
-  '/performance-compensation': ChartLineIcon,
-  '/data-warehouse': GarageIcon,
   '/task-list': IconRichTextTaskList(),
   '/dashboard': IconStatistics(),
-  '/setting': ConfigIcon,
+  '/project-management': IconRichTextTaskList(),
+  '/technical-management': PivotTableIcon,
 }
 
 /**

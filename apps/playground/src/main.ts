@@ -87,7 +87,7 @@ export default defineRuntimeConfig({
   access: {
     roles: {
       admin: ['*'],
-      user: ['10', '1001', '1002', '1003', '1004', '1005', '1006', '1007', '20'],
+      user: ['10', '1001', '20', '2001'],
     },
   },
 })

@@ -7,7 +7,4 @@ export default {
       ['1', 'Enabled'],
     ],
   },
-  track: {
-    baseUrl: '/trackerApi',
-  },
 }

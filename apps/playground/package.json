@@ -20,7 +20,6 @@
     "@boe/plugin-router": "workspace:*",
     "@boe/plugin-theme": "workspace:*",
     "@boe/plugin-tiny-ui": "workspace:*",
-    "@boe/plugin-track": "workspace:*",
     "@boe/runtime": "workspace:*",
     "@formily/core": "catalog:",
     "@formily/reactive": "catalog:",
