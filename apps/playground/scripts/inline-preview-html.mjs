@@ -6,10 +6,11 @@ const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(appDir, 'dist')
 const htmlPath = path.join(distDir, 'index.html')
 let html = await fs.readFile(htmlPath, 'utf8')
+html = html.replace(/<html[^>]*>/i, '<html lang="zh-CN" theme-mode="light">').replace('<head>', '<head><script>try { localStorage.setItem("theme-mode", "light") } catch {}</script>')
 const previewRoute = process.env.PREVIEW_ROUTE
 if (previewRoute) {
   const previewHash = `#${previewRoute.startsWith('/') ? previewRoute : `/${previewRoute}`}`
-  html = html.replace('<head>', `<head><script>if (location.hash !== ${JSON.stringify(previewHash)}) location.replace(${JSON.stringify(previewHash)});</script>`)
+  html = html.replace('<head>', `<head><script>if (!location.hash) location.replace(${JSON.stringify(previewHash)});</script>`)
 }
 
 const readBuiltFile = async (assetUrl) => {

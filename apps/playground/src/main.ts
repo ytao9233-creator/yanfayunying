@@ -1,3 +1,4 @@
+import './styles/typography.css'
 import { defineRuntimeConfig } from 'boe'
 import { runtime } from '@boe/runtime'
 import { requestClient, authRequestClient } from '@boe/plugin-request'
