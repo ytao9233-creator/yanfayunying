@@ -1,3 +1,5 @@
+import technicalManagementActiveIcon from '../../assets/icons/technical-management-active.svg?raw'
+import technicalManagementIcon from '../../assets/icons/technical-management.svg?raw'
 import { reactive, watch } from 'vue'
 import { authRequestClient } from '@boe/plugin-request'
 import routes from '../.boe/routes'
@@ -227,6 +229,7 @@ function flattenSingleChildGroups(nodes: IMenuNode[]): IMenuNode[] {
 function applyTemplateLabels(nodes: IMenuNode[], depth = 0): IMenuNode[] {
   return nodes.map((node) => ({
     ...node,
+    ...(depth === 0 && node.path === '/technical-management' ? { svgIcon: technicalManagementIcon } : {}),
     name: depth === 0 ? getTopLevelLabel(node.path) : node.name || getRouteLabel(node.path),
     ...(node.children?.length ? { children: applyTemplateLabels(node.children, depth + 1) } : {}),
   }))
@@ -295,6 +298,19 @@ export default function menu() {
     menuList: [] as IMenuNode[],
     maxTabs: 5,
   })
+
+  watch(
+    () => [state.currentTabPath, state.menuList] as const,
+    ([path, items]) => {
+      const node = items.find((item) => item.path === '/technical-management')
+      if (node) {
+        Object.assign(node, {
+          svgIcon: path.startsWith('/technical-management/') ? technicalManagementActiveIcon : technicalManagementIcon,
+        })
+      }
+    },
+    { immediate: true }
+  )
 
   const toggleMenu = () => {
     state.isMenuCollapsed = !state.isMenuCollapsed

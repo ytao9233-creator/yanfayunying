@@ -44,7 +44,6 @@
                 'mr-4',
                 'align-middle',
                 { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
-                { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
               ]"
               aria-hidden="true"
             />
@@ -108,7 +107,6 @@
               'mr-4',
               'align-middle',
               { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
-              { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
             ]"
             aria-hidden="true"
           />
@@ -150,7 +148,6 @@ import {
   DropdownItem as TinyDropdownItem,
 } from '@opentiny/vue'
 import ChartLineIcon from './icons/ChartLineIcon.vue'
-import PivotTableIcon from './icons/PivotTableIcon.vue'
 import businessValueActiveIcon from './icons/business-value-active.svg'
 import businessValueInactiveIcon from './icons/business-value-inactive.svg'
 import { IconRichTextTaskList, IconStatistics } from '@opentiny/vue-icon'
@@ -177,7 +174,6 @@ const ROOT_MENU_ICONS: Record<string, any> = {
   '/task-list': IconRichTextTaskList(),
   '/dashboard': IconStatistics(),
   '/project-management': IconRichTextTaskList(),
-  '/technical-management': PivotTableIcon,
 }
 
 /**
