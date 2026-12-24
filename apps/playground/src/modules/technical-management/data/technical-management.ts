@@ -65,7 +65,7 @@ const projectsSeed: Project[] = [
   {
     id: 'PRJ-2026-014',
     code: 'A0703260827008',
-    name: 'B16-Array 缺陷检测项目',
+    name: 'ADM-06 CaV MDR缺陷智能检测',
     direction: 'AI+制造',
     subDirection: 'OLED 制造',
     businessDomain: '生产制造',

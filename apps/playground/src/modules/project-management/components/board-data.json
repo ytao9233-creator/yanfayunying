@@ -2,7 +2,7 @@
   "projects": {
     "PRJ-2026-014": {
       "title": "ADM-06 CaV MDR缺陷智能检测",
-      "name": "B16-Array 缺陷检测项目"
+      "name": "ADM-06 CaV MDR缺陷智能检测"
     },
     "PRJ-2026-011": {
       "title": "ADM-02 边缘检测与端侧推理",

@@ -88,3 +88,10 @@ export function boardSnapshot(projectId: string, technologies: CoreTechnology[])
       .map((x) => x.technology),
   }
 }
+
+export function boardTechnicalProfiles(projectId: string) {
+  const prefix = `${projectId}|`
+  return Object.entries(source.profiles)
+    .filter(([key]) => key.startsWith(prefix))
+    .map(([key, profile]) => ({ name: key.slice(prefix.length), ...profile }))
+}
