@@ -1,0 +1,821 @@
+{
+  "projects": {
+    "PRJ-2026-014": {
+      "title": "ADM-06 CaV MDR缺陷智能检测",
+      "name": "ADM-06 CaV MDR缺陷智能检测"
+    },
+    "PRJ-2026-011": {
+      "title": "ADM-02 边缘检测与端侧推理",
+      "name": "B5-Cell 边缘检测项目"
+    },
+    "PRJ-2026-008": {
+      "title": "ADM-03 工艺问答知识库",
+      "name": "工艺问答知识库项目"
+    },
+    "PRJ-2025-032": {
+      "title": "ADM-01 AOI 视觉检测升级",
+      "name": "AOI 视觉检测升级项目"
+    },
+    "PRJ-2025-027": {
+      "title": "ADM-05 面板缺陷归因分析",
+      "name": "面板缺陷归因分析"
+    }
+  },
+  "decision": "“复杂工况过程数据集”有风险，需协调外包人员",
+  "layout": {
+    "indicator": [
+      "ind-1",
+      "ind-2",
+      "ind-3"
+    ],
+    "tech": [
+      "tech-1",
+      "tech-2",
+      "tech-3"
+    ],
+    "data": [
+      "data-1",
+      "data-2",
+      "data-3"
+    ],
+    "compute": [
+      "compute-1",
+      "compute-2",
+      "compute-3"
+    ]
+  },
+  "pools": {
+    "indicator": [
+      {
+        "key": "ind-1",
+        "tag": "缺陷检测功能模块",
+        "name": "缺陷检出率",
+        "value": "98.2",
+        "unit": "%",
+        "target": "≥ 99.0 %",
+        "bench": "98.6 %",
+        "tone": "danger"
+      },
+      {
+        "key": "ind-2",
+        "tag": "归因算法功能模块",
+        "name": "误检率",
+        "value": "0.8",
+        "unit": "%",
+        "target": "≤ 1.0 %",
+        "bench": "1.2 %",
+        "tone": "normal"
+      },
+      {
+        "key": "ind-3",
+        "tag": "边缘检测功能模块",
+        "name": "端侧推理时延",
+        "value": "86",
+        "unit": "毫秒",
+        "target": "≤ 100 毫秒",
+        "bench": "105 毫秒",
+        "tone": "normal"
+      },
+      {
+        "key": "ind-4",
+        "tag": "缺陷检测功能模块",
+        "name": "缺陷分类准确率",
+        "value": "96.9",
+        "unit": "%",
+        "target": "≥ 98.5 %",
+        "bench": "98.5 %",
+        "tone": "danger"
+      },
+      {
+        "key": "ind-5",
+        "tag": "字符识别功能模块",
+        "name": "字符误识率",
+        "value": "0.4",
+        "unit": "%",
+        "target": "≤ 0.5 %",
+        "bench": "0.5 %",
+        "tone": "normal"
+      },
+      {
+        "key": "ind-6",
+        "tag": "归因算法功能模块",
+        "name": "归因命中率",
+        "value": "87.5",
+        "unit": "%",
+        "target": "≥ 85.0 %",
+        "bench": "84.2 %",
+        "tone": "normal"
+      },
+      {
+        "key": "ind-7",
+        "tag": "工艺问答功能模块",
+        "name": "问答准确率",
+        "value": "91.2",
+        "unit": "%",
+        "target": "≥ 90.0 %",
+        "bench": "89.0 %",
+        "tone": "normal"
+      }
+    ],
+    "tech": [
+      {
+        "key": "tech-1",
+        "tag": "大模型",
+        "name": "归因算法",
+        "accent": false,
+        "model": "Qwen2.5",
+        "params": "7.6",
+        "paramUnit": "B",
+        "points": "—",
+        "dept": "人工智能技术1部"
+      },
+      {
+        "key": "tech-2",
+        "tag": "小模型",
+        "name": "边缘检测",
+        "accent": true,
+        "model": "YOLOv8n",
+        "params": "3.2",
+        "paramUnit": "M",
+        "points": "结构重参数降低推理开销",
+        "dept": "人工智能技术2部"
+      },
+      {
+        "key": "tech-3",
+        "tag": "智能算法",
+        "name": "缺陷分割",
+        "accent": false,
+        "model": "",
+        "params": "",
+        "paramUnit": "",
+        "points": "频域增强器缺陷对比度",
+        "dept": "大数据技术2部"
+      },
+      {
+        "key": "tech-4",
+        "tag": "智能算法",
+        "name": "缺陷分类",
+        "accent": false,
+        "model": "ResNet50",
+        "params": "25.6",
+        "paramUnit": "M",
+        "points": "多标签分类头 · 难例重采样",
+        "dept": "人工智能技术1部"
+      },
+      {
+        "key": "tech-5",
+        "tag": "小模型",
+        "name": "字符识别",
+        "accent": false,
+        "model": "PP-OCRv4",
+        "params": "4.7",
+        "paramUnit": "M",
+        "points": "轻量 OCR · 规则校验",
+        "dept": "人工智能技术2部"
+      },
+      {
+        "key": "tech-6",
+        "tag": "大模型",
+        "name": "工艺问答",
+        "accent": false,
+        "model": "Qwen2.5",
+        "params": "14",
+        "paramUnit": "B",
+        "points": "知识库检索增强",
+        "dept": "大数据技术2部"
+      }
+    ],
+    "data": [
+      {
+        "key": "data-1",
+        "tag": "AOI 视觉检测系统",
+        "name": "产线外观缺陷图像集",
+        "progress": 33.3,
+        "annotated": "42",
+        "annotatedUnit": "万张",
+        "collected": "126",
+        "collectedUnit": "万张",
+        "goal": "150",
+        "goalUnit": "万张"
+      },
+      {
+        "key": "data-2",
+        "tag": "MES 生产执行系统",
+        "name": "产品缺陷复核样本集",
+        "progress": 74.2,
+        "annotated": "9.8",
+        "annotatedUnit": "万条",
+        "collected": "13.2",
+        "collectedUnit": "万条",
+        "goal": "20",
+        "goalUnit": "万条"
+      },
+      {
+        "key": "data-3",
+        "tag": "EES 设备联网系统",
+        "name": "复杂工况过程数据集",
+        "progress": 15,
+        "annotated": "2.7",
+        "annotatedUnit": "万张",
+        "collected": "18",
+        "collectedUnit": "万张",
+        "goal": "30",
+        "goalUnit": "万张"
+      },
+      {
+        "key": "data-4",
+        "tag": "铭牌 OCR 系统",
+        "name": "铭牌字符识别样本集",
+        "progress": 68.4,
+        "annotated": "4.4",
+        "annotatedUnit": "万张",
+        "collected": "6.4",
+        "collectedUnit": "万张",
+        "goal": "8",
+        "goalUnit": "万张"
+      },
+      {
+        "key": "data-5",
+        "tag": "MES 生产执行系统",
+        "name": "缺陷归因工单语料集",
+        "progress": 57.6,
+        "annotated": "7.6",
+        "annotatedUnit": "万条",
+        "collected": "13.2",
+        "collectedUnit": "万条",
+        "goal": "15",
+        "goalUnit": "万条"
+      },
+      {
+        "key": "data-6",
+        "tag": "工艺知识库",
+        "name": "工艺知识问答语料集",
+        "progress": 82.5,
+        "annotated": "7.1",
+        "annotatedUnit": "万条",
+        "collected": "8.6",
+        "collectedUnit": "万条",
+        "goal": "10",
+        "goalUnit": "万条"
+      }
+    ],
+    "compute": [
+      {
+        "key": "compute-1",
+        "tag": "GPU",
+        "model": "H20",
+        "main": [
+          "5卡",
+          "0.74PFLOPS"
+        ],
+        "lines": [
+          "训练 - 推理 5 张",
+          "缺陷分割 · 归因算法"
+        ]
+      },
+      {
+        "key": "compute-2",
+        "tag": "GPU",
+        "model": "A800",
+        "main": [
+          "7卡",
+          "2.18PFLOPS"
+        ],
+        "lines": [
+          "训练 7 卡 · 推理 -",
+          "缺陷分割 · 归因算法"
+        ]
+      },
+      {
+        "key": "compute-3",
+        "tag": "CPU",
+        "model": "16 核",
+        "main": [
+          "内存 32 GB",
+          "采集卡 × 2"
+        ],
+        "lines": [
+          "功耗 ≤ 180 W　时延 ≤ 115 ms",
+          "边缘检测"
+        ]
+      },
+      {
+        "key": "compute-4",
+        "tag": "GPU",
+        "model": "H20",
+        "main": [
+          "3卡",
+          "0.44PFLOPS"
+        ],
+        "lines": [
+          "训练 - 推理 3 张",
+          "缺陷分类 · 字符识别"
+        ]
+      },
+      {
+        "key": "compute-5",
+        "tag": "GPU",
+        "model": "A800",
+        "main": [
+          "2卡",
+          "0.62PFLOPS"
+        ],
+        "lines": [
+          "训练 2 卡 · 推理 -",
+          "缺陷分类"
+        ]
+      },
+      {
+        "key": "compute-6",
+        "tag": "CPU",
+        "model": "8 核",
+        "main": [
+          "内存 16 GB",
+          "采集卡 × 1"
+        ],
+        "lines": [
+          "功耗 ≤ 95 W　时延 ≤ 160 ms",
+          "字符识别"
+        ]
+      }
+    ]
+  },
+  "risks": [
+    [
+      "复杂工况数据覆盖不足",
+      "高温、反光及新规格样本占比偏低",
+      "补充 1,200 张现场样本并增量训练",
+      "11 月底完成回归验证"
+    ],
+    [
+      "跨厂区标注口径不一致",
+      "细粒度缺陷边界判定存在差异",
+      "统一标注规范并完成双人复核",
+      "12 月上旬完成数据清洗"
+    ],
+    [
+      "边缘端推理时延偏高",
+      "高分辨率图像单帧耗时超出节拍",
+      "推进模型量化与算子优化",
+      "12 月中旬完成产线试跑"
+    ]
+  ],
+  "details": {
+    "PRJ-2026-014": [
+      {
+        "name": "缺陷分割",
+        "module": "缺陷分割模块",
+        "owner": "史宝玉",
+        "duty": "张三",
+        "status": "交付",
+        "health": "健康"
+      },
+      {
+        "name": "字符识别",
+        "module": "字符识别模块",
+        "owner": "陈硕",
+        "duty": "李四",
+        "status": "交付",
+        "health": "健康"
+      },
+      {
+        "name": "归因算法",
+        "module": "缺陷检测模块",
+        "owner": "刘瀚文",
+        "duty": "王五",
+        "status": "开发",
+        "health": "预警"
+      }
+    ],
+    "PRJ-2026-011": [
+      {
+        "name": "边缘检测",
+        "module": "边缘检测模块",
+        "owner": "王峣",
+        "duty": "赵六",
+        "status": "开发",
+        "health": "预警"
+      }
+    ],
+    "PRJ-2026-008": [
+      {
+        "name": "工艺问答",
+        "module": "工艺问答模块",
+        "owner": "刘瀚文",
+        "duty": "孙七",
+        "status": "试用",
+        "health": "健康"
+      }
+    ],
+    "PRJ-2025-032": [
+      {
+        "name": "AOI 缺陷检测",
+        "module": "缺陷检测模块",
+        "owner": "陈硕",
+        "duty": "周八",
+        "status": "交付",
+        "health": "健康"
+      },
+      {
+        "name": "AOI 字符识别",
+        "module": "字符识别模块",
+        "owner": "史宝玉",
+        "duty": "吴九",
+        "status": "交付",
+        "health": "预警"
+      }
+    ],
+    "PRJ-2025-027": [
+      {
+        "name": "归因算法",
+        "module": "缺陷检测模块",
+        "owner": "刘瀚文",
+        "duty": "郑十",
+        "status": "交付",
+        "health": "风险"
+      },
+      {
+        "name": "面板缺陷分类",
+        "module": "缺陷检测模块",
+        "owner": "陈硕",
+        "duty": "冯十一",
+        "status": "交付",
+        "health": "健康"
+      }
+    ]
+  },
+  "profiles": {
+    "PRJ-2026-014|缺陷分割": {
+      "metric": {
+        "name": "缺陷检出率",
+        "dir": "gte",
+        "target": 99,
+        "targetText": "≥ 99.0%",
+        "bench": "三星 99.0%",
+        "current": "98.2",
+        "prev": "97.6%",
+        "date": "2026-11-20"
+      },
+      "algo": {
+        "model": "缺陷分割",
+        "badge": "智能算法",
+        "src": "垂域",
+        "params": "—",
+        "points": "频域增强 · 缺陷先验"
+      },
+      "data": {
+        "format": "图片",
+        "source": "AOI 视觉检测系统",
+        "collected": "126 万张"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "3 卡",
+        "inferCard": "H20",
+        "inferCount": "3 卡",
+        "scale": "—",
+        "deploy": "TensorRT INT8"
+      },
+      "risk": {
+        "problem": "缺陷检出率 98.2%，未达 ≥99.0% 目标，低于三星对标 99.0%",
+        "reason": "复杂工况样本覆盖不足，高温、反光及新规格图像占比偏低，模型泛化存在波动；关联数据集标注进度仅 15%",
+        "solution": "补充 1,200 张高温、反光及新规格现场样本，开展增量训练与回归验证",
+        "plan": [
+          "已补充 1,200 张现场样本",
+          "11 月底完成增量训练与回归验证",
+          "12 月上旬复测，确认检出率收敛至 99%"
+        ]
+      }
+    },
+    "PRJ-2026-014|字符识别": {
+      "metric": {
+        "name": "字符识别准确率",
+        "dir": "gte",
+        "target": 98,
+        "targetText": "≥ 98.0%",
+        "bench": "S社 96.0%",
+        "current": "98.4",
+        "prev": "97.9%",
+        "date": "2026-11-20"
+      },
+      "algo": {
+        "model": "PP-OCRv4",
+        "badge": "小模型",
+        "src": "垂域",
+        "params": "4.7M",
+        "points": "轻量 OCR · 规则校验"
+      },
+      "data": {
+        "format": "图片",
+        "source": "铭牌 OCR 系统",
+        "collected": "6.4 万张"
+      },
+      "power": {
+        "trainCard": "—",
+        "trainCount": "—",
+        "inferCard": "端侧 CPU",
+        "inferCount": "—",
+        "scale": "—",
+        "deploy": "Paddle Inference"
+      },
+      "risk": {
+        "problem": "",
+        "reason": "字符缺陷边界判定口径已统一，双人复核机制运行正常",
+        "solution": "持续按周监控字符误识率波动",
+        "plan": [
+          "每周抽检 500 张铭牌图像",
+          "共享识别失败样本用于迭代"
+        ]
+      }
+    },
+    "PRJ-2026-014|归因算法": {
+      "metric": {
+        "name": "归因命中率",
+        "dir": "gte",
+        "target": 85,
+        "targetText": "≥ 85.0%",
+        "bench": "K社 84.2%",
+        "current": "87.5",
+        "prev": "86.1%",
+        "date": "2026-11-18"
+      },
+      "algo": {
+        "model": "Qwen2.5-7B",
+        "badge": "大模型",
+        "src": "公版",
+        "params": "7.6B",
+        "points": "—"
+      },
+      "data": {
+        "format": "图文",
+        "source": "MES 生产执行系统",
+        "collected": "13.2 万条"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "2 卡",
+        "inferCard": "H20",
+        "inferCount": "1 卡",
+        "scale": "—",
+        "deploy": "vLLM"
+      },
+      "risk": {
+        "problem": "归因命中率 87.5%，虽达标但工单语料覆盖不足",
+        "reason": "工单语料标注仅 57.6%，部分工序归因标签缺失",
+        "solution": "补充缺陷归因工单语料并完成双人复核",
+        "plan": [
+          "11 月底补齐 2,000 条工单语料",
+          "12 月中旬上线归因效果周报"
+        ]
+      }
+    },
+    "PRJ-2026-011|边缘检测": {
+      "metric": {
+        "name": "端侧推理时延",
+        "dir": "lte",
+        "target": 100,
+        "targetText": "≤ 100 毫秒",
+        "bench": "三星 95 毫秒",
+        "current": "86",
+        "prev": "92 毫秒",
+        "date": "2026-11-20",
+        "unit": "毫秒"
+      },
+      "algo": {
+        "model": "YOLOv8n",
+        "badge": "小模型",
+        "src": "垂域",
+        "params": "3.2M",
+        "points": "结构重参 · 8 位蒸馏"
+      },
+      "data": {
+        "format": "图片",
+        "source": "EES 设备联网系统",
+        "collected": "18 万张"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "2 卡",
+        "inferCard": "端侧 CPU",
+        "inferCount": "—",
+        "scale": "—",
+        "deploy": "ONNX Runtime"
+      },
+      "risk": {
+        "problem": "边缘端推理时延偏高，单帧耗时在高峰段超节拍",
+        "reason": "高分辨率图像单帧耗时超出节拍，算子未做融合优化",
+        "solution": "推进模型量化与算子优化",
+        "plan": [
+          "已完成 INT8 量化验证",
+          "12 月中旬完成产线试跑"
+        ]
+      }
+    },
+    "PRJ-2026-008|工艺问答": {
+      "metric": {
+        "name": "问答准确率",
+        "dir": "gte",
+        "target": 90,
+        "targetText": "≥ 90%",
+        "bench": "TCL 89%",
+        "current": "91.2",
+        "prev": "89.8%",
+        "date": "2026-11-20"
+      },
+      "algo": {
+        "model": "Qwen2.5-14B",
+        "badge": "大模型",
+        "src": "公版",
+        "params": "14B",
+        "points": "—"
+      },
+      "data": {
+        "format": "文本",
+        "source": "—",
+        "collected": "8.6 万条"
+      },
+      "power": {
+        "trainCard": "—",
+        "trainCount": "—",
+        "inferCard": "—",
+        "inferCount": "—",
+        "scale": "—",
+        "deploy": "vLLM"
+      },
+      "risk": {
+        "problem": "",
+        "reason": "知识库检索增强已覆盖主要工艺段落",
+        "solution": "按季度补充新工艺问答语料",
+        "plan": [
+          "12 月完成工艺语料第二轮回灌",
+          "持续跟踪准确率曲线"
+        ]
+      }
+    },
+    "PRJ-2025-032|AOI 缺陷检测": {
+      "metric": {
+        "name": "复判通过率",
+        "dir": "gte",
+        "target": 90,
+        "targetText": "≥ 90.0%",
+        "bench": "S社 95.0%",
+        "current": "92",
+        "prev": "88%",
+        "date": "2026-11-21"
+      },
+      "algo": {
+        "model": "ResNet50",
+        "badge": "小模型",
+        "src": "垂域",
+        "params": "25.6M",
+        "points": "多标签分类头 · 难例重采样"
+      },
+      "data": {
+        "format": "图片",
+        "source": "AOI 视觉检测系统",
+        "collected": "150 万张"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "4 卡",
+        "inferCard": "H20",
+        "inferCount": "2 卡",
+        "scale": "—",
+        "deploy": "TensorRT"
+      },
+      "risk": {
+        "problem": "",
+        "reason": "复判样本按周回流，模型迭代节奏稳定",
+        "solution": "维持当前迭代节奏并扩充少见缺陷样本",
+        "plan": [
+          "12 月完成难例库整理",
+          "季度复测复判通过率"
+        ]
+      }
+    },
+    "PRJ-2025-032|AOI 字符识别": {
+      "metric": {
+        "name": "字符误识率",
+        "dir": "lte",
+        "target": 0.5,
+        "targetText": "≤ 0.5%",
+        "bench": "S社 0.5%",
+        "current": "0.4",
+        "prev": "0.6%",
+        "date": "2026-11-21"
+      },
+      "algo": {
+        "model": "PP-OCRv4",
+        "badge": "小模型",
+        "src": "垂域",
+        "params": "4.7M",
+        "points": "轻量 OCR · 规则校验"
+      },
+      "data": {
+        "format": "图片",
+        "source": "铭牌 OCR 系统",
+        "collected": "6.4 万张"
+      },
+      "power": {
+        "trainCard": "—",
+        "trainCount": "—",
+        "inferCard": "端侧 CPU",
+        "inferCount": "—",
+        "scale": "—",
+        "deploy": "Paddle Inference"
+      },
+      "risk": {
+        "problem": "部分低对比度铭牌字符误识率偏高",
+        "reason": "低照度与反光场景样本不足，字符分割边界不稳定",
+        "solution": "补充低照度铭牌样本并加强预处理",
+        "plan": [
+          "11 月底完成样本采集",
+          "12 月中旬上线新预处理链路"
+        ]
+      }
+    },
+    "PRJ-2025-027|归因算法": {
+      "metric": {
+        "name": "缺陷检出率",
+        "dir": "gte",
+        "target": 99,
+        "targetText": "≥ 99.0%",
+        "bench": "三星 99.0%",
+        "current": "93.4",
+        "prev": "94.1%",
+        "date": "2026-11-20"
+      },
+      "algo": {
+        "model": "Qwen2.5-7B",
+        "badge": "大模型",
+        "src": "公版",
+        "params": "7.6B",
+        "points": "—"
+      },
+      "data": {
+        "format": "图文",
+        "source": "MES 生产执行系统",
+        "collected": "13.2 万条"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "2 卡",
+        "inferCard": "H20",
+        "inferCount": "1 卡",
+        "scale": "—",
+        "deploy": "vLLM"
+      },
+      "risk": {
+        "problem": "缺陷检出率 93.4%，未达 ≥99.0% 目标，低于三星对标 99.0%",
+        "reason": "复杂工况样本覆盖不足，高温、反光及新规格图像占比偏低；跨厂区标注口径不一致",
+        "solution": "补充 1,200 张现场样本并统一标注规范，12 月完成回归验证",
+        "plan": [
+          "已补充 1,200 张现场样本",
+          "12 月上旬完成数据清洗",
+          "12 月中旬完成回归验证"
+        ]
+      }
+    },
+    "PRJ-2025-027|面板缺陷分类": {
+      "metric": {
+        "name": "缺陷检出率",
+        "dir": "gte",
+        "target": 99,
+        "targetText": "≥ 99.0%",
+        "bench": "三星 99.0%",
+        "current": "99.2",
+        "prev": "98.7%",
+        "date": "2026-11-20"
+      },
+      "algo": {
+        "model": "ResNet50",
+        "badge": "小模型",
+        "src": "垂域",
+        "params": "25.6M",
+        "points": "多标签分类 · 难例加权"
+      },
+      "data": {
+        "format": "图片",
+        "source": "AOI 视觉检测系统",
+        "collected": "126 万张"
+      },
+      "power": {
+        "trainCard": "A800",
+        "trainCount": "3 卡",
+        "inferCard": "H20",
+        "inferCount": "2 卡",
+        "scale": "—",
+        "deploy": "TensorRT"
+      },
+      "risk": {
+        "problem": "",
+        "reason": "分类标签体系稳定，样本覆盖充分",
+        "solution": "保持月度模型回归",
+        "plan": [
+          "每月完成一次全量回归",
+          "跟踪新规格面板分类表现"
+        ]
+      }
+    }
+  }
+}

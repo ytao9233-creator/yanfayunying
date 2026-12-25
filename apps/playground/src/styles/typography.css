@@ -1,0 +1,105 @@
+/* 业务页面与挂载到 body 的浮层共用两档文字尺寸，图标保留自身尺寸。 */
+@layer boe-typography {
+  body {
+    --boe-body-size: 14px;
+    --boe-caption-size: 12px;
+  }
+
+  body,
+  body
+    :where(
+      div,
+      section,
+      article,
+      header,
+      footer,
+      main,
+      aside,
+      nav,
+      form,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      span,
+      strong,
+      b,
+      em,
+      a,
+      label,
+      input,
+      textarea,
+      select,
+      option,
+      button,
+      table,
+      th,
+      td,
+      ul,
+      ol,
+      li,
+      dl,
+      dt,
+      dd,
+      dialog,
+      pre
+    ):not([class*='icon-'], [role='img'], .iconfont, .pb-value, .pb-model) {
+    font-size: var(--boe-body-size) !important;
+  }
+
+  body
+    :is(
+      small,
+      sub,
+      sup,
+      time,
+      .meta,
+      .management-muted,
+      .management-summary,
+      .management-status,
+      .management-tag,
+      .boe-pagination,
+      .tiny-tag,
+      .tiny-badge__content,
+      .pb-status,
+      .pb-no,
+      .pb-chip,
+      .pb-tag,
+      .pb-tile-name,
+      .pb-meta-grid,
+      .pb-meta-rows,
+      .pb-muted,
+      .pb-empty,
+      .detail h2 span,
+      .detail .line span,
+      [class$='-caption'],
+      [class$='-hint'],
+      [class$='-unit'],
+      [class$='-meta'],
+      [class$='-subtitle'],
+      [class$='-count'],
+      [class$='-badge'],
+      .text-xs
+    ),
+  body
+    :is(
+      small,
+      .meta,
+      .management-muted,
+      .boe-pagination,
+      .pb-meta-grid,
+      .pb-meta-rows,
+      .tiny-tag,
+      [class$='-meta']
+    )
+    :where(span, b, strong, label, input, button) {
+    font-size: var(--boe-caption-size) !important;
+  }
+
+  .pb .pb-decision-body > span.pb-muted {
+    font-size: var(--boe-body-size) !important;
+  }
+}

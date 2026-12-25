@@ -24,6 +24,12 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
         </div>
         <div class="management-toolbar__actions">
           <TinyButton
+            v-if="route.query.from === 'project-detail'"
+            class="management-button"
+            @click="router.push(`/project-management/project-detail/${project.id}`)"
+            >返回项目详情</TinyButton
+          >
+          <TinyButton
             class="management-button"
             @click="router.push(`/technical-management/project-view/${project.id}`)"
             >项目视图</TinyButton

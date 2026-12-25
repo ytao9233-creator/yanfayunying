@@ -7,13 +7,81 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* 全站按钮圆角统一为 8px。 */
+:is(button, .tiny-button, [role="button"]) {
+  border-radius: 8px !important;
+}
+
+/* 卡片容器圆角统一为 8px。 */
+:is(
+  .card-container,
+  .card-container-sm,
+  .boe-content-surface,
+  .management-card,
+  .resource-card,
+  .pb-tile,
+  .pb-meta-grid,
+  .pb-meta-rows > span,
+  .tiny-card,
+  .el-card,
+  [class$="-card"],
+  [class*="__card"]
+) {
+  border-radius: 8px !important;
+}
+
+/* 标签和状态标签使用紧凑的 4px 圆角。 */
+:is(.pb-chip, [class$="-tag"], [class*="__tag"]) {
+  border-radius: 4px !important;
+}
+
+/* BOE 默认/次级按钮尺寸与状态；圆角统一遵循页面 8px 规范。 */
+.tiny-button.management-button,
+button.dashboard-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border-color-base, #dcdfe6);
+  border-radius: 8px;
+  color: var(--color-text-primary, #303133);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tiny-button.management-button:hover,
+button.dashboard-button:hover {
+  border-color: var(--border-color-base, #dcdfe6);
+  color: var(--color-text-primary, #303133);
+  background: #f0f2f5;
+}
+
+.tiny-button.management-button:active,
+button.dashboard-button:active {
+  background: #e1e4eb;
+}
+
+.tiny-button.management-button:focus-visible,
+button.dashboard-button:focus-visible {
+  outline: 2px solid #b8dbff;
+  outline-offset: 2px;
+}
+
+.tiny-button.management-button:disabled,
+button.dashboard-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* B20 通用样式类 - 抽离重复的 Tailwind 组合 */
 
 /* ==================== 卡片容器 ==================== */
 .card-container {
   @apply rounded-lg p-5 border border-white/85 overflow-hidden bg-gradient-to-b from-[rgba(248,251,255,0.65)] to-[rgba(248,251,255,0.85)] shadow-[0px_4px_10px_0px_rgba(0,0,0,0.06)];
   background: linear-gradient(180deg, rgba(248,249,255,.851) 0%, rgba(247,248,251,1) 100%);
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .card-container-sm {
