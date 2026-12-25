@@ -45,6 +45,10 @@
                 'align-middle',
                 { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
                 { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
+                {
+                  'menu-root-icon--center-maintenance':
+                    getRootMenuIcon(data) === CenterMaintenanceIcon,
+                },
               ]"
               aria-hidden="true"
             />
@@ -109,6 +113,10 @@
               'align-middle',
               { 'menu-root-icon--chart-line': getRootMenuIcon(data) === ChartLineIcon },
               { 'menu-root-icon--pivot-table': getRootMenuIcon(data) === PivotTableIcon },
+              {
+                'menu-root-icon--center-maintenance':
+                  getRootMenuIcon(data) === CenterMaintenanceIcon,
+              },
             ]"
             aria-hidden="true"
           />
@@ -151,6 +159,7 @@ import {
 } from '@opentiny/vue'
 import ChartLineIcon from './icons/ChartLineIcon.vue'
 import PivotTableIcon from './icons/PivotTableIcon.vue'
+import CenterMaintenanceIcon from './icons/CenterMaintenanceIcon.vue'
 import businessValueActiveIcon from './icons/business-value-active.svg'
 import businessValueInactiveIcon from './icons/business-value-inactive.svg'
 import { IconRichTextTaskList, IconStatistics } from '@opentiny/vue-icon'
@@ -178,6 +187,7 @@ const ROOT_MENU_ICONS: Record<string, any> = {
   '/dashboard': IconStatistics(),
   '/project-management': IconRichTextTaskList(),
   '/technical-management': PivotTableIcon,
+  '/center-maintenance': CenterMaintenanceIcon,
 }
 
 /**
