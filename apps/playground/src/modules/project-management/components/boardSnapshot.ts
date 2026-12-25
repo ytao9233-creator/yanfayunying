@@ -66,11 +66,19 @@ export function boardSnapshot(projectId: string, technologies: CoreTechnology[])
     }
   })
   const resources = compute.slice(0, 3).map((r) => {
-    const related = entries.filter((x) => r.lines[1].includes(x.technology.name))
+    const names = 'techs' in r && Array.isArray(r.techs) ? r.techs : []
+    const related = names.length
+      ? entries.filter((x) => names.includes(x.technology.name))
+      : entries.filter((x) => r.lines[1].includes(x.technology.name))
     return {
+      key: r.key,
       id: related[0]?.id ?? '',
       name: r.model,
       tag: r.tag,
+      cards: 'cards' in r ? r.cards : '',
+      pflops: 'pflops' in r ? r.pflops : '',
+      usage: 'usage' in r ? r.usage : '',
+      usageUnit: 'usageUnit' in r ? r.usageUnit : '',
       main: r.main,
       detail: r.lines[0],
       train: 0,
@@ -94,4 +102,11 @@ export function boardTechnicalProfiles(projectId: string) {
   return Object.entries(source.profiles)
     .filter(([key]) => key.startsWith(prefix))
     .map(([key, profile]) => ({ name: key.slice(prefix.length), ...profile }))
+}
+
+export function boardProfileByName(name: string, projectId?: string) {
+  const preferred = projectId ? source.profiles[`${projectId}|${name}`] : undefined
+  if (preferred) return { name, ...preferred }
+  const hit = Object.entries(source.profiles).find(([key]) => key.endsWith(`|${name}`))
+  return hit ? { name, ...hit[1] } : null
 }

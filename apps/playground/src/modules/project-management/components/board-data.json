@@ -262,40 +262,55 @@
     "compute": [
       {
         "key": "compute-1",
-        "tag": "GPU",
-        "model": "H20",
-        "main": [
-          "5卡",
-          "0.74PFLOPS"
-        ],
-        "lines": [
-          "训练 - 推理 5 张",
-          "缺陷分割 · 归因算法"
-        ]
-      },
-      {
-        "key": "compute-2",
-        "tag": "GPU",
+        "tag": "训练",
         "model": "A800",
+        "cards": "7",
+        "pflops": "2.18",
+        "usage": "1,240",
+        "usageUnit": "卡时",
+        "techs": ["缺陷分割", "归因算法"],
         "main": [
           "7卡",
           "2.18PFLOPS"
         ],
         "lines": [
-          "训练 7 卡 · 推理 -",
+          "累计 1,240 卡时",
+          "缺陷分割 · 归因算法"
+        ]
+      },
+      {
+        "key": "compute-2",
+        "tag": "推理-云端",
+        "model": "H20",
+        "cards": "5",
+        "pflops": "0.74",
+        "usage": "486",
+        "usageUnit": "卡时/Token",
+        "techs": ["缺陷分割", "归因算法"],
+        "main": [
+          "5卡",
+          "0.74PFLOPS"
+        ],
+        "lines": [
+          "累计 486 卡时/Token",
           "缺陷分割 · 归因算法"
         ]
       },
       {
         "key": "compute-3",
-        "tag": "CPU",
-        "model": "16 核",
+        "tag": "推理-边端",
+        "model": "A10",
+        "cards": "2",
+        "pflops": "0.25",
+        "usage": "486",
+        "usageUnit": "卡时",
+        "techs": ["边缘检测"],
         "main": [
-          "内存 32 GB",
-          "采集卡 × 2"
+          "2卡",
+          "0.25PFLOPS"
         ],
         "lines": [
-          "功耗 ≤ 180 W　时延 ≤ 115 ms",
+          "累计 486 卡时",
           "边缘检测"
         ]
       },
