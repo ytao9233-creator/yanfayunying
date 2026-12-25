@@ -36,7 +36,7 @@
         class="toggle-button flex items-center justify-center cursor-pointer opacity-80 hover:opacity-100 transition-opacity"
         :aria-label="isCollapsed ? '展开导航' : '收起导航'"
         :title="isCollapsed ? '展开导航' : '收起导航'"
-        :aria-expanded="String(!isCollapsed)"
+        :aria-expanded="!isCollapsed"
         @click="toggleMenu"
       >
         <span class="side-nav-collapse-icon" aria-hidden="true"></span>

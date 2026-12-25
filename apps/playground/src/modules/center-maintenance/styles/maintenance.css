@@ -1,0 +1,617 @@
+/* BOE component contracts are scoped to this feature; see styles/README.md. */
+.cm-page,
+.cm-modal-content {
+  --cm-primary: var(--color-primary-hue-6);
+  --cm-primary-hover: var(--color-primary-hue-5);
+  --cm-primary-active: var(--color-primary-hue-7);
+  --cm-text: var(--text-hue-1);
+  --cm-muted: var(--text-hue-2);
+  --cm-line: var(--divider-hue-2);
+  --cm-control-line: var(--input-border-hue-1);
+  --cm-surface: var(--bg-color-db9-b0);
+  --cm-table-head: var(--bg-color-db9-b1);
+  --cm-row-hover: var(--bg-color-hover);
+  --cm-brand-bg: var(--tag-primary-light-bg-color);
+  --cm-tag-bg: var(--bg-card-hue-2);
+  --cm-tag-text: var(--text-hue-1);
+  --cm-success: var(--color-success-hue-6);
+  --cm-success-bg: var(--tag-success-light-bg-color);
+  --cm-warning: var(--color-warning-hue-6);
+  --cm-warning-bg: var(--tag-warning-light-bg-color);
+  --cm-danger: var(--color-danger-hue-6);
+  --cm-danger-bg: var(--tag-danger-light-bg-color);
+  color: var(--cm-text);
+  font-family:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+}
+.cm-page {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.cm-page *,
+.cm-modal-content * {
+  box-sizing: border-box;
+}
+.cm-page h1,
+.cm-page h2,
+.cm-page h3,
+.cm-page p {
+  margin: 0;
+}
+.cm-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+/* BOE Avatar: large text avatar, circular, brand tone; no gradient. */
+.cm-page .cm-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: var(--cm-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.cm-center-info h1 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.cm-center-info p {
+  color: var(--cm-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.cm-head-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cm-head-actions .cm-year {
+  width: 104px;
+}
+.cm-head-actions .tiny-button + .tiny-button,
+.cm-modal-actions .tiny-button + .tiny-button {
+  margin-left: 0;
+}
+.cm-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.cm-board-heading h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cm-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* The surface background, border, radius and shadow belong to BOE's shared shell. */
+.cm-goal-card {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cm-goal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+}
+.cm-fold {
+  border: 0;
+  background: transparent;
+  color: var(--cm-muted);
+  width: 18px;
+  padding: 0;
+  line-height: 22px;
+  cursor: pointer;
+}
+.cm-goal-index {
+  flex: none;
+  font-size: 12px;
+  color: var(--cm-muted);
+  line-height: 22px;
+}
+.cm-goal-summary {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.cm-goal-summary > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 22px;
+}
+.cm-goal-summary h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.cm-goal-summary p {
+  font-size: 14px;
+  margin-top: 4px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.cm-goal-fields {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  gap: 16px;
+}
+.cm-goal-fields label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cm-goal-fields label > span {
+  font-size: 12px;
+  color: var(--cm-muted);
+}
+.cm-goal-fields label.cm-level-field {
+  flex: 0 0 144px;
+}
+.cm-goal-fields label.cm-description-field {
+  flex: 1.6;
+}
+.cm-goal-body {
+  border-top: 1px solid var(--cm-line);
+  padding: 16px;
+}
+.cm-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.cm-task-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid var(--cm-line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--cm-surface);
+}
+.cm-task-table th {
+  color: var(--cm-muted);
+  font-size: 14px;
+  height: 48px;
+  padding: 12px 16px;
+  font-weight: 400;
+  text-align: left;
+  border: 1px solid var(--cm-line);
+  background: var(--cm-table-head);
+}
+.cm-task-table td {
+  padding: 12px 16px;
+  height: 48px;
+  border: 1px solid var(--cm-line);
+  font-size: 14px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.cm-task-table tr.cm-task-first > td {
+  border-top: 1px solid var(--cm-line);
+}
+.cm-task-table tr:hover > td {
+  background: var(--cm-row-hover);
+}
+.cm-cell-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.cm-cell-line > .tiny-input {
+  flex: 1;
+  min-width: 0;
+}
+.cm-task-table .tiny-input__inner,
+.cm-task-table .tiny-textarea__inner {
+  font-size: 14px;
+}
+.cm-task-table .tiny-input__inner {
+  padding-inline: 8px;
+}
+/* BOE Tag HTML/CSS contract on the existing TinyTag component. */
+:root .cm-page .cm-tag.tiny-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--cm-tag-bg);
+  color: var(--cm-tag-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:root .cm-page .cm-tag-brand.tiny-tag {
+  background: var(--cm-brand-bg);
+  color: var(--cm-primary);
+}
+:root .cm-page .cm-tag-success.tiny-tag {
+  background: var(--cm-success-bg);
+  color: var(--cm-success);
+}
+:root .cm-page .cm-tag-warning.tiny-tag {
+  background: var(--cm-warning-bg);
+  color: var(--cm-warning);
+}
+:root .cm-page .cm-tag-danger.tiny-tag {
+  background: var(--cm-danger-bg);
+  color: var(--cm-danger);
+}
+.cm-muted {
+  color: var(--cm-muted, #6b7787);
+  font-size: 12px;
+}
+.cm-sort {
+  border: 0;
+  padding: 0;
+  color: var(--cm-muted);
+  background: transparent;
+  cursor: grab;
+  font-size: 17px;
+  line-height: 22px;
+  flex: 0 0 14px;
+  width: 14px;
+}
+.cm-sort:active {
+  cursor: grabbing;
+}
+.cm-sort:focus-visible,
+.cm-fold:focus-visible {
+  outline: 2px solid var(--cm-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.cm-mini-delete {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  flex: none;
+  border: 1px solid transparent;
+  color: var(--cm-danger);
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.cm-mini-delete:hover {
+  background: var(--cm-danger-bg);
+  border-color: var(--cm-danger);
+}
+.cm-page .cm-add {
+  display: flex;
+  margin-top: 8px;
+}
+.cm-page .cm-add-goal {
+  width: max-content;
+}
+.cm-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cm-project-chip {
+  padding: 8px;
+  position: relative;
+  border: 1px solid var(--cm-line);
+  border-radius: 4px;
+  background: var(--cm-table-head);
+  overflow-wrap: anywhere;
+}
+.cm-project-chip strong {
+  font-size: 12px;
+  line-height: 18px;
+  display: block;
+  padding-right: 14px;
+}
+.cm-project-chip > .cm-mini-delete {
+  position: absolute;
+  right: 6px;
+  top: 8px;
+}
+.cm-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 5px 0;
+}
+.cm-empty {
+  color: var(--cm-muted);
+  padding: 24px !important;
+  text-align: center;
+}
+.cm-notice {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--cm-success);
+  background: var(--cm-success-bg);
+  border-radius: 4px;
+}
+.cm-notice button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.cm-error {
+  color: var(--cm-danger);
+  font-size: 14px;
+}
+.cm-notice.cm-error {
+  background: var(--cm-danger-bg);
+}
+.cm-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.cm-modal-content p {
+  margin: 0;
+  line-height: 1.7;
+}
+.cm-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 16px;
+  background: var(--cm-table-head);
+  border: 1px dashed var(--cm-control-line);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--cm-text);
+}
+.cm-upload strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.cm-upload span {
+  color: var(--cm-muted, #6b7787);
+  font-size: 12px;
+}
+.cm-upload.cm-dragover,
+.cm-upload:hover {
+  background: var(--cm-table-head);
+  border-color: var(--cm-primary);
+}
+.cm-template {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cm-line);
+}
+.cm-field-label {
+  font-weight: 500;
+}
+.cm-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cm-modal-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1150px) {
+  .cm-head-actions {
+    gap: 8px;
+  }
+  .cm-goal-fields {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cm-goal-fields label.cm-description-field {
+    flex: 1 1 100%;
+  }
+  .cm-goal-body {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .cm-head {
+    padding-inline: 0;
+  }
+  .cm-head-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .cm-goal-head {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+
+/* BOE Button skin (button-module.css): md=32/14/16, sm=24/12/8.
+   TinyButton owns focus/disabled/loading/click behavior; the skin is feature scoped. */
+:is(.cm-page, .cm-modal-content) .tiny-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 16px;
+  margin: 0;
+  border: 1px solid var(--cm-control-line);
+  border-radius: 4px;
+  background: var(--cm-surface);
+  color: var(--cm-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button:not(:disabled):hover {
+  border-color: var(--cm-primary);
+  color: var(--cm-primary);
+}
+:is(.cm-page, .cm-modal-content) .tiny-button:not(:disabled):active {
+  background: var(--cm-tag-bg);
+  color: var(--cm-text);
+  border-color: var(--cm-control-line);
+}
+:is(.cm-page, .cm-modal-content) .tiny-button--mini {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button--primary {
+  background: var(--cm-primary);
+  border-color: var(--cm-primary);
+  color: #fff;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button--primary:not(:disabled):hover {
+  background: var(--cm-primary-hover);
+  border-color: var(--cm-primary-hover);
+  color: #fff;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button--primary:not(:disabled):active {
+  background: var(--cm-primary-active);
+  border-color: var(--cm-primary-active);
+  color: #fff;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button:disabled {
+  color: var(--text-hue-4);
+  background: var(--cm-tag-bg);
+  border-color: var(--cm-line);
+  cursor: not-allowed;
+}
+:is(.cm-page, .cm-modal-content) .tiny-button:focus-visible,
+.cm-mini-delete:focus-visible {
+  outline: 2px solid var(--cm-primary);
+  outline-offset: 2px;
+}
+.cm-page .tiny-button.cm-add,
+.cm-page .tiny-button.cm-add-goal {
+  background: transparent;
+  border-color: var(--cm-primary);
+  border-style: dashed;
+  color: var(--cm-primary);
+}
+.cm-page .tiny-button.cm-add:hover,
+.cm-page .tiny-button.cm-add-goal:hover {
+  background: var(--cm-brand-bg);
+}
+.cm-page .tiny-button.cm-danger {
+  color: var(--cm-danger);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 4px;
+}
+.cm-page .tiny-button.cm-danger:hover {
+  color: var(--cm-danger);
+  background: var(--cm-danger-bg);
+  border-color: transparent;
+}
+/* BOE PageHeader's ph-back contract: 24px target and 16px system arrow. */
+.cm-page .tiny-button.cm-back {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cm-muted);
+}
+.cm-page .tiny-button.cm-back:hover {
+  background: var(--cm-brand-bg);
+  color: var(--cm-primary);
+}
+.cm-back svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.cm-board-heading > div {
+  display: flex;
+  gap: 8px;
+}
+/* Inputs retain their TinyVue behavior and follow BOE control tokens in both modes. */
+:is(.cm-page, .cm-modal-content) .tiny-input__inner,
+:is(.cm-page, .cm-modal-content) .tiny-textarea__inner {
+  color: var(--cm-text);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-control-line);
+  border-radius: 4px;
+  font-size: 14px;
+}
+:is(.cm-page, .cm-modal-content) .tiny-input__inner:hover,
+:is(.cm-page, .cm-modal-content) .tiny-textarea__inner:hover {
+  border-color: var(--cm-primary);
+}
+:is(.cm-page, .cm-modal-content) .tiny-input__inner:focus,
+:is(.cm-page, .cm-modal-content) .tiny-textarea__inner:focus {
+  border-color: var(--cm-primary);
+}
+:is(.cm-page, .cm-modal-content) .tiny-input__inner {
+  height: 32px;
+  line-height: 30px;
+}
+:is(.cm-page, .cm-modal-content) .tiny-input__inner::placeholder,
+:is(.cm-page, .cm-modal-content) .tiny-textarea__inner::placeholder {
+  color: var(--text-hue-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.cm-page, .cm-modal-content) .tiny-button {
+    transition: none;
+  }
+}

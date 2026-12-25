@@ -11,7 +11,7 @@
     <div class="flex items-center gap-3 flex-shrink-0">
       <h2 class="navbar-title text-sm font-semibold whitespace-nowrap">
         {{ systemTitle }}
-        <img class="navbar-ai" :src="navbarAiIcon" alt="AI" width="16" height="16" />
+        <img class="navbar-ai boe-ai-mark" :src="navbarAiIcon" alt="AI+" width="16" height="16" />
       </h2>
     </div>
 
@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import UserHeader from './UserHeader.vue'
-import navbarAiIcon from './navbar-ai.svg'
+import navbarAiIcon from './boe-assets/suffix-gradient.svg'
 import { pluginConfig } from '../../config'
 import './NavBar.css'
 

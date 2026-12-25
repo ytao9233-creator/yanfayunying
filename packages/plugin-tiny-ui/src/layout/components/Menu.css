@@ -82,6 +82,16 @@
   opacity: 0.85;
 }
 
+.menu-header .boe-logo-mark {
+  display: block;
+  width: 54px;
+  height: 24px;
+  margin-inline: auto;
+  background-color: #fff;
+  -webkit-mask: url('./boe-assets/boe-logo.svg') center / 54px 24px no-repeat;
+  mask: url('./boe-assets/boe-logo.svg') center / 54px 24px no-repeat;
+}
+
 .menu-header h1 {
   font-family:
     'PingFang SC',
