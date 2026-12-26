@@ -1,0 +1,64 @@
+{
+  "name": "@boe/plugin-request",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-request"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "both",
+    "runtime": true,
+    "exports": [
+      "request",
+      "RequestClient",
+      "useQuery",
+      "useMutation",
+      "useQueryClient",
+      "VueQueryPlugin",
+      "authRequestClient"
+    ]
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/compiler": "workspace:*",
+    "@boe/runtime": "workspace:*",
+    "axios": "catalog:",
+    "qs": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@types/qs": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

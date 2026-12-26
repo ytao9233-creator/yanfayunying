@@ -1,0 +1,55 @@
+{
+  "name": "@boe/plugin-theme",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/index.css",
+    "./tiny-overrides.css": "./dist/tiny-overrides.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-theme"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "runtime",
+    "runtime": true,
+    "exports": []
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/runtime": "workspace:*",
+    "@boe/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "catalog:",
+    "@opentiny/vue-theme": "catalog:",
+    "@opentiny/vue": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "tsup": "catalog:",
+    "postcss": "catalog:",
+    "autoprefixer": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

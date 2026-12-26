@@ -1,0 +1,395 @@
+.management-page {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px;
+  color: #1f2937;
+}
+
+.management-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(211, 222, 238, 0.88);
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(39, 74, 122, 0.08);
+}
+
+.management-card + .management-card {
+  margin-top: 14px;
+}
+
+.management-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 16px;
+  padding: 0 18px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.management-card__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.management-card__title::before {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: #1476e8;
+  content: '';
+}
+
+.management-card__body {
+  padding: 16px 18px;
+}
+
+.management-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.management-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.management-filter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 12px 18px;
+  padding: 0 18px 16px;
+}
+
+.management-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.management-field label {
+  flex: 0 0 auto;
+  color: #536273;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.management-field > .tiny-input,
+.management-field > .tiny-select,
+.management-field > select,
+.management-field > input {
+  min-width: 0;
+  flex: 1;
+}
+
+.management-table-wrap {
+  overflow: auto;
+  border-top: 1px solid #edf1f6;
+}
+
+.management-table {
+  width: 100%;
+  min-width: 1120px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.management-table th {
+  height: 42px;
+  padding: 0 12px;
+  background: #f4f7fb;
+  color: #536273;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.management-table td {
+  min-height: 48px;
+  padding: 11px 12px;
+  border-top: 1px solid #edf1f6;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.management-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.management-link {
+  color: #1268d5;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.management-link:hover {
+  color: #084caa;
+  text-decoration: underline;
+}
+
+.management-muted {
+  color: #8a98a9;
+}
+
+.management-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.management-pagination__buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.management-pagination__buttons button {
+  min-width: 28px;
+  height: 28px;
+  border: 1px solid #d9e2ef;
+  border-radius: 4px;
+  background: #fff;
+  color: #536273;
+  cursor: pointer;
+}
+
+.management-pagination__buttons button.is-active {
+  border-color: #1476e8;
+  background: #1476e8;
+  color: #fff;
+}
+
+.management-pagination__buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.management-empty {
+  padding: 52px 20px;
+  color: #8a98a9;
+  text-align: center;
+}
+
+.management-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.management-status--active,
+.management-status--normal {
+  background: #eaf7f0;
+  color: #138a4b;
+}
+
+.management-status--planning,
+.management-status--warning {
+  background: #fff6e5;
+  color: #b56b00;
+}
+
+.management-status--done {
+  background: #edf4ff;
+  color: #2467c5;
+}
+
+.management-status--danger,
+.management-status--cancel {
+  background: #fff0f0;
+  color: #c74343;
+}
+
+.management-dialog-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 30, 56, 0.42);
+}
+
+.management-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(15, 30, 56, 0.24);
+}
+
+.management-dialog__header,
+.management-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 18px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.management-dialog__footer {
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #edf1f6;
+  border-bottom: 0;
+}
+
+.management-dialog__body {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.management-form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.management-form-field label {
+  color: #536273;
+  font-size: 12px;
+}
+
+.management-form-field input,
+.management-form-field select,
+.management-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d9e2ef;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+}
+
+.management-form-field textarea {
+  min-height: 76px;
+  padding-top: 8px;
+  resize: vertical;
+}
+
+.management-detail-layout {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.management-anchor {
+  padding: 12px 0;
+  border-right: 1px solid #edf1f6;
+}
+
+.management-anchor button {
+  display: block;
+  width: 100%;
+  padding: 10px 18px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #5c6b7c;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+}
+
+.management-anchor button.is-active,
+.management-anchor button:hover {
+  border-left-color: #1476e8;
+  background: #edf5ff;
+  color: #1268d5;
+}
+
+.management-detail-body {
+  min-width: 0;
+  padding: 18px;
+}
+
+.management-detail-section + .management-detail-section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1f6;
+}
+
+.management-detail-section h3 {
+  margin: 0 0 14px;
+  color: #26364a;
+  font-size: 14px;
+}
+
+.management-definition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 14px 24px;
+}
+
+.management-definition-grid dt {
+  color: #8a98a9;
+  font-size: 12px;
+}
+
+.management-definition-grid dd {
+  margin: 4px 0 0;
+  color: #26364a;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .management-filter {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+  .management-definition-grid {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .management-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .management-filter {
+    grid-template-columns: 1fr;
+  }
+  .management-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .management-anchor {
+    display: flex;
+    overflow: auto;
+    border-right: 0;
+    border-bottom: 1px solid #edf1f6;
+  }
+  .management-anchor button {
+    min-width: max-content;
+    border-bottom: 3px solid transparent;
+    border-left: 0;
+  }
+  .management-anchor button.is-active,
+  .management-anchor button:hover {
+    border-bottom-color: #1476e8;
+    border-left-color: transparent;
+  }
+  .management-definition-grid {
+    grid-template-columns: 1fr;
+  }
+}

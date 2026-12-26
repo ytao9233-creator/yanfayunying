@@ -1,0 +1,40 @@
+node_modules
+dist
+.turbo
+.env*
+**/.env*
+.DS_Store
+*.local
+src/.erp
+.vitepress
+.agent
+*log.txt
+.boe*
+fes*
+*.log
+# .trellis runtime only (keep spec/, workspace/, tasks/ tracked)
+.trellis/.backup-*
+.trellis/.cache/
+.trellis/.developer
+.trellis/.runtime/
+.trellis/worktrees/
+.trellis/**/__pycache__/
+.trellis/**/*.pyc
+.claude/*
+!.claude/skills
+.claude/skills/*
+!.claude/skills/release
+*.tgz
+.trellis.bak/
+
+# Generated local previews and deliverables
+/*.html
+deliverables/
+.codex-case8-build/
+.codex-case8-edit.mjs
+
+# OMO workspace (added by boecode)
+.omo/
+
+# CodeGraph local index (added by boecode)
+.codegraph/

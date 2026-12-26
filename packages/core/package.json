@@ -1,0 +1,52 @@
+{
+  "name": "@boe/core",
+  "version": "0.3.2",
+  "main": "dist/index.mjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.mts",
+  "scripts": {
+    "build": "tsup"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.mts",
+      "import": "./dist/cli.mjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "hookable": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "zod": "catalog:",
+    "@boe/compiler": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

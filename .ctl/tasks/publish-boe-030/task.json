@@ -1,0 +1,22 @@
+{
+  "gates": [
+    "cargo_test"
+  ],
+  "id": "publish-boe-030",
+  "is_archived": false,
+  "is_held": false,
+  "last_event_seq": 9,
+  "objective": "Build-verify and publish all @boe/* + boe packages at 0.3.0 to the internal registry (npmcto).",
+  "phase": "completed",
+  "read_scope": [
+    ".changeset",
+    "packages"
+  ],
+  "risk_triggers": [],
+  "schema": "control.task-view.v1",
+  "write_allow": [
+    ".changeset",
+    "packages"
+  ],
+  "write_deny": []
+}

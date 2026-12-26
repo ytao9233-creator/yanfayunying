@@ -1,0 +1,90 @@
+.tiny-select-dropdown {
+  background-color: #fff;
+}
+.tiny-input__inner::placeholder {
+  color: #909399;
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown {
+  --tv-SelectDropdown-bg-color: #212938;
+  --tv-SelectDropdown-text-color: rgba(255, 255, 255, 0.85);
+  --tv-SelectDropdown-text-color-tip: rgba(255, 255, 255, 0.5);
+  --tv-SelectDropdown-border-color-divider: rgba(255, 255, 255, 0.1);
+  --tv-SelectDropdown-icon-color: rgba(255, 255, 255, 0.5);
+  --tv-SelectDropdown-icon-color-hover: rgba(255, 255, 255, 0.85);
+  --tv-SelectDropdown-icon-color-static: rgba(255, 255, 255, 0.85);
+  background-color: #212938;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-select-dropdown__item {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-select-dropdown__item:hover {
+  background-color: #2e374a;
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-select-dropdown__item.selected {
+  color: #409eff;
+  background-color: rgba(64, 158, 255, 0.1);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-select-dropdown__item.is-disabled {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+:root[theme-mode='dark'] .tiny-input__inner::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown__wrap {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown__empty {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-scrollbar__bar {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-input__inner {
+  /* background-color: #2e374a; */
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-input__inner:focus {
+  border-color: #409eff;
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-svg {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+:root[theme-mode='dark'] .tiny-select-dropdown .tiny-select__top-create {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[theme-mode='dark'] .tiny-option {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+:root[theme-mode='dark'] .tiny-option:hover {
+  background-color: #2e374a;
+}
+
+:root[theme-mode='dark'] .tiny-option.selected {
+  color: #409eff;
+  background-color: rgba(64, 158, 255, 0.1);
+}
+
+:root[theme-mode='dark'] .tiny-option.is-disabled {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+:root[theme-mode='dark'] .tiny-option-group__title {
+  color: rgba(255, 255, 255, 0.5);
+}

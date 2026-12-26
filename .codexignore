@@ -1,0 +1,6 @@
+# 直接打开本工程时同样跳过依赖和构建产物
+node_modules/
+dist/
+.turbo/
+.vite/
+*.zip

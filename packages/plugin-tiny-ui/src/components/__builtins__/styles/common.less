@@ -1,0 +1,29 @@
+@formily-prefix: formily-opentiny;
+@namespace: tiny;
+@import './opentiny.less';
+
+@--color-primary: var(--ti-common-color-primary-normal, #5e7ce0);
+@--border-width-base: 1px;
+@--border-color-hover: var(--ti-common-color-line-hover, #5e7ce0);
+
+.active {
+  border-color: @--color-primary;
+  outline: 0;
+  border-right-width: @--border-width-base !important;
+}
+
+.hover {
+  border-color: @--border-color-hover;
+  outline: 0;
+  border-right-width: @--border-width-base !important;
+}
+
+@--font-size-extra-small: var(--ti-common-font-size-base, 12px);
+@--font-size-extra-large: var(--ti-common-font-size-4, 20px);
+@--font-size-large: var(--ti-common-font-size-2, 16px);
+@--font-size-medium: var(--ti-common-font-size-1, 14px);
+@--font-size-small: var(--ti-common-font-size-base, 12px);
+
+.tiny-select-dropdown__empty {
+  color: #d7dae0 !important;
+}

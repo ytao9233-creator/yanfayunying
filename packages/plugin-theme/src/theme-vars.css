@@ -1,0 +1,604 @@
+:root,
+:root[theme-mode='light'] {
+  /* 颜色色值定义，切换主题色会自动更改这里的定义值 */
+  --color-primary-hue-1: #e6f2ff;
+  --color-primary-hue-2: #b8dbff;
+  --color-primary-hue-3: #8ac5ff;
+  --color-primary-hue-4: #5caeff;
+  --color-primary-hue-5: #2e98ff;
+  --color-primary-hue-6: #0081ff;
+  --color-primary-hue-7: #0070de;
+  --color-primary-hue-8: #005eba;
+  --color-primary-hue-9: #004b94;
+  --color-primary-hue-10: #00366b;
+
+  --color-black-hue-0: #ffffff;
+  --color-black-hue-1: #f5f7fa;
+  --color-black-hue-2: #f0f2f5;
+  --color-black-hue-3: #e1e4eb;
+  --color-black-hue-4: #d7dae0;
+  --color-black-hue-5: #c0c4cc;
+  --color-black-hue-6: #909399;
+  --color-black-hue-7: #606266;
+  --color-black-hue-8: #303133;
+  --color-black-hue-9: #000000;
+
+  --color-success-hue-1: #e6fff2;
+  --color-success-hue-2: #9df5c6;
+  --color-success-hue-3: #6fe8a7;
+  --color-success-hue-4: #46db8c;
+  --color-success-hue-5: #21cf72;
+  --color-success-hue-6: #00c25b;
+  --color-success-hue-7: #009c49;
+  --color-success-hue-8: #007537;
+  --color-success-hue-9: #004f25;
+  --color-success-hue-10: #002913;
+
+  --color-warning-hue-1: #fff7e6;
+  --color-warning-hue-2: #ffe0a3;
+  --color-warning-hue-3: #ffd37a;
+  --color-warning-hue-4: #ffc552;
+  --color-warning-hue-5: #ffb829;
+  --color-warning-hue-6: #ffaa00;
+  --color-warning-hue-7: #d99100;
+  --color-warning-hue-8: #b37700;
+  --color-warning-hue-9: #8c5d00;
+  --color-warning-hue-10: #664400;
+
+  --color-danger-hue-1: #fff2f0;
+  --color-danger-hue-2: #ffdad6;
+  --color-danger-hue-3: #ffb5ad;
+  --color-danger-hue-4: #ff9185;
+  --color-danger-hue-5: #f26657;
+  --color-danger-hue-6: #e6412e;
+  --color-danger-hue-7: #bf2d1d;
+  --color-danger-hue-8: #991d0f;
+  --color-danger-hue-9: #731106;
+  --color-danger-hue-10: #4d0a03;
+
+  --color-primary-hover: var(--color-primary-hue-5);
+  --color-primary-active: var(--color-primary-hue-7);
+
+  --color-danger-hover: var(--color-danger-hue-5);
+  --color-danger-active: var(--color-danger-hue-7);
+
+  --color-success-hover: var(--color-success-hue-5);
+  --color-success-active: var(--color-success-hue-7);
+
+  --color-warning-hover: var(--color-warning-hue-5);
+  --color-warning-active: var(--color-warning-hue-7);
+
+  --color-yellow-hue-1: #fae20a;
+
+  /* 规范：文本颜色 */
+  --text-hue-1: #303133;
+  --text-hue-2: #606266;
+  --text-hue-3: #909399;
+  --text-hue-4: #c0c4cc;
+  --text-hue-5: var(--color-primary-hue-6);
+  --text-hue-6: var(--color-danger-hue-6);
+
+  /* 规范：背景颜色 */
+  --bg-hue-1: #fcfcfc;
+  --bg-hue-2: #e1e4eb;
+  --bg-card-hue-1: #f5f7fa;
+  --bg-card-hue-2: #f0f2f5;
+  --bg-card-hue-3: #e1e4eb;
+
+  /* 规范：按钮颜色 */
+  --btn-hue-1: var(--color-primary-hue-7);
+  --btn-hue-2: var(--color-primary-hue-6);
+  --btn-hue-3: var(--color-primary-hue-5);
+  --btn-hue-4: var(--color-primary-hue-2);
+  --btn-hue-5: var(--color-primary-hue-2);
+  --btn-hue-6: var(--color-primary-hue-1);
+  --btn-hue-7: #f0f2f5;
+  --btn-hue-8: #f5f7fa;
+  --btn-hue-9: var(--color-danger-hue-6);
+  --btn-hue-10: var(--color-success-hue-6);
+
+  /* 规范：图标颜色 */
+  --icon-hub-1: #303133;
+  --icon-hub-2: #606266;
+  --icon-hub-3: #909399;
+  --icon-hub-4: #c0c4cc;
+  --icon-hub-5: var(--color-primary-hue-6);
+  --icon-menu-hub-1: var(--color-primary-hue-1);
+  --icon-menu-hub-2: var(--color-primary-hue-3);
+  --icon-menu-hub-3: var(--color-primary-hue-4);
+  --icon-menu-hub-4: var(--color-primary-hue-6);
+  --icon-menu-hub-5: #f5f7fa;
+  --icon-menu-hub-6: #c0c4cc;
+  --icon-menu-hub-7: #909399;
+  --icon-menu-hub-8: #606266;
+
+  /* 规范：分割线颜色 */
+  --divider-hue-1: #f0f2f5;
+  --divider-hue-2: #e1e4eb;
+  --divider-hue-3: #d7dae0;
+
+  /* 规范：输入框颜色 */
+  --input-bg-hue-1: #ffffff;
+  --input-bg-hue-2: #f5f7fa;
+  --input-bg-hue-3: #ffffff;
+  --input-bg-hue-4: #f5f7fa;
+  --input-bg-hue-5: #e6f2ff;
+  --input-border-hue-1: #d7dae0;
+  --input-border-hue-2: var(--color-primary-hue-6);
+  --input-border-hue-3: var(--color-danger-hue-6);
+  --input-border-hue-4: var(--color-success-hue-6);
+
+  /* 规范：图表颜色 */
+  --chart-line-hue-1: #e1e4eb;
+  --chart-line-hue-2: #f0f2f5;
+  --chart-color-hue-1: var(--color-danger-hue-6);
+  --chart-color-hue-2: var(--color-danger-hue-1);
+  --chart-color-hue-3: var(--color-warning-hue-6);
+  --chart-color-hue-4: var(--color-warning-hue-1);
+  --chart-color-hue-5: var(--color-yellow-hue-1);
+  --chart-color-hue-6: var(--color-warning-hue-1);
+  --chart-color-hue-7: var(--color-success-hue-6);
+  --chart-color-hue-8: var(--color-warning-hue-1);
+  --chart-color-hue-9: var(--color-primary-hue-6);
+  --chart-color-hue-10: var(--color-primary-hue-1);
+
+  /* 组件库：背景颜色 */
+  --bg-color-hue-1: #ffffff;
+  --bg-color-hue-2: #fff;
+  --bg-color-hue-3: #e1e4eb;
+  --bg-color-hue-4: #e6f2ff;
+  --bg-color-hue-5: #4b576e;
+  --bg-color-hue-6: #5b6780;
+  --bg-color-db9-b1: #f5f7fa;
+  --bg-color-db8-b1: #f5f7fa;
+  --bg-color-db8-b0: #ffffff;
+  --bg-color-db9-b0: #ffffff;
+  --bg-color-hover: var(--color-primary-hue-1);
+  --bg-color-active: var(--color-primary-hue-1);
+
+  /* 组件库文档色值（项目中不使用） */
+  --docpage-bg-color: #ffffff;
+  --docpage-bg-color-hover: #f9fafc;
+  --docpage-purple-dark-bg-color: #99a9bf;
+  --docpage-purple-bg-color: #d3dce6;
+  --docpage-purple-light-bg-color: #e5e9f2;
+  --docpage-border-color: #eaeefb;
+  --docpage-code-bg-color: #fafafa;
+  --docpage-img-filter: none;
+  --docpage-card-border-color: #ebeef5;
+  --docpage-theme-switch-bg: #f0f2f5;
+
+  /* 滚动条颜色 */
+  --scroll-thumb-bg-color: #c0c4cc;
+  --scroll-track-bg-color: transparent;
+
+  /* 边框阴影 */
+  --box-shadow-base:
+    0px -2px 4px 0px #00000003, 0px 4px 4px 0px #0000000a, 0px 1px 10px 2px #0000000a;
+  --box-shadow-medium:
+    0px -2px 8px 0px #00000005, 0px 8px 14px 2px #0000000f, 0px 5px 5px -3px #0000000d;
+  --box-shadow-large:
+    0px -2px 10px 0px #00000005, 0px 16px 24px 0px #00000008, 0px 8px 32px -5px #00000014;
+
+  /* 组件库：边框颜色 */
+  --border-color-base: #d7dae0;
+  --border-color-light: #dcdfe6;
+  --border-color-lighter: #ebeef5;
+
+  /* 组件库：文本颜色 */
+  --color-text-primary: #303133;
+  --color-text-regular: #606266;
+  --color-text-secondary: #909399;
+  --color-text-placeholder: #c0c4cc;
+
+  /* 组件库：边框圆角 */
+  --border-radius-small: 2px;
+  --border-radius-base: 4px;
+  --border-radius-medium: 6px;
+  --border-radius-large: 8px;
+  --border-radius-zero: 2px;
+  --border-radius-round: 20px;
+
+  /* 组件库：禁用状态背景颜色 */
+  --disabled-fill-base: #f5f7fa;
+
+  /* 组件库：各组件颜色 */
+  --button-plain-bg-hover-color: #ffffff;
+  --button-plain-bg-active-color: #ffffff;
+  --button-plain-primary-bg-hover-color: var(--color-primary-hue-1);
+  --button-plain-primary-bg-active-color: var(--color-primary-hue-2);
+  --button-plain-success-bg-hover-color: var(--color-success-hue-1);
+  --button-plain-success-bg-active-color: var(--color-success-hue-2);
+  --button-plain-info-bg-hover-color: var(--color-black-hue-1);
+  --button-plain-info-bg-active-color: var(--color-black-hue-2);
+  --button-plain-warning-bg-hover-color: var(--color-warning-hue-1);
+  --button-plain-warning-bg-active-color: var(--color-warning-hue-2);
+  --button-plain-danger-bg-hover-color: var(--color-danger-hue-1);
+  --button-plain-danger-bg-active-color: var(--color-danger-hue-2);
+  --button-disabled-bg-color: #ffffff;
+  --button-disabled-border-color: var(--color-black-hue-4);
+  --button-primary-bg-color-hover: var(--color-primary-hue-5);
+  --button-success-bg-color-hover: var(--color-success-hue-5);
+  --button-warning-bg-color-hover: var(--color-warning-hue-5);
+  --button-danger-bg-color-hover: var(--color-danger-hue-5);
+  --button-info-bg-color-hover: var(--color-black-hue-5);
+  --button-primary-bg-color-active: var(--color-primary-hue-7);
+  --button-success-bg-color-active: var(--color-success-hue-7);
+  --button-warning-bg-color-active: var(--color-warning-hue-7);
+  --button-danger-bg-color-active: var(--color-danger-hue-7);
+  --button-info-bg-color-active: var(--color-black-hue-7);
+  --button-primary-bg-color-disabled: var(--color-primary-hue-3);
+  --button-success-bg-color-disabled: var(--color-success-hue-3);
+  --button-warning-bg-color-disabled: var(--color-warning-hue-3);
+  --button-danger-bg-color-disabled: var(--color-danger-hue-3);
+  --button-info-bg-color-disabled: var(--color-black-hue-3);
+  --button-disabled-text-color: #ffffff;
+  --tag-info-dark-bg-color: #2e374a;
+  --tag-info-light-bg-color: #f5f7fa;
+  --tag-info-dark-border-color: #d7dae0;
+  --tag-primary-light-bg-color: var(--color-primary-hue-1);
+  --tag-success-light-bg-color: var(--color-success-hue-1);
+  --tag-warning-light-bg-color: var(--color-warning-hue-1);
+  --tag-danger-light-bg-color: var(--color-danger-hue-1);
+  --layout-header-bg-color: #fcfcfc;
+  --menu-horizontal-border-color: #e6e6e6;
+  --menu-horizontal-item-active-bg-color: linear-gradient(180deg, transparent 0%, #ffffff40 100%);
+  --menu-vertical-bg-color: linear-gradient(
+    180deg,
+    var(--color-primary-hue-8) 0%,
+    var(--color-primary-hue-9) 100%
+  );
+  --dropdown-menu-bg-color: #fff;
+  --dropdown-menu-bg-hover-color: var(--color-primary-hue-1);
+  --tooltip-fill: #303133;
+  --table-row-bg-color: #fcfcfc;
+  --table-row-striped-bg-color: #f0f2f5;
+  --table-header-bg-color: #f5f7fa;
+  --table-border-color: #e1e4eb;
+  --alert-success-light-bg-color: var(--color-success-hue-1);
+  --alert-warning-light-bg-color: var(--color-warning-hue-1);
+  --alert-danger-light-bg-color: var(--color-danger-hue-1);
+  --alert-info-light-bg-color: var(--color-primary-hue-1);
+  --alert-success-light-border-color: var(--color-success-hue-6);
+  --alert-warning-light-border-color: var(--color-warning-hue-6);
+  --alert-danger-light-border-color: var(--color-danger-hue-6);
+  --alert-info-light-border-color: var(--color-primary-hue-6);
+  --loading-mask-bg-color: #ffffffe6;
+  --message-bg-color: #ffffff;
+  --notification-bg-color: #ffffff;
+  --timeline-gap-bg-color: #ffffff;
+  --calendar-bg-color: #ffffff;
+  --calendar-bg-hover-color: var(--color-primary-hue-1);
+  --calendar-bg-active-color: var(--color-black-hue-1);
+  --slider-button-bg-color: #ffffff;
+  --slider-disable-color: #b8dbff;
+  --switch-off-bg-color: #d7dae0;
+  --switch-on-bg-color: var(--color-primary-hue-6);
+  --checkbox-button-checked-bg-color: var(--color-primary-hue-1);
+  --datepicker-inrange-input-bg-color: #ffffff;
+  --datepicker-inrange-background-color: var(--color-primary-hue-1);
+  --input-focus-shadow-color: var(--color-primary-hue-1);
+  --input-icon-color: #c0c4cc;
+  --progress-bar-outer-bg-color: #ebeef5;
+  --tree-bg-color: #fff;
+  --tree-node-focus-bg-color: var(--bg-color-active);
+  --empty-icon-color: #e1e4eb;
+  --tabs-nav-divider-color: var(--border-color-lighter);
+  --steps-line-color: #e1e4eb;
+  --steps-wait-text-color: #c0c4cc;
+  --steps-finish-text-color: #909399;
+  --backtop-bg-hover-color: var(--color-primary-hue-1);
+  --image-actions-bg-color: var(--color-black-hue-7);
+  --divider-bg-color: #f0f2f5;
+  --timepicker-panel-active-bg-color: var(--color-black-hue-1);
+}
+
+:root[theme-mode='dark'] {
+  /* 颜色色值定义，切换主题色会自动更改这里的定义值 */
+  --color-primary-hue-1: #e6f2ff;
+  --color-primary-hue-2: #b8dbff;
+  --color-primary-hue-3: #8ac5ff;
+  --color-primary-hue-4: #5caeff;
+  --color-primary-hue-5: #2e98ff;
+  --color-primary-hue-6: #0081ff;
+  --color-primary-hue-7: #0070de;
+  --color-primary-hue-8: #005eba;
+  --color-primary-hue-9: #004b94;
+  --color-primary-hue-10: #00366b;
+
+  --color-black-hue-0: #141924;
+  --color-black-hue-1: #212938;
+  --color-black-hue-2: #2e374a;
+  --color-black-hue-3: #3c475c;
+  --color-black-hue-4: #4b576e;
+  --color-black-hue-5: #5b6780;
+  --color-black-hue-6: #6b7891;
+  --color-black-hue-7: #7e8aa3;
+  --color-black-hue-8: #919db5;
+  --color-black-hue-9: #a5b0c7;
+
+  --color-black-05: rgba(225, 225, 225, 0.05); /* 5%不透明白 → 极深灰 */
+  --color-black-10: rgba(225, 225, 225, 0.1); /* 10%不透明白 → 深灰 */
+  --color-black-15: rgba(225, 225, 225, 0.15); /* 15%不透明白 → 中深灰 */
+  --color-black-20: rgba(225, 225, 225, 0.2); /* 20%不透明白 → 偏深灰 */
+  --color-black-25: rgba(225, 225, 225, 0.25); /* 25%不透明白 → 中度灰 */
+  --color-black-30: rgba(225, 225, 225, 0.3); /* 30%不透明白 → 偏中灰 */
+  --color-black-35: rgba(225, 225, 225, 0.35); /* 35%不透明白 → 中浅灰 */
+  --color-black-40: rgba(225, 225, 225, 0.4); /* 40%不透明白 → 浅灰（50%灰） */
+  --color-black-45: rgba(225, 225, 225, 0.45); /* 45%不透明白 → 更浅灰 */
+  --color-black-50: rgba(225, 225, 225, 0.5); /* 50%不透明白 → 浅灰色 */
+  --color-black-55: rgba(225, 225, 225, 0.55); /* 55%不透明白 → 极浅灰 */
+  --color-black-60: rgba(225, 225, 225, 0.6); /* 60%不透明白 → 接近白的浅灰 */
+  --color-black-65: rgba(225, 225, 225, 0.65); /* 65%不透明白 → 很浅的灰 */
+  --color-black-70: rgba(225, 225, 225, 0.7); /* 70%不透明白 → 极浅灰（近白） */
+  --color-black-75: rgba(225, 225, 225, 0.75); /* 75%不透明白 → 近乎白色 */
+  --color-black-80: rgba(225, 225, 225, 0.8); /* 80%不透明白 → 微灰的白 */
+  --color-black-85: rgba(225, 225, 225, 0.85); /* 85%不透明白 → 极微灰的白 */
+  --color-black-90: rgba(225, 225, 225, 0.9); /* 90%不透明白 → 接近纯白 */
+  --color-black-95: rgba(225, 225, 225, 1); /* 95%不透明白 → 几乎纯白 */
+
+  --color-success-hue-1: #e6fff2;
+  --color-success-hue-2: #9df5c6;
+  --color-success-hue-3: #6fe8a7;
+  --color-success-hue-4: #46db8c;
+  --color-success-hue-5: #21cf72;
+  --color-success-hue-6: #00c25b;
+  --color-success-hue-7: #009c49;
+  --color-success-hue-8: #007537;
+  --color-success-hue-9: #004f25;
+  --color-success-hue-10: #002913;
+
+  --color-warning-hue-1: #fff7e6;
+  --color-warning-hue-2: #ffe0a3;
+  --color-warning-hue-3: #ffd37a;
+  --color-warning-hue-4: #ffc552;
+  --color-warning-hue-5: #ffb829;
+  --color-warning-hue-6: #ffaa00;
+  --color-warning-hue-7: #d99100;
+  --color-warning-hue-8: #b37700;
+  --color-warning-hue-9: #8c5d00;
+  --color-warning-hue-10: #664400;
+
+  --color-danger-hue-1: #fff2f0;
+  --color-danger-hue-2: #ffdad6;
+  --color-danger-hue-3: #ffb5ad;
+  --color-danger-hue-4: #ff9185;
+  --color-danger-hue-5: #f26657;
+  --color-danger-hue-6: #e6412e;
+  --color-danger-hue-7: #bf2d1d;
+  --color-danger-hue-8: #991d0f;
+  --color-danger-hue-9: #731106;
+  --color-danger-hue-10: #4d0a03;
+
+  --color-primary-hover: var(--color-primary-hue-7);
+  --color-primary-active: var(--color-primary-hue-5);
+
+  --color-danger-hover: var(--color-danger-hue-7);
+  --color-danger-active: var(--color-danger-hue-5);
+
+  --color-success-hover: var(--color-success-hue-7);
+  --color-success-active: var(--color-success-hue-5);
+
+  --color-warning-hover: var(--color-warning-hue-7);
+  --color-warning-active: var(--color-warning-hue-5);
+
+  --color-yellow-hue-1: #fae20a;
+
+  /* 规范：文本颜色 */
+  --text-hue-1: #ffffffd9;
+  --text-hue-2: #ffffffa6;
+  --text-hue-3: #ffffff73;
+  --text-hue-4: #ffffff40;
+  --text-hue-5: var(--color-primary-hue-6);
+  --text-hue-6: var(--color-danger-hue-6);
+
+  /* 规范：背景颜色 */
+  --bg-hue-1: #212938;
+  --bg-hue-2: #141924;
+  --bg-card-hue-1: #2e374a;
+  --bg-card-hue-2: #3c475c;
+  --bg-card-hue-3: #4b576e;
+
+  /* 规范：按钮颜色 */
+  --btn-hue-1: var(--color-primary-hue-6);
+  --btn-hue-2: var(--color-primary-hue-5);
+  --btn-hue-3: var(--color-primary-hue-7);
+  --btn-hue-4: #2e374a;
+  --btn-hue-5: #141924;
+  --btn-hue-6: #2e374a;
+  --btn-hue-7: #141924;
+  --btn-hue-8: #2e374a;
+  --btn-hue-9: var(--color-danger-hue-6);
+  --btn-hue-10: var(--color-success-hue-6);
+
+  /* 规范：图标颜色 */
+  --icon-hub-1: #ffffffd9;
+  --icon-hub-2: #ffffffa6;
+  --icon-hub-3: #ffffff73;
+  --icon-hub-4: #ffffff40;
+  --icon-hub-5: var(--color-primary-hue-6);
+  --icon-menu-hub-1: var(--color-primary-hue-8);
+  --icon-menu-hub-2: var(--color-primary-hue-6);
+  --icon-menu-hub-3: var(--color-primary-hue-4);
+  --icon-menu-hub-4: var(--color-primary-hue-3);
+  --icon-menu-hub-5: #303133;
+  --icon-menu-hub-6: #606266;
+  --icon-menu-hub-7: #909399;
+  --icon-menu-hub-8: #c0c4cc;
+
+  /* 规范：分割线颜色 */
+  --divider-hue-1: #ffffff26;
+  --divider-hue-2: #ffffff26;
+  --divider-hue-3: #ffffff40;
+
+  /* 规范：输入框颜色 */
+  --input-bg-hue-1: #141924;
+  --input-bg-hue-2: #2e374a;
+  --input-bg-hue-3: #212938;
+  --input-bg-hue-4: #2e374a;
+  --input-bg-hue-5: #2e374a;
+  --input-border-hue-1: #ffffff40;
+  --input-border-hue-2: var(--color-primary-hue-6);
+  --input-border-hue-3: var(--color-danger-hue-6);
+  --input-border-hue-4: var(--color-success-hue-6);
+
+  /* 规范：图表颜色 */
+  --chart-line-hue-1: #ffffff26;
+  --chart-line-hue-2: #ffffff1a;
+  --chart-color-hue-1: var(--color-danger-hue-6);
+  --chart-color-hue-2: #e5e6412e;
+  --chart-color-hue-3: var(--color-warning-hue-6);
+  --chart-color-hue-4: #e6412e1a;
+  --chart-color-hue-5: var(--color-yellow-hue-1);
+  --chart-color-hue-6: #ffaa001a;
+  --chart-color-hue-7: var(--color-success-hue-6);
+  --chart-color-hue-8: #00c25b1a;
+  --chart-color-hue-9: var(--color-primary-hue-6);
+  --chart-color-hue-10: #0081ff1a;
+
+  /* 组件库：背景颜色 */
+  --bg-color-hue-1: #141924;
+  --bg-color-hue-2: #212938;
+  --bg-color-hue-3: #2e374a;
+  --bg-color-hue-4: #3c475c;
+  --bg-color-hue-5: #4b576e;
+  --bg-color-hue-6: #5b6780;
+  --bg-color-db9-b1: #212938;
+  --bg-color-db8-b1: #2e374a;
+  --bg-color-db8-b0: #2e374a;
+  --bg-color-db9-b0: #212938;
+  --bg-color-hover: #3c475c;
+  --bg-color-active: #141924;
+
+  /* 组件库文档色值（项目中不使用） */
+  --docpage-bg-color: #141924;
+  --docpage-bg-color-hover: #070808;
+  --docpage-purple-dark-bg-color: #0081ff66;
+  --docpage-purple-bg-color: #0081ff33;
+  --docpage-purple-light-bg-color: #0081ff1a;
+  --docpage-border-color: #2e374a;
+  --docpage-code-bg-color: #2e374a;
+  --docpage-img-filter: invert(1);
+  --docpage-card-border-color: #2e374a;
+  --docpage-theme-switch-bg: #212938;
+
+  /* 滚动条颜色 */
+  --scroll-thumb-bg-color: #4b576e;
+  --scroll-track-bg-color: #212938;
+
+  /* 边框阴影 */
+  --box-shadow-base:
+    0px -2px 4px 0px #0000001a, 0px 1px 4px -2px #0000004d, 0px 4px 10px 2px #0000004d;
+  --box-shadow-medium:
+    0px -2px 8px 0px #00000033, 0px 3px 5px -4px #00000033, 0px 9px 14px 0px #00000066;
+  --box-shadow-large:
+    0px -2px 10px 0px #00000033, 0px 6px 24px -8px #00000033, 0px 8px 32px 16px #0000004d;
+
+  /* 组件库：边框颜色 */
+  --border-color-base: #ffffff26;
+  --border-color-light: #ffffff40;
+  --border-color-lighter: #ffffff40;
+
+  /* 组件库：文本颜色 */
+  --color-text-primary: #ffffffd9;
+  --color-text-regular: #ffffffa6;
+  --color-text-secondary: #ffffff73;
+  --color-text-placeholder: #ffffff40;
+
+  /* 组件库：边框圆角 */
+  --border-radius-small: 2px;
+  --border-radius-base: 4px;
+  --border-radius-medium: 6px;
+  --border-radius-large: 8px;
+  --border-radius-zero: 2px;
+  --border-radius-round: 20px;
+
+  /* 组件库：禁用状态背景颜色 */
+  --disabled-fill-base: #2e374a;
+
+  /* 组件库：各组件颜色 */
+  --button-plain-bg-hover-color: #2e374a;
+  --button-plain-bg-active-color: #141924;
+  --button-plain-primary-bg-hover-color: var(--color-primary-hue-9);
+  --button-plain-primary-bg-active-color: var(--color-primary-hue-8);
+  --button-plain-success-bg-hover-color: #00c25b73;
+  --button-plain-success-bg-active-color: #00c25b40;
+  --button-plain-info-bg-hover-color: #4b576e;
+  --button-plain-info-bg-active-color: #3c475c;
+  --button-plain-warning-bg-hover-color: #ffaa0073;
+  --button-plain-warning-bg-active-color: #ffaa0040;
+  --button-plain-danger-bg-hover-color: #e6412e73;
+  --button-plain-danger-bg-active-color: #e6412e40;
+  --button-disabled-bg-color: #ffffff1a;
+  --button-disabled-border-color: #ffffff40;
+  --button-primary-bg-color-hover: var(--color-primary-hue-5);
+  --button-success-bg-color-hover: var(--color-success-hue-5);
+  --button-warning-bg-color-hover: var(--color-warning-hue-5);
+  --button-danger-bg-color-hover: var(--color-danger-hue-5);
+  --button-info-bg-color-hover: var(--color-black-hue-5);
+  --button-primary-bg-color-active: var(--color-primary-hue-7);
+  --button-success-bg-color-active: var(--color-success-hue-7);
+  --button-warning-bg-color-active: var(--color-warning-hue-7);
+  --button-danger-bg-color-active: var(--color-danger-hue-7);
+  --button-info-bg-color-active: var(--color-black-hue-7);
+  --button-primary-bg-color-disabled: var(--color-primary-hue-8);
+  --button-success-bg-color-disabled: var(--color-success-hue-8);
+  --button-warning-bg-color-disabled: var(--color-warning-hue-8);
+  --button-danger-bg-color-disabled: var(--color-danger-hue-8);
+  --button-info-bg-color-disabled: var(--color-black-hue-8);
+  --button-disabled-text-color: #ffffff40;
+  --tag-info-dark-bg-color: #2e374a;
+  --tag-info-light-bg-color: #3c475c;
+  --tag-info-dark-border-color: #ffffff40;
+  --tag-primary-light-bg-color: var(--color-primary-hue-10);
+  --tag-success-light-bg-color: var(--color-success-hue-10);
+  --tag-warning-light-bg-color: var(--color-warning-hue-10);
+  --tag-danger-light-bg-color: var(--color-danger-hue-10);
+  --layout-header-bg-color: #212938;
+  --menu-horizontal-border-color: #141924;
+  --menu-horizontal-item-active-bg-color: linear-gradient(180deg, transparent 0%, #0081ff40 100%);
+  --menu-vertical-bg-color: linear-gradient(180deg, #2e374a 0%, #212938 100%);
+  --dropdown-menu-bg-color: #212938;
+  --dropdown-menu-bg-hover-color: #2e374a;
+  --tooltip-fill: #2e374a;
+  --table-row-bg-color: #212938;
+  --table-row-striped-bg-color: #3c475c;
+  --table-header-bg-color: #2e374a;
+  --table-border-color: #ffffff26;
+  --alert-success-light-bg-color: var(--color-success-hue-10);
+  --alert-warning-light-bg-color: var(--color-warning-hue-10);
+  --alert-danger-light-bg-color: var(--color-danger-hue-10);
+  --alert-info-light-bg-color: var(--color-primary-hue-10);
+  --alert-success-light-border-color: var(--color-success-hue-9);
+  --alert-warning-light-border-color: var(--color-warning-hue-9);
+  --alert-danger-light-border-color: var(--color-danger-hue-9);
+  --alert-info-light-border-color: var(--color-primary-hue-9);
+  --loading-mask-bg-color: #00000073;
+  --message-bg-color: #212938;
+  --notification-bg-color: #212938;
+  --timeline-gap-bg-color: #141924;
+  --calendar-bg-color: #212938;
+  --calendar-bg-hover-color: #2e374a;
+  --calendar-bg-active-color: #141924;
+  --slider-button-bg-color: #212938;
+  --slider-disable-color: #00366b;
+  --switch-off-bg-color: #2e374a;
+  --switch-on-bg-color: var(--color-primary-hue-6);
+  --checkbox-button-checked-bg-color: #00366b;
+  --datepicker-inrange-input-bg-color: #212938;
+  --datepicker-inrange-background-color: #2e374a;
+  --input-focus-shadow-color: transparent;
+  --input-icon-color: #ffffff73;
+  --progress-bar-outer-bg-color: #2e374a;
+  --tree-bg-color: #212938;
+  --tree-node-focus-bg-color: #2e374a;
+  --empty-icon-color: #5b6780;
+  --tabs-nav-divider-color: #ffffff26;
+  --steps-line-color: #ffffff26;
+  --steps-wait-text-color: #ffffff40;
+  --steps-finish-text-color: #ffffff73;
+  --backtop-bg-hover-color: var(--color-black-hue-3);
+  --image-actions-bg-color: var(--color-black-hue-2);
+  --divider-bg-color: #ffffff26;
+  --timepicker-panel-active-bg-color: var(--color-black-hue-0);
+}

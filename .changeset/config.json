@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.4/schema.json",
+  "changelog": "@changesets/changelog-git",
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    ["@boe/shared", "@boe/build-utils", "@boe/compiler", "@boe/runtime", "@boe/core", "@boe/cli", "@boe/preset-buildin", "boe", "@boe/plugin-request", "@boe/plugin-router", "@boe/plugin-model", "@boe/plugin-enums", "@boe/plugin-access", "@boe/plugin-icon", "@boe/plugin-track", "@boe/plugin-theme", "@boe/plugin-tiny-ui"]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}

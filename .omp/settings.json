@@ -1,0 +1,7 @@
+{
+  "skills": {
+    "autoLoad": [
+      ".omp/skills/control-guard/SKILL.md"
+    ]
+  }
+}
