@@ -10,6 +10,7 @@ import {
 import { IconChevronLeft } from '@opentiny/vue-icon'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import TaskTable from '../components/TaskTable.vue'
+import TaskEditor from '../components/TaskEditor.vue'
 import SortHandle from '../components/SortHandle.vue'
 import {
   cloneData,
@@ -38,6 +39,10 @@ const draft = ref(cloneData(initial.data))
 const editing = ref(false)
 const data = computed(() => (editing.value ? draft.value : saved.value))
 const collapsed = ref(new Set<string>())
+const allCollapsed = computed(
+  () =>
+    data.value.goals.length > 0 && data.value.goals.every((goal) => collapsed.value.has(goal.id))
+)
 const message = ref(initial.error || '')
 const messageError = ref(Boolean(initial.error))
 const confirmOpen = ref(false)
@@ -269,10 +274,14 @@ function bindProject() {
       {{ message }}<button type="button" aria-label="关闭提示" @click="message = ''">×</button>
     </div>
     <div class="cm-board-heading">
-      <h2>目标任务总览</h2>
+      <div class="cm-board-title">
+        <span class="cm-board-title-mark" aria-hidden="true"></span>
+        <h2>目标任务总览</h2>
+      </div>
       <div>
-        <TinyButton size="mini" @click="foldAll(false)">全部展开</TinyButton>
-        <TinyButton size="mini" @click="foldAll(true)">全部折叠</TinyButton>
+        <TinyButton size="mini" @click="foldAll(!allCollapsed)">
+          {{ allCollapsed ? '全部展开' : '全部收起' }}
+        </TinyButton>
       </div>
     </div>
     <div class="cm-goals">
@@ -300,45 +309,15 @@ function bindProject() {
             @move="moveGoal(index, $event)"
           />
           <span class="cm-goal-index">目标{{ index + 1 }}</span>
-          <div v-if="editing" class="cm-goal-fields">
-            <label
-              ><span>目标名称</span
-              ><TinyInput
-                v-model="goal.name"
-                type="textarea"
-                :rows="2"
-                resize="vertical"
-                aria-label="目标名称"
-            /></label>
-            <label class="cm-level-field"
-              ><span>目标等级</span
-              ><TinySelect v-model="goal.level" aria-label="目标等级">
-                <TinyOption
-                  v-for="level in ['CTO级', '非CTO级']"
-                  :key="level"
-                  :label="level"
-                  :value="level"
-                /> </TinySelect
-            ></label>
-            <label class="cm-description-field"
-              ><span>目标描述</span
-              ><TinyInput
-                v-model="goal.desc"
-                type="textarea"
-                :rows="2"
-                resize="vertical"
-                aria-label="目标描述"
-            /></label>
-          </div>
-          <div v-else class="cm-goal-summary" @click="toggle(goal.id)">
+          <div v-if="!editing" class="cm-goal-summary" @click="toggle(goal.id)">
             <div>
               <h3>{{ goal.name || '未命名目标' }}</h3>
               <TinyTag class="cm-tag" :class="{ 'cm-tag-brand': goal.level === 'CTO级' }">{{
                 goal.level
               }}</TinyTag>
-              <span v-if="collapsed.has(goal.id)" class="cm-muted"
-                >{{ goal.tasks.length }} 个任务</span
-              >
+              <span v-if="collapsed.has(goal.id)" class="cm-muted">
+                <span class="cm-task-count">{{ goal.tasks.length }}</span> 个任务
+              </span>
             </div>
             <p>{{ goal.desc || '—' }}</p>
           </div>
@@ -347,11 +326,48 @@ function bindProject() {
             size="mini"
             class="cm-danger"
             @click="remove('该目标', () => data.goals.splice(index, 1))"
-            >删除</TinyButton
+            >删除目标</TinyButton
           >
         </div>
+        <div v-if="editing && !collapsed.has(goal.id)" class="cm-goal-fields">
+          <label
+            ><span>目标名称</span
+            ><TinyInput
+              v-model="goal.name"
+              type="textarea"
+              :rows="2"
+              resize="vertical"
+              aria-label="目标名称"
+          /></label>
+          <label class="cm-level-field"
+            ><span>目标等级</span
+            ><TinySelect v-model="goal.level" aria-label="目标等级">
+              <TinyOption
+                v-for="level in ['CTO级', '非CTO级']"
+                :key="level"
+                :label="level"
+                :value="level"
+              /> </TinySelect
+          ></label>
+          <label class="cm-description-field"
+            ><span>目标描述</span
+            ><TinyInput
+              v-model="goal.desc"
+              type="textarea"
+              :rows="2"
+              resize="vertical"
+              aria-label="目标描述"
+          /></label>
+        </div>
         <div v-if="!collapsed.has(goal.id)" class="cm-goal-body">
+          <TaskEditor
+            v-if="editing"
+            v-model:goal="data.goals[index]"
+            @remove="remove"
+            @bind="openBinding"
+          />
           <TaskTable
+            v-else
             v-model:goal="data.goals[index]"
             :editing="editing"
             @remove="remove"
