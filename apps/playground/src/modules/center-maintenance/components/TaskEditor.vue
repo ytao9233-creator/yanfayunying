@@ -7,6 +7,9 @@ import {
   Tag as TinyTag,
 } from '@opentiny/vue'
 import { computed, ref } from 'vue'
+import BoeDeleteIcon from './BoeDeleteIcon.vue'
+import BoeChevronIcon from './BoeChevronIcon.vue'
+import ProjectStatus from './ProjectStatus.vue'
 import SortHandle from './SortHandle.vue'
 import {
   newDescription,
@@ -60,7 +63,9 @@ function addYear(sub: TaskDescription) {
     <div class="cm-editor-heading">
       <h3>任务与年度目标</h3>
       <span class="cm-muted">{{ goal.tasks.length }} 个任务 · {{ totalAnnual }} 个年度目标</span>
-      <TinyButton type="primary" @click="goal.tasks.push(newTask())">＋ 添加任务</TinyButton>
+      <TinyButton class="cm-edit-add-task" @click="goal.tasks.push(newTask())"
+        >＋ 添加任务</TinyButton
+      >
     </div>
     <article
       v-for="(task, taskIndex) in goal.tasks"
@@ -82,7 +87,7 @@ function addYear(sub: TaskDescription) {
           :aria-expanded="!folded.has(task.id)"
           @click="toggle(task.id)"
         >
-          {{ folded.has(task.id) ? '▸' : '▾' }}
+          <BoeChevronIcon :direction="folded.has(task.id) ? 'right' : 'down'" />
         </button>
         <h4>任务{{ taskIndex + 1 }}</h4>
         <span class="cm-muted"
@@ -91,19 +96,16 @@ function addYear(sub: TaskDescription) {
         <TinyButton
           class="cm-danger"
           size="mini"
+          aria-label="删除任务"
           @click="emit('remove', '该任务', () => goal.tasks.splice(taskIndex, 1))"
-          >删除任务</TinyButton
-        >
+          ><BoeDeleteIcon
+        /></TinyButton>
       </header>
       <div v-if="!folded.has(task.id)" class="cm-edit-task-scroll">
         <div class="cm-edit-task-grid">
           <div class="cm-edit-columns">
             <span>任务名称</span><span>年度目标详情</span><span>年度目标级别</span>
-            <div>
-              关联项目<TinyButton class="cm-bind-link" size="mini" @click="emit('bind', task)"
-                >＋ 绑定项目</TinyButton
-              >
-            </div>
+            <div>关联项目</div>
           </div>
           <div class="cm-edit-task-content">
             <div class="cm-edit-subtasks">
@@ -154,6 +156,7 @@ function addYear(sub: TaskDescription) {
                         type="textarea"
                         :rows="1"
                         resize="vertical"
+                        placeholder="请输入年度目标详情"
                         aria-label="年度目标详情"
                       />
                       <button
@@ -168,10 +171,6 @@ function addYear(sub: TaskDescription) {
                     <TinySelect
                       v-model="annual.level"
                       class="cm-edit-level"
-                      :class="{
-                        'is-cto': annual.level === 'CTO级',
-                        'is-center': annual.level === '中心级',
-                      }"
                       aria-label="年度目标级别"
                     >
                       <TinyOption
@@ -182,7 +181,7 @@ function addYear(sub: TaskDescription) {
                       />
                     </TinySelect>
                   </div>
-                  <TinyButton class="cm-add cm-edit-add-year" size="mini" @click="addYear(sub)"
+                  <TinyButton class="cm-edit-add-year" size="mini" @click="addYear(sub)"
                     >＋ 添加年度目标</TinyButton
                   >
                 </div>
@@ -199,18 +198,16 @@ function addYear(sub: TaskDescription) {
                 <strong>{{ project.name }}</strong>
                 <span class="cm-muted">{{ project.code }}</span>
                 <div class="cm-project-tags">
+                  <ProjectStatus :status="project.status" />
                   <TinyTag
                     class="cm-tag"
-                    :class="
-                      project.status === '正常'
-                        ? 'cm-tag-success'
-                        : project.status === '预警'
-                          ? 'cm-tag-warning'
-                          : 'cm-tag-danger'
-                    "
-                    >● {{ project.status }}</TinyTag
+                    :class="{
+                      'cm-tag-phase-planning': project.tag === '企划',
+                      'cm-tag-phase-active': project.tag === '在研',
+                      'cm-tag-phase-complete': ['结项', '结题'].includes(project.tag),
+                    }"
+                    >{{ project.tag }}</TinyTag
                   >
-                  <TinyTag class="cm-tag">{{ project.tag }}</TinyTag>
                 </div>
                 <button
                   class="cm-mini-delete"
@@ -221,9 +218,17 @@ function addYear(sub: TaskDescription) {
                   ×
                 </button>
               </div>
+              <TinyButton
+                v-if="task.projects.length"
+                class="cm-edit-bind-project"
+                @click="emit('bind', task)"
+                >＋ 绑定项目</TinyButton
+              >
               <div v-if="!task.projects.length" class="cm-edit-no-project">
                 <span class="cm-muted">暂无关联项目</span>
-                <TinyButton size="mini" @click="emit('bind', task)">＋ 绑定项目</TinyButton>
+                <TinyButton class="cm-edit-bind-project" @click="emit('bind', task)"
+                  >＋ 绑定项目</TinyButton
+                >
               </div>
             </aside>
           </div>

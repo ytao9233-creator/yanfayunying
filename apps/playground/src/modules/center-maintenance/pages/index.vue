@@ -9,6 +9,9 @@ import {
 } from '@opentiny/vue'
 import { IconChevronLeft } from '@opentiny/vue-icon'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
+import { nextTick } from 'vue'
+import BoeChevronIcon from '../components/BoeChevronIcon.vue'
+import BoeDeleteIcon from '../components/BoeDeleteIcon.vue'
 import TaskTable from '../components/TaskTable.vue'
 import TaskEditor from '../components/TaskEditor.vue'
 import SortHandle from '../components/SortHandle.vue'
@@ -39,6 +42,22 @@ const draft = ref(cloneData(initial.data))
 const editing = ref(false)
 const data = computed(() => (editing.value ? draft.value : saved.value))
 const collapsed = ref(new Set<string>())
+const goalCardElements = new Map<string, HTMLElement>()
+function setGoalCardRef(id: string, element: unknown) {
+  if (element instanceof HTMLElement) goalCardElements.set(id, element)
+  else goalCardElements.delete(id)
+}
+async function addGoal() {
+  const goal = newGoal()
+  data.value.goals.push(goal)
+  await nextTick()
+  const card = goalCardElements.get(goal.id)
+  if (!card) return
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  card
+    .querySelector<HTMLTextAreaElement>('.cm-goal-name-field textarea')
+    ?.focus({ preventScroll: true })
+}
 const allCollapsed = computed(
   () =>
     data.value.goals.length > 0 && data.value.goals.every((goal) => collapsed.value.has(goal.id))
@@ -271,15 +290,40 @@ function bindProject() {
       :class="{ 'cm-error': messageError }"
       :role="messageError ? 'alert' : 'status'"
     >
-      {{ message }}<button type="button" aria-label="关闭提示" @click="message = ''">×</button>
+      <svg class="cm-notice-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path
+          v-if="messageError"
+          d="m5.5 5.5 5 5m0-5-5 5"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="1.5"
+        />
+        <path
+          v-else
+          d="m4.5 8.1 2.2 2.2 4.8-4.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+      </svg>
+      <span class="cm-notice-message">{{ message }}</span>
+      <button type="button" aria-label="关闭提示" @click="message = ''">×</button>
     </div>
     <div class="cm-board-heading">
       <div class="cm-board-title">
         <span class="cm-board-title-mark" aria-hidden="true"></span>
         <h2>目标任务总览</h2>
       </div>
-      <div>
-        <TinyButton size="mini" @click="foldAll(!allCollapsed)">
+      <div class="cm-board-actions">
+        <TinyButton v-if="editing" class="cm-add-goal" size="small" @click="addGoal"
+          >＋ 添加目标</TinyButton
+        >
+        <TinyButton class="cm-fold-all" @click="foldAll(!allCollapsed)">
+          <BoeChevronIcon :direction="allCollapsed ? 'down' : 'up'" />
           {{ allCollapsed ? '全部展开' : '全部收起' }}
         </TinyButton>
       </div>
@@ -288,6 +332,7 @@ function bindProject() {
       <article
         v-for="(goal, index) in data.goals"
         :key="goal.id"
+        :ref="(element) => setGoalCardRef(goal.id, element)"
         class="cm-goal-card boe-content-surface boe-content-surface--content"
         @dragover.prevent
         @drop.prevent.stop="dropGoal($event, goal.id)"
@@ -300,7 +345,7 @@ function bindProject() {
             :aria-expanded="!collapsed.has(goal.id)"
             @click="toggle(goal.id)"
           >
-            {{ collapsed.has(goal.id) ? '▸' : '▾' }}
+            <BoeChevronIcon :direction="collapsed.has(goal.id) ? 'right' : 'down'" />
           </button>
           <SortHandle
             v-if="editing"
@@ -325,12 +370,13 @@ function bindProject() {
             v-if="editing"
             size="mini"
             class="cm-danger"
+            aria-label="删除目标"
             @click="remove('该目标', () => data.goals.splice(index, 1))"
-            >删除目标</TinyButton
-          >
+            ><BoeDeleteIcon
+          /></TinyButton>
         </div>
         <div v-if="editing && !collapsed.has(goal.id)" class="cm-goal-fields">
-          <label
+          <label class="cm-goal-name-field"
             ><span>目标名称</span
             ><TinyInput
               v-model="goal.name"
@@ -381,13 +427,6 @@ function bindProject() {
       >
         {{ year }}年暂无目标{{ editing ? '，请添加目标或导入数据' : '，点击编辑开始维护' }}
       </div>
-      <TinyButton
-        v-if="editing"
-        class="cm-add-goal"
-        size="small"
-        @click="data.goals.push(newGoal())"
-        >＋ 添加目标</TinyButton
-      >
     </div>
 
     <TinyModal
@@ -438,7 +477,7 @@ function bindProject() {
       </div>
     </TinyModal>
     <TinyModal v-model="bindOpen" title="绑定项目" width="560" esc-closable :show-footer="false">
-      <div class="cm-modal-content">
+      <div class="cm-modal-content cm-bind-modal-content">
         <label class="cm-field-label">选择已有项目</label>
         <TinySelect
           v-model="selectedProject"
@@ -466,7 +505,7 @@ function bindProject() {
             <label class="cm-modal-field"
               >状态<TinySelect v-model="customProject.status" aria-label="项目状态">
                 <TinyOption
-                  v-for="status in ['正常', '预警', '异常']"
+                  v-for="status in ['正常', '有风险', '延期']"
                   :key="status"
                   :label="status"
                   :value="status" /></TinySelect
