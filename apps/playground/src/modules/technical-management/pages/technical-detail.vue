@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, reactive, ref } from 'vue'
 import { useRoute, useRouter } from '@boe/plugin-router'
-import {
-  Button as TinyButton,
-  Input as TinyInput,
-  Option as TinyOption,
-  Select as TinySelect,
-} from '@opentiny/vue'
+import BoeInput from '../../../components/BoeInput.vue'
+import BoeSelect from '../../../components/BoeSelect.vue'
 import {
   projectById,
   technologyById,
@@ -74,7 +72,7 @@ function openProjectView() {
 
 <template>
   <div v-if="technology" class="management-page">
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-toolbar">
         <div class="management-detail-heading">
           <button
@@ -99,21 +97,21 @@ function openProjectView() {
           </div>
         </div>
         <div class="management-toolbar__actions">
-          <TinyButton class="management-button" @click="openProjectView">项目视图</TinyButton
-          ><TinyButton
+          <BoeButton  @click="openProjectView">项目视图</BoeButton
+          ><BoeButton
             v-if="project"
-            class="management-button"
+
             @click="router.push(`/technical-management/board/${project.id}`)"
-            >技术看板</TinyButton
-          ><TinyButton
+            >技术看板</BoeButton
+          ><BoeButton
             v-if="!editing"
-            class="management-button management-button--primary"
+            type="primary"
             @click="startEdit"
-            >编辑</TinyButton
+            >编辑</BoeButton
           ><template v-else
-            ><TinyButton class="management-button" @click="editing = false">取消</TinyButton
-            ><TinyButton class="management-button management-button--primary" @click="saveEdit"
-              >保存</TinyButton
+            ><BoeButton  @click="editing = false">取消</BoeButton
+            ><BoeButton type="primary" @click="saveEdit"
+              >保存</BoeButton
             ></template
           >
         </div>
@@ -134,27 +132,16 @@ function openProjectView() {
           <section v-show="activeSection === 'basic'" class="management-detail-section">
             <h3>1. 基本信息</h3>
             <div v-if="editing" class="management-edit-grid">
-              <label>技术名称<TinyInput v-model="form.name" /></label
-              ><label>所属中心<TinyInput v-model="form.center" /></label
-              ><label>所属部门<TinyInput v-model="form.department" /></label
-              ><label>负责人<TinyInput v-model="form.owner" /></label
-              ><label>技术担当<TinyInput v-model="form.duty" /></label
-              ><label>技术类型<TinyInput v-model="form.category" /></label
+              <label>技术名称<BoeInput v-model="form.name" /></label
+              ><label>所属中心<BoeInput v-model="form.center" /></label
+              ><label>所属部门<BoeInput v-model="form.department" /></label
+              ><label>负责人<BoeInput v-model="form.owner" /></label
+              ><label>技术担当<BoeInput v-model="form.duty" /></label
+              ><label>技术类型<BoeInput v-model="form.category" /></label
               ><label
-                >开发状态<TinySelect v-model="form.status"
-                  ><TinyOption
-                    v-for="item in statusOptions"
-                    :key="item"
-                    :value="item"
-                    :label="item" /></TinySelect></label
+                >开发状态<BoeSelect v-model="form.status" :options="statusOptions.map(item=>({value:item,label:item}))"/></label
               ><label
-                >健康度<TinySelect v-model="form.health"
-                  ><TinyOption
-                    v-for="item in healthOptions"
-                    :key="item"
-                    :value="item"
-                    :label="item" /></TinySelect
-              ></label>
+                >健康度<BoeSelect v-model="form.health" :options="healthOptions.map(item=>({value:item,label:item}))"/></label>
             </div>
             <dl v-else class="management-definition-grid">
               <div>
@@ -197,8 +184,8 @@ function openProjectView() {
           </section>
           <section v-show="activeSection === 'indicator'" class="management-detail-section">
             <h3>2. 技术指标</h3>
-            <div class="management-table-wrap">
-              <table class="management-table">
+            <div v-boe-table class="management-table-wrap table-module-details">
+              <table class="boe-table management-table" data-boe-table="basic">
                 <thead>
                   <tr>
                     <th>技术指标</th>
@@ -267,7 +254,7 @@ function openProjectView() {
     </section>
   </div>
   <div v-else class="management-page">
-    <section class="management-card management-empty">技术项不存在</section>
+    <section class="management-card boe-content-surface management-empty">技术项不存在</section>
   </div>
 </template>
 

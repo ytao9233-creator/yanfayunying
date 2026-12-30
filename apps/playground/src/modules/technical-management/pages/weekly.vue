@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
 import { computed } from 'vue'
 import { useRoute, useRouter } from '@boe/plugin-router'
-import { Button as TinyButton } from '@opentiny/vue'
+import BoeButton from '../../../components/BoeButton.vue'
 import { projectById, projectTechnologies } from '../data/technical-management'
 import '../styles/management.css'
 
@@ -13,7 +14,7 @@ const technologies = computed(() => (project.value ? projectTechnologies(project
 
 <template>
   <div v-if="project" class="management-page">
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-toolbar">
         <div>
           <div class="management-card__title">项目周报看板</div>
@@ -22,14 +23,14 @@ const technologies = computed(() => (project.value ? projectTechnologies(project
           </div>
         </div>
         <div class="management-toolbar__actions">
-          <TinyButton
-            class="management-button"
+          <BoeButton
+
             @click="router.push(`/technical-management/board/${project.id}`)"
-            >技术管理页</TinyButton
-          ><TinyButton
-            class="management-button management-button--primary"
+            >技术管理页</BoeButton
+          ><BoeButton
+            type="primary"
             @click="router.push(`/project-management/project-detail/${project.id}`)"
-            >项目详情</TinyButton
+            >项目详情</BoeButton
           >
         </div>
       </div>
@@ -44,10 +45,10 @@ const technologies = computed(() => (project.value ? projectTechnologies(project
         </div>
       </div>
     </section>
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-card__header"><div class="management-card__title">关键指标</div></div>
-      <div class="management-table-wrap">
-        <table class="management-table">
+      <div v-boe-table class="management-table-wrap table-module-details">
+        <table class="boe-table management-table" data-boe-table="basic">
           <thead>
             <tr>
               <th>指标名称</th>
@@ -70,13 +71,13 @@ const technologies = computed(() => (project.value ? projectTechnologies(project
         </table>
       </div>
     </section>
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-card__header">
         <div class="management-card__title">技术落地</div>
         <span class="management-muted">共 {{ technologies.length }} 项技术</span>
       </div>
-      <div class="management-table-wrap">
-        <table class="management-table">
+      <div v-boe-table class="management-table-wrap table-module-details">
+        <table class="boe-table management-table" data-boe-table="basic">
           <thead>
             <tr>
               <th>技术项</th>
@@ -111,7 +112,7 @@ const technologies = computed(() => (project.value ? projectTechnologies(project
     </section>
   </div>
   <div v-else class="management-page">
-    <section class="management-card management-empty">项目不存在</section>
+    <section class="management-card boe-content-surface management-empty">项目不存在</section>
   </div>
 </template>
 

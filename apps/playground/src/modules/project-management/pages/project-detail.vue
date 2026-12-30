@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from '@boe/plugin-router'
-import {
-  Button as TinyButton,
-  Input as TinyInput,
-  Select as TinySelect,
-  Option as TinyOption,
-} from '@opentiny/vue'
+import BoeButton from '../../../components/BoeButton.vue'
+import BoeInput from '../../../components/BoeInput.vue'
+import BoeSelect from '../../../components/BoeSelect.vue'
 import BoeCard from '../../../components/BoeCard.vue'
 import BoeListTable from '../../../components/BoeListTable.vue'
 import ProjectBoardDialog from '../components/ProjectBoardDialog.vue'
@@ -224,7 +221,7 @@ async function upload(event: Event, key: string) {
 }
 </script>
 <template>
-  <div v-if="project && data" :key="project.id" class="page-container detail">
+  <div v-if="project && data" :key="project.id" class="page-container detail card-module-details">
     <BoeCard class="detail-header"
       ><div class="management-toolbar">
         <div>
@@ -250,13 +247,13 @@ async function upload(event: Event, key: string) {
         </div>
         <div class="management-toolbar__actions">
           <template v-if="!editing"
-            ><TinyButton class="management-button" @click="boardOpen = true"
-              >看板预览</TinyButton
-            ><TinyButton type="primary" @click="edit">编辑</TinyButton></template
+            ><BoeButton @click="boardOpen = true"
+              >看板预览</BoeButton
+            ><BoeButton type="primary" @click="edit">编辑</BoeButton></template
           >
           <template v-else
-            ><TinyButton @click="cancel">取消</TinyButton
-            ><TinyButton type="primary" @click="save">保存</TinyButton></template
+            ><BoeButton @click="cancel">取消</BoeButton
+            ><BoeButton type="primary" @click="save">保存</BoeButton></template
           >
         </div>
       </div></BoeCard
@@ -269,8 +266,8 @@ async function upload(event: Event, key: string) {
         :title="index + 1 + '. ' + group.title"
       >
         <template #actions>
-          <TinyButton v-if="index === 4" @click="dialog?.showModal()"
-            >核心技术（{{ technologies.length }}）</TinyButton
+          <BoeButton v-if="index === 4" @click="dialog?.showModal()"
+            >核心技术（{{ technologies.length }}）</BoeButton
           >
         </template>
         <div v-if="index === 0" class="grid">
@@ -280,10 +277,9 @@ async function upload(event: Event, key: string) {
             :class="{ wide: k === '项目目标' }"
             >{{ k }}
             <strong v-if="!editing">{{ data.info[k] || '—' }}</strong>
-            <TinySelect v-else-if="options[k]" v-model="data.info[k]"
-              ><TinyOption v-for="o in options[k]" :key="o" :label="o" :value="o"
-            /></TinySelect>
-            <TinyInput v-else v-model="data.info[k]" :maxlength="k === '项目目标' ? 500 : 50" />
+            <BoeSelect v-else-if="options[k]" v-model="data.info[k]"
+               :options="options[k].map(o=>({value:o,label:o}))" />
+            <BoeInput v-else v-model="data.info[k]" :maxlength="k === '项目目标' ? 500 : 50" />
           </label>
         </div>
         <template v-for="key in group.tables" :key="key">
@@ -298,16 +294,16 @@ async function upload(event: Event, key: string) {
                   accept="image/png,image/jpeg"
                   @change="upload($event, key)"
               /></label>
-              <TinyButton size="small" @click="data.rows[key].push({})"
+              <BoeButton size="sm" @click="data.rows[key].push({})"
                 >新增{{
                   key === 'AI应用' ? '环节' : key === '项目关键指标' ? '指标' : key
-                }}</TinyButton
+                }}</BoeButton
               >
             </div>
           </div>
           <template v-if="key === 'AI应用'">
             <div class="line">
-              流程概要 <TinyInput v-if="editing" v-model="data.info.流程概要" maxlength="50" /><span
+              流程概要 <BoeInput v-if="editing" v-model="data.info.流程概要" maxlength="50" /><span
                 v-else
                 >{{ data.info.流程概要 || '—' }}</span
               >
@@ -325,10 +321,9 @@ async function upload(event: Event, key: string) {
               <strong v-if="!editing"
                 >{{ data.info[k] || '—' }}{{ k === '项目累计进度' ? '%' : '' }}</strong
               >
-              <TinySelect v-else-if="options[k]" v-model="data.info[k]"
-                ><TinyOption v-for="o in options[k]" :key="o" :label="o" :value="o"
-              /></TinySelect>
-              <TinyInput v-else v-model="data.info[k]"
+              <BoeSelect v-else-if="options[k]" v-model="data.info[k]"
+                 :options="options[k].map(o=>({value:o,label:o}))" />
+              <BoeInput v-else v-model="data.info[k]"
             /></label>
           </div>
           <BoeListTable v-else :class="{ readonly: !editing }">
@@ -345,10 +340,9 @@ async function upload(event: Event, key: string) {
               <tr v-for="(row, i) in data.rows[key]" :key="i">
                 <td>{{ i + 1 }}</td>
                 <td v-for="col in columns[key]" :key="col">
-                  <TinySelect v-if="editing && options[col]" v-model="row[col]"
-                    ><TinyOption v-for="o in options[col]" :key="o" :label="o" :value="o"
-                  /></TinySelect>
-                  <TinyInput v-else-if="editing" v-model="row[col]" />
+                  <BoeSelect v-if="editing && options[col]" v-model="row[col]"
+                     :options="options[col].map(o=>({value:o,label:o}))" />
+                  <BoeInput v-else-if="editing" v-model="row[col]" />
                   <a v-else-if="col === '名称' && row.图片" :href="row.图片" :download="row.名称"
                     ><img :src="row.图片" :alt="row.名称" />{{ row.名称 }}</a
                   >
@@ -370,9 +364,9 @@ async function upload(event: Event, key: string) {
       <div class="sub">
         <b>核心技术（{{ technologies.length }}）</b>
         <div>
-          <TinyButton @click="router.push('/technical-management/project-view/' + project.id)"
-            >去维护</TinyButton
-          ><TinyButton @click="dialog?.close()">关闭</TinyButton>
+          <BoeButton @click="router.push('/technical-management/project-view/' + project.id)"
+            >去维护</BoeButton
+          ><BoeButton @click="dialog?.close()">关闭</BoeButton>
         </div>
       </div>
       <BoeListTable class="readonly"
@@ -448,9 +442,7 @@ async function upload(event: Event, key: string) {
 .detail > .boe-card {
   flex: none;
 }
-.detail-header :deep(.boe-card-body) {
-  padding: 12px;
-}
+.detail .boe-card {width:100%}
 .sections {
   flex: 1;
   min-height: 0;

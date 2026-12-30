@@ -6,15 +6,8 @@
   color: #1f2937;
 }
 
-.management-card {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(211, 222, 238, 0.88);
-  border-radius: 8px;
-  box-shadow: 0 3px 12px rgba(39, 74, 122, 0.08);
-}
-
 .management-card + .management-card {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .management-card__header {
@@ -95,35 +88,6 @@
 .management-table-wrap {
   overflow: auto;
   border-top: 1px solid #edf1f6;
-}
-
-.management-table {
-  width: 100%;
-  min-width: 1120px;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-
-.management-table th {
-  height: 42px;
-  padding: 0 12px;
-  background: #f4f7fb;
-  color: #536273;
-  font-weight: 500;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.management-table td {
-  min-height: 48px;
-  padding: 11px 12px;
-  border-top: 1px solid #edf1f6;
-  color: #334155;
-  vertical-align: middle;
-}
-
-.management-table tbody tr:hover {
-  background: #f8fbff;
 }
 
 .management-link {
@@ -215,41 +179,6 @@
 .management-status--cancel {
   background: #fff0f0;
   color: #c74343;
-}
-
-.management-dialog-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: rgba(15, 30, 56, 0.42);
-}
-
-.management-dialog {
-  width: min(560px, calc(100vw - 32px));
-  max-height: calc(100vh - 48px);
-  overflow: auto;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 18px 48px rgba(15, 30, 56, 0.24);
-}
-
-.management-dialog__header,
-.management-dialog__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0 18px;
-  border-bottom: 1px solid #edf1f6;
-}
-
-.management-dialog__footer {
-  justify-content: flex-end;
-  gap: 8px;
-  border-top: 1px solid #edf1f6;
-  border-bottom: 0;
 }
 
 .management-dialog__body {

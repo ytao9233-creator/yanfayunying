@@ -7,74 +7,6 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-/* 全站按钮圆角统一为 8px。 */
-:is(button, .tiny-button, [role="button"]) {
-  border-radius: 8px !important;
-}
-
-/* 卡片容器圆角统一为 8px。 */
-:is(
-  .card-container,
-  .card-container-sm,
-  .boe-content-surface,
-  .management-card,
-  .resource-card,
-  .pb-tile,
-  .pb-meta-grid,
-  .pb-meta-rows > span,
-  .tiny-card,
-  .el-card,
-  [class$="-card"],
-  [class*="__card"]
-) {
-  border-radius: 8px !important;
-}
-
-/* 标签和状态标签使用紧凑的 4px 圆角。 */
-:is(.pb-chip, [class$="-tag"], [class*="__tag"]) {
-  border-radius: 4px !important;
-}
-
-/* BOE 默认/次级按钮尺寸与状态；圆角统一遵循页面 8px 规范。 */
-.tiny-button.management-button,
-button.dashboard-button {
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--border-color-base, #dcdfe6);
-  border-radius: 8px;
-  color: var(--color-text-primary, #303133);
-  background: #fff;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  box-shadow: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.tiny-button.management-button:hover,
-button.dashboard-button:hover {
-  border-color: var(--border-color-base, #dcdfe6);
-  color: var(--color-text-primary, #303133);
-  background: #f0f2f5;
-}
-
-.tiny-button.management-button:active,
-button.dashboard-button:active {
-  background: #e1e4eb;
-}
-
-.tiny-button.management-button:focus-visible,
-button.dashboard-button:focus-visible {
-  outline: 2px solid #b8dbff;
-  outline-offset: 2px;
-}
-
-.tiny-button.management-button:disabled,
-button.dashboard-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 /* B20 通用样式类 - 抽离重复的 Tailwind 组合 */
 
 /* ==================== 卡片容器 ==================== */
@@ -97,30 +29,6 @@ button.dashboard-button:disabled {
 [theme-mode='dark'] .card-bg-base {
   background: linear-gradient(180deg, rgba(33, 41, 56, .851) 0%, rgba(33, 41, 56, 1) 100%);
   border-color: rgba(49,49,49,.851);
-}
-
-/* ==================== 按钮样式 ==================== */
-/* 主要按钮 - 蓝色 */
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-1.5 h-8 px-4 text-[13px] font-normal rounded transition-all whitespace-nowrap bg-[#fcfcfc] border-2 border-[#0081ff] text-[#0081ff] hover:bg-[#e6f4ff];
-}
-
-[theme-mode='dark'] .btn-primary {
-  @apply bg-[#1a1f2e] hover:bg-[#1e3a5f];
-}
-
-/* 成功按钮 - 绿色 */
-.btn-success {
-  @apply inline-flex items-center justify-center gap-1.5 h-8 px-4 text-[13px] font-normal rounded border transition-all whitespace-nowrap bg-white border-[#00b578] text-[#00b578] hover:bg-[#f0fff7] hover:border-[#00a36b] hover:text-[#00a36b] disabled:opacity-60 disabled:cursor-not-allowed;
-}
-
-[theme-mode='dark'] .btn-success {
-  @apply bg-[#1a1f2e] hover:bg-[#1a2e24];
-}
-
-/* 警告按钮 - 橙色 */
-.btn-warning {
-  @apply inline-flex items-center justify-center gap-1.5 h-8 px-4 text-[13px] font-normal rounded border transition-all whitespace-nowrap bg-[#ff7d00] border-[#ff7d00] text-white hover:bg-[#e86e00] hover:border-[#e86e00] disabled:opacity-60 disabled:cursor-not-allowed;
 }
 
 /* ==================== 标签页 ==================== */

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import SpecSelect from '#/components/SpecSelect.vue'
 
@@ -326,7 +327,7 @@ function exportPreview() {
             <span class="range"><input v-model="scopeFilter.endFrom" type="date" aria-label="结项开始日期" /><i>→</i><input v-model="scopeFilter.endTo" type="date" aria-label="结项结束日期" /></span>
           </label>
           <div class="sf-actions">
-            <button type="button" class="normal" @click="Object.assign(scopeFilter, { direction: '全部', detail: '全部', field: '全部', lifecycle: '全部', keyword: '', startFrom: '', startTo: '', endFrom: '', endTo: '' })">重置</button>
+            <BoeButton   @click="Object.assign(scopeFilter, { direction: '全部', detail: '全部', field: '全部', lifecycle: '全部', keyword: '', startFrom: '', startTo: '', endFrom: '', endTo: '' })">重置</BoeButton>
           </div>
         </div>
 
@@ -376,7 +377,7 @@ function exportPreview() {
       <div v-else class="wiz-body wiz-preview is-fill">
         <div class="preview-head">
           <span>已纳入 <b>{{ rightPool.length }}</b> 个项目，可逐条确认填报人与知会人</span>
-          <button type="button" class="normal" @click="exportPreview">导出明细</button>
+          <BoeButton   @click="exportPreview">导出明细</BoeButton>
         </div>
         <div class="preview-wrap">
           <table>
@@ -426,12 +427,12 @@ function exportPreview() {
       </div>
 
       <footer>
-        <button type="button" class="normal" @click="emit('close')">取消</button>
+        <BoeButton   @click="emit('close')">取消</BoeButton>
         <span class="foot-gap"></span>
-        <button type="button" class="normal" :disabled="step === 1 && step1Invalid" @click="emit('save', payload())">暂存</button>
+        <BoeButton   :disabled="step === 1 && step1Invalid" @click="emit('save', payload())">暂存</BoeButton>
         <button v-if="step > 1" type="button" class="normal" @click="step--">上一步</button>
         <button v-if="step < 3" type="button" class="primary" :disabled="step === 1 ? step1Invalid : step2Invalid" @click="next">下一步</button>
-        <button v-else type="button" class="primary" :disabled="step2Invalid" @click="confirmOpen = true">确认发送</button>
+        <BoeButton v-else  type="primary" :disabled="step2Invalid" @click="confirmOpen = true">确认发送</BoeButton>
       </footer>
 
       <div v-if="confirmOpen" class="confirm-mask" @click.self="confirmOpen = false">
@@ -447,8 +448,8 @@ function exportPreview() {
           </div>
           <p class="hint">点击「确定」后完成发送，任务进入进行中状态，填报人会收到待办。</p>
           <footer>
-            <button type="button" class="normal" @click="confirmOpen = false">取消</button>
-            <button type="button" class="primary" @click="confirmOpen = false; emit('submit', payload())">确定</button>
+            <BoeButton   @click="confirmOpen = false">取消</BoeButton>
+            <BoeButton  type="primary" @click="confirmOpen = false; emit('submit', payload())">确定</BoeButton>
           </footer>
         </section>
       </div>

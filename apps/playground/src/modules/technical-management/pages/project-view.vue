@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
 import { computed } from 'vue'
 import { useRoute, useRouter } from '@boe/plugin-router'
-import { Button as TinyButton } from '@opentiny/vue'
+import BoeButton from '../../../components/BoeButton.vue'
 import { projectById, projectTechnologies } from '../data/technical-management'
 import '../styles/management.css'
 
@@ -17,25 +18,25 @@ function openTechnology(id: string) {
 
 <template>
   <div v-if="project" class="management-page">
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-toolbar">
         <div>
           <div class="management-card__title">{{ project.name }}</div>
           <div class="management-muted management-summary">{{ project.code }} · 项目视图</div>
         </div>
         <div class="management-toolbar__actions">
-          <TinyButton
-            class="management-button"
+          <BoeButton
+
             @click="router.push(`/project-management/project-detail/${project.id}`)"
-            >项目详情</TinyButton
-          ><TinyButton
-            class="management-button"
+            >项目详情</BoeButton
+          ><BoeButton
+
             @click="router.push(`/technical-management/board/${project.id}`)"
-            >技术看板</TinyButton
-          ><TinyButton
-            class="management-button management-button--primary"
+            >技术看板</BoeButton
+          ><BoeButton
+            type="primary"
             @click="router.push('/technical-management/technical-list')"
-            >返回技术列表</TinyButton
+            >返回技术列表</BoeButton
           >
         </div>
       </div>
@@ -57,13 +58,13 @@ function openTechnology(id: string) {
       </div>
     </section>
 
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-card__header">
         <div class="management-card__title">项目包含的核心技术</div>
         <span class="management-muted">共 {{ technologies.length }} 项</span>
       </div>
-      <div class="management-table-wrap">
-        <table class="management-table">
+      <div v-boe-table class="management-table-wrap table-module-details">
+        <table class="boe-table management-table" data-boe-table="basic">
           <thead>
             <tr>
               <th>核心技术名称</th>
@@ -109,7 +110,7 @@ function openTechnology(id: string) {
       </div>
     </section>
 
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-card__header">
         <div class="management-card__title">技术资源概览</div>
       </div>
@@ -128,7 +129,7 @@ function openTechnology(id: string) {
     </section>
   </div>
   <div v-else class="management-page">
-    <section class="management-card management-empty">项目不存在</section>
+    <section class="management-card boe-content-surface management-empty">项目不存在</section>
   </div>
 </template>
 

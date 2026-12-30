@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref, watch } from 'vue'
 import { personLabel } from './people'
 import SpecSelect from '#/components/SpecSelect.vue'
@@ -144,8 +145,8 @@ function submit() {
       <footer>
         <span class="hint">共 {{ rows.length }} 个落地组织 · {{ targets.length }} 个项目</span>
         <span class="foot-gap"></span>
-        <button type="button" class="normal" @click="emit('close')">取消</button>
-        <button type="button" class="primary" @click="submit">确认分发</button>
+        <BoeButton   @click="emit('close')">取消</BoeButton>
+        <BoeButton  type="primary" @click="submit">确认分发</BoeButton>
       </footer>
     </section>
   </div>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
 import { computed } from 'vue'
 import { useRoute, useRouter } from '@boe/plugin-router'
-import { Button as TinyButton } from '@opentiny/vue'
+import BoeButton from '../../../components/BoeButton.vue'
 import { projectById, projectTechnologies } from '../data/technical-management'
 import '../styles/management.css'
 
@@ -14,7 +15,7 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
 
 <template>
   <div v-if="project" class="management-page">
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-toolbar">
         <div>
           <div class="management-card__title">技术管理看板</div>
@@ -23,20 +24,20 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
           </div>
         </div>
         <div class="management-toolbar__actions">
-          <TinyButton
+          <BoeButton
             v-if="route.query.from === 'project-detail'"
-            class="management-button"
+
             @click="router.push(`/project-management/project-detail/${project.id}`)"
-            >返回项目详情</TinyButton
+            >返回项目详情</BoeButton
           >
-          <TinyButton
-            class="management-button"
+          <BoeButton
+
             @click="router.push(`/technical-management/project-view/${project.id}`)"
-            >项目视图</TinyButton
-          ><TinyButton
-            class="management-button management-button--primary"
+            >项目视图</BoeButton
+          ><BoeButton
+            type="primary"
             @click="router.push(`/technical-management/weekly/${project.id}`)"
-            >周报看板</TinyButton
+            >周报看板</BoeButton
           >
         </div>
       </div>
@@ -60,7 +61,7 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
     </section>
 
     <section class="board-grid">
-      <article class="management-card">
+      <article class="management-card boe-content-surface">
         <div class="management-card__header">
           <div class="management-card__title">技术指标</div>
         </div>
@@ -73,7 +74,7 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
           <div v-if="!project.indicators.length" class="management-empty">暂无技术指标</div>
         </div>
       </article>
-      <article class="management-card">
+      <article class="management-card boe-content-surface">
         <div class="management-card__header">
           <div class="management-card__title">核心技术</div>
         </div>
@@ -101,13 +102,13 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
       </article>
     </section>
 
-    <section class="management-card">
+    <section class="management-card boe-content-surface">
       <div class="management-card__header">
         <div class="management-card__title">技术风险</div>
         <span class="management-muted">点击技术名称查看详情</span>
       </div>
-      <div class="management-table-wrap">
-        <table class="management-table">
+      <div v-boe-table class="management-table-wrap table-module-details">
+        <table class="boe-table management-table" data-boe-table="basic">
           <thead>
             <tr>
               <th>技术名称</th>
@@ -140,7 +141,7 @@ const riskCount = computed(() => technologies.value.filter((item) => item.health
     </section>
   </div>
   <div v-else class="management-page">
-    <section class="management-card management-empty">项目不存在</section>
+    <section class="management-card boe-content-surface management-empty">项目不存在</section>
   </div>
 </template>
 

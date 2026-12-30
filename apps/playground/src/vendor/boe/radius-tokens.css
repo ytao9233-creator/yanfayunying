@@ -1,0 +1,42 @@
+/**
+ * BOE UIKIT v3.1 — Border Radius Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:5271 (导角/Corner)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/radius-tokens.css';
+ *   .button { border-radius: var(--radius-control); }
+ *
+ * 规则：
+ *   - 导角共 4 阶（2 / 4 / 6 / 8 px），对应不同尺寸组件
+ *   - 禁止使用规范外的导角值（如 3px、5px、10px 等）
+ *   - 圆形头像、胶囊等场景使用 --radius-full
+ */
+
+:root {
+
+  /* ============================================================
+     PRIMITIVE — 导角 4 阶（与 Figma 编号一一对应）
+     ============================================================ */
+  --radius-1: 2px;   /* 导角1 — 小型组件，如标签、链接等 */
+  --radius-2: 4px;   /* 导角2 — 常规组件，如输入框、按钮等 */
+  --radius-3: 6px;   /* 导角3 — 中型组件及嵌套元素 */
+  --radius-4: 8px;   /* 导角4 — 大型组件及元素，如卡片、弹窗等 */
+
+
+  /* ============================================================
+     SEMANTIC — 按组件类型映射（推荐使用）
+     ============================================================ */
+  --radius-tag:     var(--radius-1);   /* 2px · 标签 Tag、链接 Link、徽标 Badge */
+  --radius-control: var(--radius-2);   /* 4px · 输入框 Input、按钮 Button、Select、Checkbox */
+  --radius-nested:  var(--radius-3);   /* 6px · 嵌套元素（4px 外侧 / 8px 内侧的中间层） */
+  --radius-card:    var(--radius-4);   /* 8px · 卡片 Card、弹窗 Modal、抽屉 Drawer */
+
+
+  /* ============================================================
+     UTILITY — 通用辅助导角（规范扩展）
+     ============================================================ */
+  --radius-none: 0;          /* 无导角 — 顶满屏 / 表头 / 表格单元 */
+  --radius-full: 9999px;     /* 完全圆角 — 头像 Avatar、胶囊 Pill、开关 Switch */
+}

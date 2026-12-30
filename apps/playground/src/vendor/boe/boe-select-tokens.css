@@ -1,0 +1,14 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --boe-component-select-height: 32px;
+  --boe-component-select-text-disabled: var(--boe-primitive-color-neutral-5);
+  --boe-component-select-text-placeholder: var(--boe-primitive-color-neutral-5);
+  --boe-component-select-border-default: var(--boe-semantic-color-border-default);
+  --boe-component-select-border-active: var(--boe-semantic-color-primary-default);
+  --boe-component-select-background-default: var(--boe-semantic-color-surface-white);
+  --boe-component-select-background-disabled: var(--boe-semantic-color-surface-muted);
+  --boe-component-select-text-default: var(--boe-semantic-color-text-default);
+}

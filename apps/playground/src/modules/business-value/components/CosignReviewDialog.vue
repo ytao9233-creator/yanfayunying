@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref, watch } from 'vue'
 
 /**
@@ -92,13 +93,13 @@ function submit() {
 
       <footer>
         <span class="cosign-hint">会签人：{{ cosigners.join('、') || '—' }}</span>
-        <button type="button" class="normal" @click="emit('close')">取消</button>
+        <BoeButton   @click="emit('close')">取消</BoeButton>
         <template v-if="step === 1">
-          <button type="button" class="primary" @click="goConfirm">完成会签</button>
+          <BoeButton  type="primary" @click="goConfirm">完成会签</BoeButton>
         </template>
         <template v-else>
-          <button type="button" class="normal" @click="step = 1">返回修改</button>
-          <button type="button" class="primary" @click="submit">确定并提交</button>
+          <BoeButton   @click="step = 1">返回修改</BoeButton>
+          <BoeButton  type="primary" @click="submit">确定并提交</BoeButton>
         </template>
       </footer>
     </section>

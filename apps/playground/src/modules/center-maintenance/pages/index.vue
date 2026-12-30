@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import BoeDialog from '../../../components/BoeDialog.vue'
+import BoeInput from '../../../components/BoeInput.vue'
+import BoeSelect from '../../../components/BoeSelect.vue'
+import BoeButton from '../../../components/BoeButton.vue'
 import {
-  Button as TinyButton,
   Input as TinyInput,
   Modal as TinyModal,
   Option as TinyOption,
@@ -227,9 +230,9 @@ function bindProject() {
 <template>
   <section class="cm-page" :class="{ 'cm-editing': editing }" aria-label="中心维护">
     <header class="cm-head boe-content-surface boe-content-surface--filter">
-      <TinyButton class="cm-back" aria-label="返回上一页" title="返回上一页" @click="goBack"
+      <BoeButton class="cm-back" aria-label="返回上一页" title="返回上一页" @click="goBack"
         ><BackIcon
-      /></TinyButton>
+      /></BoeButton>
       <span
         class="cm-avatar boe-avatar boe-avatar--large boe-avatar--circle boe-avatar--text"
         role="img"
@@ -241,23 +244,22 @@ function bindProject() {
         <p>负责人：张超</p>
       </div>
       <div class="cm-head-actions">
-        <TinySelect
+        <BoeSelect
           :model-value="year"
           aria-label="选择年度"
           class="cm-year"
+          :options="years.map((value) => ({ value, label: `${value}年` }))"
           @update:model-value="changeYear"
-        >
-          <TinyOption v-for="item in years" :key="item" :label="`${item}年`" :value="item" />
-        </TinySelect>
-        <TinyButton size="small" @click="downloadData(data, `中心维护目标任务_${year}年.json`)"
-          >导出本地</TinyButton
+        />
+        <BoeButton size="small" @click="downloadData(data, `中心维护目标任务_${year}年.json`)"
+          >导出本地</BoeButton
         >
         <template v-if="editing">
-          <TinyButton size="small" @click="openImport">导入</TinyButton>
-          <TinyButton size="small" @click="cancel">取消</TinyButton>
-          <TinyButton size="small" type="primary" @click="save">保存</TinyButton>
+          <BoeButton size="small" @click="openImport">导入</BoeButton>
+          <BoeButton size="small" @click="cancel">取消</BoeButton>
+          <BoeButton size="small" type="primary" @click="save">保存</BoeButton>
         </template>
-        <TinyButton v-else size="small" type="primary" @click="startEdit">编辑</TinyButton>
+        <BoeButton v-else size="small" type="primary" @click="startEdit">编辑</BoeButton>
       </div>
     </header>
     <div
@@ -271,8 +273,8 @@ function bindProject() {
     <div class="cm-board-heading">
       <h2>目标任务总览</h2>
       <div>
-        <TinyButton size="mini" @click="foldAll(false)">全部展开</TinyButton>
-        <TinyButton size="mini" @click="foldAll(true)">全部折叠</TinyButton>
+        <BoeButton size="mini" @click="foldAll(false)">全部展开</BoeButton>
+        <BoeButton size="mini" @click="foldAll(true)">全部折叠</BoeButton>
       </div>
     </div>
     <div class="cm-goals">
@@ -312,14 +314,11 @@ function bindProject() {
             /></label>
             <label class="cm-level-field"
               ><span>目标等级</span
-              ><TinySelect v-model="goal.level" aria-label="目标等级">
-                <TinyOption
-                  v-for="level in ['CTO级', '非CTO级']"
-                  :key="level"
-                  :label="level"
-                  :value="level"
-                /> </TinySelect
-            ></label>
+              ><BoeSelect
+                v-model="goal.level"
+                aria-label="目标等级"
+                :options="['CTO级', '非CTO级'].map((value) => ({ value, label: value }))"
+            /></label>
             <label class="cm-description-field"
               ><span>目标描述</span
               ><TinyInput
@@ -342,12 +341,12 @@ function bindProject() {
             </div>
             <p>{{ goal.desc || '—' }}</p>
           </div>
-          <TinyButton
+          <BoeButton
             v-if="editing"
             size="mini"
             class="cm-danger"
             @click="remove('该目标', () => data.goals.splice(index, 1))"
-            >删除</TinyButton
+            >删除</BoeButton
           >
         </div>
         <div v-if="!collapsed.has(goal.id)" class="cm-goal-body">
@@ -365,12 +364,8 @@ function bindProject() {
       >
         {{ year }}年暂无目标{{ editing ? '，请添加目标或导入数据' : '，点击编辑开始维护' }}
       </div>
-      <TinyButton
-        v-if="editing"
-        class="cm-add-goal"
-        size="small"
-        @click="data.goals.push(newGoal())"
-        >＋ 添加目标</TinyButton
+      <BoeButton v-if="editing" class="cm-add-goal" size="small" @click="data.goals.push(newGoal())"
+        >＋ 添加目标</BoeButton
       >
     </div>
 
@@ -405,10 +400,10 @@ function bindProject() {
         />
         <div class="cm-template">
           <span>数据模板</span
-          ><TinyButton
+          ><BoeButton
             size="mini"
             @click="downloadData(templateData(), '中心维护目标任务_模板.json')"
-            >下载模板</TinyButton
+            >下载模板</BoeButton
           >
         </div>
         <p class="cm-muted">
@@ -416,12 +411,12 @@ function bindProject() {
         </p>
         <p v-if="importError" role="alert" class="cm-error">{{ importError }}</p>
         <div class="cm-modal-actions">
-          <TinyButton :disabled="importing" @click="showImport = false">取消</TinyButton>
-          <TinyButton type="primary" :loading="importing" @click="importData">导入</TinyButton>
+          <BoeButton :disabled="importing" @click="showImport = false">取消</BoeButton>
+          <BoeButton type="primary" :loading="importing" @click="importData">导入</BoeButton>
         </div>
       </div>
     </TinyModal>
-    <TinyModal v-model="bindOpen" title="绑定项目" width="560" esc-closable :show-footer="false">
+    <BoeDialog v-if="bindOpen" title="绑定项目" @close="bindOpen = false">
       <div class="cm-modal-content">
         <label class="cm-field-label">选择已有项目</label>
         <TinySelect
@@ -441,46 +436,44 @@ function bindProject() {
         <template v-if="!selectedProject">
           <p class="cm-muted">或手动填写关联项目</p>
           <label class="cm-modal-field"
-            >项目名称<TinyInput v-model="customProject.name" aria-label="项目名称"
+            >项目名称<BoeInput v-model="customProject.name" aria-label="项目名称"
           /></label>
           <label class="cm-modal-field"
-            >项目编号<TinyInput v-model="customProject.code" aria-label="项目编号"
+            >项目编号<BoeInput v-model="customProject.code" aria-label="项目编号"
           /></label>
           <div class="cm-modal-columns">
             <label class="cm-modal-field"
-              >状态<TinySelect v-model="customProject.status" aria-label="项目状态">
-                <TinyOption
-                  v-for="status in ['正常', '预警', '异常']"
-                  :key="status"
-                  :label="status"
-                  :value="status" /></TinySelect
-            ></label>
+              >状态<BoeSelect
+                v-model="customProject.status"
+                aria-label="项目状态"
+                :options="['正常', '预警', '异常'].map((value) => ({ value, label: value }))"
+            /></label>
             <label class="cm-modal-field"
-              >阶段<TinySelect v-model="customProject.tag" aria-label="项目阶段">
-                <TinyOption
-                  v-for="tag in ['企划', '在研', '结题', '取消']"
-                  :key="tag"
-                  :label="tag"
-                  :value="tag" /></TinySelect
-            ></label>
+              >阶段<BoeSelect
+                v-model="customProject.tag"
+                aria-label="项目阶段"
+                :options="
+                  ['企划', '在研', '结题', '取消'].map((value) => ({ value, label: value }))
+                "
+            /></label>
           </div>
         </template>
         <p v-if="bindError" class="cm-error" role="alert">{{ bindError }}</p>
         <div class="cm-modal-actions">
-          <TinyButton @click="bindOpen = false">取消</TinyButton>
-          <TinyButton type="primary" @click="bindProject">确认绑定</TinyButton>
+          <BoeButton @click="bindOpen = false">取消</BoeButton>
+          <BoeButton type="primary" @click="bindProject">确认绑定</BoeButton>
         </div>
       </div>
-    </TinyModal>
-    <TinyModal v-model="confirmOpen" title="请确认" width="420" esc-closable :show-footer="false">
+    </BoeDialog>
+    <BoeDialog v-if="confirmOpen" title="请确认" @close="answer(false)">
       <div class="cm-modal-content">
         <p>{{ confirmMessage }}</p>
         <div class="cm-modal-actions">
-          <TinyButton @click="answer(false)">取消</TinyButton
-          ><TinyButton type="primary" @click="answer(true)">确认</TinyButton>
+          <BoeButton @click="answer(false)">取消</BoeButton
+          ><BoeButton type="primary" @click="answer(true)">确认</BoeButton>
         </div>
       </div>
-    </TinyModal>
+    </BoeDialog>
   </section>
 </template>
 

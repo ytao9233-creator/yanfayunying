@@ -1,13 +1,12 @@
 <script setup lang="ts">
+import BoeDialog from '../../../components/BoeDialog.vue'
 import { computed, reactive, ref } from 'vue'
+import BlankCardPage from '../../../components/BlankCardPage.vue'
 import BoeListTable from '../../../components/BoeListTable.vue'
 import { useRouter } from '@boe/plugin-router'
-import {
-  Button as TinyButton,
-  Input as TinyInput,
-  Option as TinyOption,
-  Select as TinySelect,
-} from '@opentiny/vue'
+import BoeButton from '../../../components/BoeButton.vue'
+import BoeInput from '../../../components/BoeInput.vue'
+import BoeSelect from '../../../components/BoeSelect.vue'
 import {
   addProject,
   managementState,
@@ -183,229 +182,203 @@ function importList(event: Event) {
 </script>
 
 <template>
-  <div class="management-page list-view">
-    <section class="management-card" aria-label="项目检索">
-      <div @keydown.enter.prevent="query" class="management-filter">
+  <BlankCardPage class="list-view" filter-label="项目检索">
+    <template #actions>
+      <div class="management-filter" @keydown.enter.prevent="query">
         <div class="management-field">
           <label>AI+方向</label
-          ><TinySelect v-model="draft.direction" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in directions"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.direction"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...directions.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>立项组织</label
-          ><TinySelect v-model="draft.organization" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in organizations"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.organization"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...organizations.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>立项中心</label
-          ><TinySelect v-model="draft.center" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in centers"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.center"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...centers.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>项目名称</label
-          ><TinyInput v-model="draft.name" placeholder="请输入项目名称" clearable />
+          ><BoeInput v-model="draft.name" placeholder="请输入项目名称" clearable />
         </div>
         <div class="management-field">
           <label>项目编号</label
-          ><TinyInput v-model="draft.code" placeholder="请输入项目编号" clearable />
+          ><BoeInput v-model="draft.code" placeholder="请输入项目编号" clearable />
         </div>
         <div class="management-field">
           <label>项目年度</label
-          ><TinySelect v-model="draft.year" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in years"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.year"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...years.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>PM</label
-          ><TinySelect v-model="draft.pm" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in pms"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.pm"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...pms.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>PMO</label
-          ><TinySelect v-model="draft.pmo" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in pmos"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.pmo"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...pmos.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-field">
           <label>状态</label
-          ><TinySelect v-model="draft.status" clearable
-            ><TinyOption value="" label="全部" /><TinyOption
-              v-for="item in statuses"
-              :key="item"
-              :value="item"
-              :label="item"
-          /></TinySelect>
+          ><BoeSelect
+            v-model="draft.status"
+            clearable
+            :options="[
+              { value: '', label: '全部' },
+              ...statuses.map((item) => ({ value: item, label: item })),
+            ]"
+          />
         </div>
         <div class="management-toolbar__actions management-filter-actions">
-          <TinyButton type="primary" @click="query">查询</TinyButton
-          ><TinyButton class="management-button" @click="reset">重置</TinyButton>
+          <BoeButton type="primary" @click="query">查询</BoeButton
+          ><BoeButton @click="reset">重置</BoeButton>
         </div>
       </div>
-    </section>
-
-    <section class="management-card">
-      <div class="management-toolbar">
-        <div>
-          <div class="management-card__title">项目清单</div>
-          <div class="management-muted management-summary">
-            共 {{ filteredProjects.length }} 个项目
-          </div>
-        </div>
-        <div class="management-toolbar__actions">
-          <TinyButton class="management-button" @click="exportList">导出清单</TinyButton>
-          <TinyButton class="management-button" @click="importInput?.click()">导入清单</TinyButton>
-          <TinyButton type="primary" @click="openCreate">新建项目</TinyButton>
-          <input ref="importInput" hidden type="file" accept=".csv,text/csv" @change="importList" />
+    </template>
+    <div class="management-toolbar">
+      <div>
+        <div class="management-card__title">项目清单</div>
+        <div class="management-muted management-summary">
+          共 {{ filteredProjects.length }} 个项目
         </div>
       </div>
-      <div v-if="message" role="status" style="padding: 0 20px 12px">{{ message }}</div>
-      <BoeListTable v-model:page="page" v-model:size="pageSize" :total="filteredProjects.length"
-        ><thead>
-          <tr>
-            <th>序号</th>
-            <th>项目编号</th>
-            <th class="anchor">项目名称</th>
-            <th>AI+方向</th>
-            <th>AI+细分方向</th>
-            <th>业务领域</th>
-            <th>业务细分领域</th>
-            <th>立项年份</th>
-            <th>开始时间</th>
-            <th>结束时间</th>
-            <th>状态</th>
-            <th>立项组织</th>
-            <th>立项中心</th>
-
-            <th>操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(project, index) in pagedProjects" :key="project.id">
-            <td>{{ (page - 1) * pageSize + index + 1 }}</td>
-            <td>{{ project.code }}</td>
-            <td class="anchor">
-              <button type="button" @click="openDetail(project)">
-                {{ project.name }}
-              </button>
-            </td>
-            <td>{{ project.direction }}</td>
-            <td>{{ project.subDirection || '—' }}</td>
-            <td>{{ project.businessDomain }}</td>
-            <td>{{ project.businessSubDomain || '—' }}</td>
-            <td>{{ project.year }}</td>
-            <td>{{ project.start || '—' }}</td>
-            <td>{{ project.end || '—' }}</td>
-            <td>
-              <span class="management-status" :class="projectStatusClass(project.status)">{{
-                project.status
-              }}</span>
-            </td>
-            <td>{{ project.organization }}</td>
-            <td>{{ project.center }}</td>
-            <td class="action">
-              <button type="button" @click="openDetail(project)">详情</button>
-            </td>
-          </tr>
-          <tr v-if="!pagedProjects.length">
-            <td colspan="14" class="management-empty">没有匹配的项目</td>
-          </tr>
-        </tbody>
-      </BoeListTable>
-    </section>
-
-    <div v-if="showCreate" class="management-dialog-mask" @click.self="showCreate = false">
-      <section
-        class="management-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="create-project-title"
-      >
-        <header class="management-dialog__header">
-          <strong id="create-project-title">新建项目</strong
-          ><button
-            class="management-close"
-            type="button"
-            aria-label="关闭"
-            @click="showCreate = false"
-          >
-            ×
-          </button>
-        </header>
-        <div class="management-dialog__body">
-          <div class="management-form-field">
-            <label>项目名称</label
-            ><TinyInput v-model="createForm.name" placeholder="请输入项目名称" />
-          </div>
-          <div class="management-form-field">
-            <label>项目编号</label><TinyInput v-model="createForm.code" placeholder="可选" />
-          </div>
-          <div class="management-form-field">
-            <label>立项组织</label
-            ><TinyInput v-model="createForm.organization" placeholder="请输入立项组织" />
-          </div>
-          <div class="management-form-field">
-            <label>状态</label
-            ><TinySelect v-model="createForm.status"
-              ><TinyOption v-for="item in statuses" :key="item" :value="item" :label="item"
-            /></TinySelect>
-          </div>
-        </div>
-        <div v-if="message" role="alert" style="padding-inline: 20px">{{ message }}</div>
-        <footer class="management-dialog__footer">
-          <TinyButton class="management-button" @click="showCreate = false">取消</TinyButton
-          ><TinyButton type="primary" @click="submitCreate">保存</TinyButton>
-        </footer>
-      </section>
+      <div class="management-toolbar__actions">
+        <BoeButton @click="exportList">导出清单</BoeButton>
+        <BoeButton @click="importInput?.click()">导入清单</BoeButton>
+        <BoeButton type="primary" @click="openCreate">新建项目</BoeButton>
+        <input ref="importInput" hidden type="file" accept=".csv,text/csv" @change="importList" />
+      </div>
     </div>
-  </div>
+    <div v-if="message" role="status" style="padding: 0 20px 12px">{{ message }}</div>
+    <BoeListTable v-model:page="page" v-model:size="pageSize" :total="filteredProjects.length"
+      ><thead>
+        <tr>
+          <th>序号</th>
+          <th>项目编号</th>
+          <th class="anchor">项目名称</th>
+          <th>AI+方向</th>
+          <th>AI+细分方向</th>
+          <th>业务领域</th>
+          <th>业务细分领域</th>
+          <th>立项年份</th>
+          <th>开始时间</th>
+          <th>结束时间</th>
+          <th>状态</th>
+          <th>立项组织</th>
+          <th>立项中心</th>
+
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(project, index) in pagedProjects" :key="project.id">
+          <td>{{ (page - 1) * pageSize + index + 1 }}</td>
+          <td>{{ project.code }}</td>
+          <td class="anchor">
+            <button type="button" @click="openDetail(project)">
+              {{ project.name }}
+            </button>
+          </td>
+          <td>{{ project.direction }}</td>
+          <td>{{ project.subDirection || '—' }}</td>
+          <td>{{ project.businessDomain }}</td>
+          <td>{{ project.businessSubDomain || '—' }}</td>
+          <td>{{ project.year }}</td>
+          <td>{{ project.start || '—' }}</td>
+          <td>{{ project.end || '—' }}</td>
+          <td>
+            <span class="management-status" :class="projectStatusClass(project.status)">{{
+              project.status
+            }}</span>
+          </td>
+          <td>{{ project.organization }}</td>
+          <td>{{ project.center }}</td>
+          <td class="action">
+            <button type="button" @click="openDetail(project)">详情</button>
+          </td>
+        </tr>
+        <tr v-if="!pagedProjects.length">
+          <td colspan="14" class="management-empty">没有匹配的项目</td>
+        </tr>
+      </tbody>
+    </BoeListTable>
+  </BlankCardPage>
+  <BoeDialog v-if="showCreate" title="新建项目" @close="showCreate = false"
+    ><div class="management-dialog__body">
+      <div class="management-form-field">
+        <label>项目名称</label><BoeInput v-model="createForm.name" placeholder="请输入项目名称" />
+      </div>
+      <div class="management-form-field">
+        <label>项目编号</label><BoeInput v-model="createForm.code" placeholder="可选" />
+      </div>
+      <div class="management-form-field">
+        <label>立项组织</label
+        ><BoeInput v-model="createForm.organization" placeholder="请输入立项组织" />
+      </div>
+      <div class="management-form-field">
+        <label>状态</label
+        ><BoeSelect
+          v-model="createForm.status"
+          :options="statuses.map((item) => ({ value: item, label: item }))"
+        />
+      </div>
+    </div>
+    <div v-if="message" role="alert" style="padding-inline: 20px">{{ message }}</div>
+    <template #footer>
+      <BoeButton @click="showCreate = false">取消</BoeButton
+      ><BoeButton type="primary" @click="submitCreate">保存</BoeButton>
+    </template></BoeDialog
+  >
 </template>
 
 <style scoped>
-.management-card .management-filter {
-  padding-top: 20px;
-}
 .management-summary {
   margin-top: 5px;
   font-size: 12px;
 }
 .management-filter-actions {
   align-self: center;
-}
-.management-close {
-  border: 0;
-  background: transparent;
-  color: #8a98a9;
-  cursor: pointer;
-  font-size: 22px;
-  line-height: 1;
 }
 </style>
 

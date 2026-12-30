@@ -1,0 +1,30 @@
+@import '../vendor/boe/boe-tokens.css' layer(theme);
+@import '../vendor/boe/color-tokens.css' layer(theme);
+@import '../vendor/boe/typography-tokens.css' layer(theme);
+@import '../vendor/boe/radius-tokens.css' layer(theme);
+@import '../vendor/boe/shadow-tokens.css' layer(theme);
+@import '../vendor/boe/boe-shared-tokens.css';
+@import '../vendor/boe/boe-button-tokens.css';
+@import '../vendor/boe/boe-input-tokens.css';
+@import '../vendor/boe/boe-select-tokens.css';
+@import '../vendor/boe/menu-module.css';
+@import '../vendor/boe/statusbar-tabs.css';
+@import '../vendor/boe/tabs-module.css';
+@import '../vendor/boe/button-module.css';
+@import '../vendor/boe/input-module.css';
+@import '../vendor/boe/select-module.css';
+@import '../vendor/boe/card-module.css';
+@import '../vendor/boe/table-module.css';
+@import '../vendor/boe/pagination-module.css';
+.boe-app-layout .tpl-content:not(.is-presentation-mode) {
+  padding: 24px;
+}
+.boe-app-layout .boe-statusbar:not(.is-presentation-mode) {
+  height: 44px;
+  flex-basis: 44px;
+}
+@media (max-width: 760px) {
+  .boe-app-layout .tpl-content:not(.is-presentation-mode) {
+    padding-inline: 12px;
+  }
+}

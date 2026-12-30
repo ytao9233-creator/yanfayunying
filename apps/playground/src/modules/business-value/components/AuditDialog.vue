@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref, watch } from 'vue'
 import { personLabel, deptOf } from './people'
 import type { ProjectValueRow } from './project-value-columns'
@@ -202,14 +203,14 @@ function submit() {
       <footer>
         <span class="hint">{{ isCosign && mode === 'cosign' ? `已选 ${picked.length} 位会签人` : '' }}</span>
         <span class="foot-gap"></span>
-        <button type="button" class="normal" @click="emit('close')">取消</button>
+        <BoeButton   @click="emit('close')">取消</BoeButton>
         <template v-if="confirmStep">
-          <button type="button" class="normal" @click="confirmStep = false">返回修改</button>
-          <button type="button" class="primary" @click="submit">确定并提交审核</button>
+          <BoeButton   @click="confirmStep = false">返回修改</BoeButton>
+          <BoeButton  type="primary" @click="submit">确定并提交审核</BoeButton>
         </template>
-        <button v-else type="button" class="primary" :disabled="!canSubmit" @click="submit">
+        <BoeButton v-else  type="primary" :disabled="!canSubmit" @click="submit">
           {{ mode === 'cosign' ? '确定发起会签' : mode === 'cosign-review' ? '完成会签' : '完成审核' }}
-        </button>
+        </BoeButton>
       </footer>
     </section>
   </div>

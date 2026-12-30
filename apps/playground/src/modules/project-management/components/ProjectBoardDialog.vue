@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import BoeSelect from '../../../components/BoeSelect.vue'
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   Progress as TinyProgress,
-  Button as TinyButton,
   Tooltip as TinyTooltip,
   Input as TinyInput,
-  Option as TinyOption,
-  Select as TinySelect,
   Tag as TinyTag,
 } from '@opentiny/vue'
 import { IconChevronRight, IconClose, IconDeleted, IconNoData, IconReplace } from '@opentiny/vue-icon'
@@ -739,7 +738,7 @@ onBeforeUnmount(() => {
     <div
       ref="root"
       class="pb boe-app-layout is-bg-current"
-      :class="{ 'is-editing': editingDecision }"
+      :class="{ 'is-editing': editingDecision, 'is-fullscreen': isFullscreen }"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pb-title"
@@ -751,26 +750,26 @@ onBeforeUnmount(() => {
           </h2>
         </div>
         <div class="pb-head-actions">
-          <TinyButton class="pb-btn" @click="emit('openWeekly')">返回周报</TinyButton>
-          <TinyButton class="pb-btn pb-return" aria-label="返回项目详情" @click="emit('close')">
+          <BoeButton class="pb-btn" @click="emit('openWeekly')">返回周报</BoeButton>
+          <BoeButton class="pb-btn pb-return" aria-label="返回项目详情" @click="emit('close')">
             返回
-          </TinyButton>
-          <TinyButton class="pb-btn" @click="toggleFullscreen">{{
+          </BoeButton>
+          <BoeButton class="pb-btn" @click="toggleFullscreen">{{
             isFullscreen ? '退出全屏' : '全屏'
-          }}</TinyButton>
+          }}</BoeButton>
           <template v-if="editingDecision">
-            <TinyButton class="pb-btn" @click="cancelEdit">取消</TinyButton>
-            <TinyButton class="pb-btn pb-btn--primary" type="primary" @click="saveDecision">
+            <BoeButton class="pb-btn" @click="cancelEdit">取消</BoeButton>
+            <BoeButton class="pb-btn pb-btn--primary" type="primary" @click="saveDecision">
               保存
-            </TinyButton>
+            </BoeButton>
           </template>
-          <TinyButton
+          <BoeButton
             v-else
             class="pb-btn pb-btn--primary"
             type="primary"
             aria-label="编辑看板"
             @click="startDecisionEdit"
-            >编辑</TinyButton
+            >编辑</BoeButton
           >
         </div>
       </header>
@@ -785,12 +784,12 @@ onBeforeUnmount(() => {
             <header>
               <span class="pb-no">0{{ i + 1 }}</span>
               <h3>{{ title }}</h3>
-              <TinyButton
+              <BoeButton
                 v-if="i === 1"
                 class="pb-tech-image-button"
                 size="mini"
                 @click="drawing('架构图')"
-                >架构图</TinyButton
+                >架构图</BoeButton
               >
             </header>
             <div class="pb-tiles pb-card-grid">
@@ -887,13 +886,13 @@ onBeforeUnmount(() => {
                           techByKey(slotKey)!.category
                         }}</span>
                       </span>
-                      <TinyButton
+                      <BoeButton
                         v-if="!editingDecision"
                         class="pb-tech-original-button"
                         size="mini"
                         :aria-label="techByKey(slotKey)!.name + '原图'"
                         @click.stop="drawing(techByKey(slotKey)!.name + '原图')"
-                        >原图</TinyButton
+                        >原图</BoeButton
                       >
                     </span>
                     <span class="pb-tile-main"
@@ -1206,7 +1205,7 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <div v-if="editingDecision" class="pb-decision-actions">
-            <TinyButton class="pb-btn" @click="draft = defaults()">恢复默认</TinyButton>
+            <BoeButton class="pb-btn" @click="draft = defaults()">恢复默认</BoeButton>
           </div>
         </section>
         </div>
@@ -1252,32 +1251,20 @@ onBeforeUnmount(() => {
           <b>技术明细</b>
           <label
             >指标达成
-            <TinySelect :disabled="!!riskDraft" v-model="achievement" :popper-append-to-body="false"
-              ><TinyOption
-                v-for="name in ['全部', '已达成', '未达成', '待补录']"
-                :key="name"
-                :label="name"
-                :value="name" /></TinySelect
-          ></label>
+            <BoeSelect :disabled="!!riskDraft" v-model="achievement" :options="['全部','已达成','未达成','待补录'].map(value=>({value,label:value}))"/></label>
           <label
             >基模
-            <TinySelect :disabled="!!riskDraft" v-model="base" :popper-append-to-body="false"
-              ><TinyOption value="" label="全部" /><TinyOption
-                v-for="name in new Set(rows.map((r) => r.algo.model))"
-                :key="name"
-                :label="name"
-                :value="name" /></TinySelect
-          ></label>
-          <TinyButton :disabled="!!riskDraft" @click="resetFilters">重置</TinyButton>
+            <BoeSelect :disabled="!!riskDraft" v-model="base" :options="[{value:'',label:'全部'},...Array.from(new Set(rows.map(r=>r.algo.model)),value=>({value,label:value}))]"/></label>
+          <BoeButton :disabled="!!riskDraft" @click="resetFilters">重置</BoeButton>
           <span class="drill-total">共 {{ visibleRows.length }} 条</span>
-          <TinyButton
+          <BoeButton
             class="drill-icon-button"
             :disabled="!!riskDraft"
             aria-label="关闭"
             title="关闭"
             @click="drill?.close()"
             ><CloseIcon aria-hidden="true"
-          /></TinyButton>
+          /></BoeButton>
         </header>
         <div class="drill-content" :class="{ 'is-expanded': !!selected }">
           <div class="scroll-table">
@@ -1475,8 +1462,8 @@ onBeforeUnmount(() => {
                 <TinyInput type="textarea" :rows="2" v-model="riskDraft[field]"
               /></label>
               <p role="alert" v-if="riskError">{{ riskError }}</p>
-              <TinyButton @click="riskDraft = null">取消</TinyButton
-              ><TinyButton type="primary" @click="saveRisk">保存</TinyButton></template
+              <BoeButton @click="riskDraft = null">取消</BoeButton
+              ><BoeButton type="primary" @click="saveRisk">保存</BoeButton></template
             >
             <template v-else>
               <section class="drill-risk-field">
@@ -1491,7 +1478,7 @@ onBeforeUnmount(() => {
                 <b>进展计划</b>
                 <p>{{ selected.risk.plan || '—' }}</p>
               </section>
-              <TinyButton class="drill-risk-action" @click="editRisk">编辑风险</TinyButton>
+              <BoeButton class="drill-risk-action" @click="editRisk">编辑风险</BoeButton>
             </template>
           </aside>
         </div>
@@ -1505,7 +1492,7 @@ onBeforeUnmount(() => {
           </figure>
         </div>
         <p v-else>暂无已上传的图纸</p>
-        <TinyButton @click="notice?.close()">确定</TinyButton>
+        <BoeButton @click="notice?.close()">确定</BoeButton>
       </dialog>
     </div>
   </Teleport>
@@ -1581,43 +1568,6 @@ onBeforeUnmount(() => {
 }
 :global(.pb-bg-switch-popper) {
   z-index: 3100 !important;
-}
-.pb-head-actions :deep(.tiny-button),
-.pb-decision-actions :deep(.tiny-button) {
-  min-width: 0;
-  height: 32px;
-  min-height: 32px;
-  margin: 0;
-  padding: 5px 16px;
-  border: 1px solid var(--divider-hue-2);
-  border-radius: 8px;
-  background: var(--bg-color-hue-1);
-  color: var(--text-hue-1);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-}
-.pb-head-actions :deep(.tiny-button:hover),
-.pb-decision-actions :deep(.tiny-button:hover) {
-  border-color: var(--color-primary-hue-6);
-  color: var(--color-primary-hue-6);
-  background: var(--bg-color-hue-1);
-}
-.pb-head-actions :deep(.tiny-button.pb-btn--primary),
-.pb-decision-actions :deep(.tiny-button.pb-btn--primary),
-.pb-head-actions :deep(.tiny-button--primary),
-.pb-decision-actions :deep(.tiny-button--primary) {
-  border-color: var(--color-primary-hue-6);
-  color: #fff;
-  background: var(--color-primary-hue-6);
-}
-.pb-head-actions :deep(.tiny-button.pb-btn--primary:hover),
-.pb-decision-actions :deep(.tiny-button.pb-btn--primary:hover),
-.pb-head-actions :deep(.tiny-button--primary:hover),
-.pb-decision-actions :deep(.tiny-button--primary:hover) {
-  border-color: var(--color-primary-hue-6);
-  color: #fff;
-  background: var(--color-primary-hue-6);
 }
 .pb-body {
   position: relative;
@@ -1951,54 +1901,10 @@ onBeforeUnmount(() => {
   gap: 6px;
   min-width: 0;
 }
-.pb-tech-image-button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: max-content;
-  min-width: 0;
-  height: 24px;
-  min-height: 24px;
-  margin-left: auto;
-  padding: 0 8px !important;
-  border: 1px solid var(--divider-hue-2) !important;
-  border-radius: 8px !important;
-  background: transparent !important;
-  color: var(--text-hue-1) !important;
-  font-size: 12px !important;
-  font-weight: 400;
-  line-height: 22px;
-}
-.pb-tech-image-button:hover {
-  border-color: var(--color-primary-hue-6) !important;
-  color: var(--color-primary-hue-6) !important;
-  background: transparent !important;
-}
+.pb-tech-image-button,.pb-tech-original-button {margin-left:auto;flex:none}
 .pb-tile-top.pb-tech-top {
   flex-wrap: wrap;
   gap: 4px;
-}
-.pb-tech-original-button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  height: 20px;
-  margin-left: auto;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-hue-5);
-  line-height: 20px;
-}
-.pb-tech-original-button:is(:hover, :focus-visible) {
-  padding-inline: 4px;
-  border-radius: 4px;
-  background: var(--pb-tint-primary);
-  text-decoration: underline;
 }
 .pb-tech-status {
   display: inline-flex;
@@ -2453,8 +2359,19 @@ onBeforeUnmount(() => {
     overflow: hidden;
     padding: 12px 20px 12px;
   }
+  .pb-quad {
+    flex: 2 1 0;
+    min-height: 0;
+  }
+  .pb-quad > .pb-section,
+  .pb-quad > .pb-section .pb-card-grid,
+  .pb-quad > .pb-section .pb-card-grid > .pb-tile-slot,
+  .pb-quad .pb-tile-slot,
+  .pb-quad .pb-tile {
+    min-height: 0;
+  }
   .pb-lower {
-    flex: none;
+    flex: 1 1 0;
     min-height: 0;
   }
   .pb-tile.is-tech .pb-tile-main,
@@ -2470,23 +2387,131 @@ onBeforeUnmount(() => {
     margin: 12px 0 0;
   }
   .pb-risk {
-    flex: none;
+    flex: 1 1 0;
     min-height: 0;
     overflow: hidden;
     margin-top: 0;
   }
   .pb-risk-table {
-    display: block;
-    flex: none;
-    height: 154px;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
     overflow: hidden;
   }
   .pb-risk .boe-table {
-    height: 154px;
+    height: 100%;
+  }
+  .pb-risk td {
+    height: auto;
   }
   .pb-decision {
     margin-top: 0;
     padding: 16px 20px;
+  }
+}
+@media (min-height: 1200px) {
+  .pb-head {
+    padding: 16px 24px 0;
+  }
+  .pb-head h2 {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .pb-body {
+    gap: 12px;
+    padding: 16px 24px 20px;
+  }
+  .pb-quad,
+  .pb-lower {
+    gap: 12px;
+  }
+  .pb-quad > .pb-section {
+    gap: 12px;
+    padding: 0 20px 20px;
+  }
+  .pb-quad > .pb-section > header,
+  .pb-risk > header {
+    height: 52px;
+  }
+  .pb-section h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .pb-no {
+    width: 24px;
+    height: 24px;
+  }
+  .pb-tiles {
+    gap: 12px;
+  }
+  .pb-tile {
+    gap: 12px;
+    padding: 20px 18px;
+  }
+  .pb-tile-main {
+    gap: 10px;
+  }
+  .pb-tile.is-tech .pb-tile-main,
+  .pb-quad > .pb-section:nth-child(4) .pb-tile-main {
+    gap: 14px;
+  }
+  .pb-tile-name {
+    font-size: 24px;
+  }
+  .pb-value,
+  .pb-compute-metrics .pb-value,
+  .pb-tile.is-tech .pb-model {
+    font-size: 32px;
+  }
+  .pb-meta-grid,
+  .pb-tile.is-tech .pb-meta-rows,
+  .pb-resource-tile .pb-meta-rows,
+  .pb-resource-tile .pb-meta-rows > span {
+    height: 56px;
+    min-height: 56px;
+  }
+  .pb-tile.is-tech .pb-meta-rows > span {
+    height: 26px;
+    min-height: 26px;
+  }
+  .pb-progress-block {
+    gap: 10px;
+  }
+  .pb-risk {
+    gap: 12px;
+    padding: 0 20px 20px;
+  }
+  .pb-risk th {
+    height: 36px;
+  }
+  .pb-risk td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .pb-decision {
+    min-height: 88px;
+    height: auto;
+    padding: 18px 20px;
+  }
+  .pb-decision-display {
+    padding: 12px 16px;
+  }
+}
+@layer boe-typography {
+  @media (min-height: 1200px) {
+    :global(body .pb .pb-head h2) {
+      font-size: 18px !important;
+      line-height: 28px;
+    }
+    :global(body .pb .pb-section h3) {
+      font-size: 16px !important;
+      line-height: 24px;
+    }
+    :global(body .pb .pb-tile .pb-tile-name) {
+      font-size: 24px !important;
+      line-height: 1.3;
+    }
   }
 }
 @media (max-width: 900px) {
@@ -2610,66 +2635,6 @@ dialog::backdrop {
   gap: 12px;
   margin-bottom: 12px;
   font-size: 14px;
-}
-.drill header :deep(.tiny-button) {
-  min-width: 0;
-  height: 32px;
-  min-height: 32px;
-  padding: 0 12px;
-}
-.drill :deep(.tiny-button) {
-  min-height: var(--boe-component-button-size-md-height, 32px);
-  padding: 0 var(--boe-component-button-size-md-padding-x, 16px);
-  border: 1px solid var(--divider-hue-2);
-  border-radius: var(--boe-component-button-radius, 4px) !important;
-  color: var(--text-hue-2);
-  background: var(--bg-color-hue-1);
-  font-size: var(--boe-component-button-size-md-font-size, 14px);
-  font-weight: 400;
-  box-shadow: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-.drill :deep(.tiny-button:hover) {
-  border-color: var(--color-primary-hue-6);
-  color: var(--color-primary-hue-6);
-  background: var(--color-primary-hue-1);
-}
-.drill :deep(.tiny-button:active) {
-  border-color: var(--color-primary-hue-7);
-  color: var(--color-primary-hue-7);
-  background: var(--color-primary-hue-2);
-}
-.drill :deep(.tiny-button:focus-visible) {
-  outline: 2px solid var(--color-primary-hue-2);
-  outline-offset: 2px;
-}
-.drill :deep(.tiny-button:disabled) {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.drill :deep(.tiny-button--primary) {
-  border-color: var(--color-primary-hue-6);
-  color: #fff;
-  background: var(--color-primary-hue-6);
-}
-.drill :deep(.tiny-button--primary:hover) {
-  border-color: var(--color-primary-hue-5);
-  color: #fff;
-  background: var(--color-primary-hue-5);
-}
-.drill :deep(.tiny-button.drill-icon-button) {
-  width: 32px;
-  min-width: 32px;
-  padding: 0;
-  border-color: transparent;
-  color: #909399;
-  background: transparent;
-  box-shadow: none;
-}
-.drill :deep(.tiny-button.drill-icon-button:hover) {
-  border-color: transparent;
-  color: #909399;
-  background: var(--color-primary-hue-1);
 }
 .drill :deep(.drill-icon-button svg) {
   width: 16px;

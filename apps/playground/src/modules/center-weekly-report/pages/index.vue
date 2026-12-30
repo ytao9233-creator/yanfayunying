@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref } from 'vue'
 import { IconChevronDown, IconChevronRight, IconClose, IconLeftWardArrow } from '@opentiny/vue-icon'
 import * as reportProject1 from '../data/report'
@@ -104,7 +105,7 @@ const goBoard = () => {
         <header class="report-header">
           <div v-if="isPresenting" class="presenting-header-row">
             <div class="presenting-heading"><h1>大数据量测试项目</h1></div>
-            <div class="report-header-actions presenting-actions"><span>{{ projectIndexLabel }}</span><button class="header-action" @click="togglePresentation">× 关闭</button></div>
+            <div class="report-header-actions presenting-actions"><span>{{ projectIndexLabel }}</span><BoeButton  @click="togglePresentation">× 关闭</BoeButton></div>
           </div>
           <div v-else class="default-header">
             <div class="default-header-main">
@@ -113,14 +114,14 @@ const goBoard = () => {
                 <button type="button" class="report-title-link" @click="goBoard">大数据量测试项目</button><span class="normal-status">正常</span><span class="project-type-tag">企划</span>
               </div>
               <div class="report-header-actions">
-                <button class="header-action">
+                <BoeButton >
                   <svg class="park-icon" viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M7 42H43" />
                     <path d="M11 26.7199V34H18.3172L39 13.3081L31.6951 6L11 26.7199Z" />
                   </svg>
                   <span>编辑</span>
-                </button>
-                <button class="header-action">
+                </BoeButton>
+                <BoeButton >
                   <svg class="park-icon" viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M8 6C8 4.89543 8.89543 4 10 4H30L40 14V42C40 43.1046 39.1046 44 38 44H10C8.89543 44 8 43.1046 8 42V6Z" />
                     <path d="M30 4V14H40" />
@@ -128,8 +129,8 @@ const goBoard = () => {
                     <path d="M16 34H28" />
                   </svg>
                   <span>项目周报填写说明</span>
-                </button>
-                <button class="header-action primary" @click="togglePresentation">
+                </BoeButton>
+                <BoeButton type="primary" @click="togglePresentation">
                   <svg class="park-icon" viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M33 6H42V15" />
                     <path d="M42 33V42H33" />
@@ -137,7 +138,7 @@ const goBoard = () => {
                     <path d="M6 15V6H15" />
                   </svg>
                   <span>全屏</span>
-                </button>
+                </BoeButton>
               </div>
             </div>
           </div>

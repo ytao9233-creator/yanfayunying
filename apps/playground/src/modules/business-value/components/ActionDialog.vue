@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref, watch } from 'vue'
 import { deptOf } from './people'
 import SpecSelect from '#/components/SpecSelect.vue'
@@ -372,8 +373,8 @@ function submit() {
       <footer>
         <span class="hint">{{ mode === 'flow' ? '导入结果仅作用于本任务的审批流配置。' : '此操作为本地演示，不会向他人发送真实消息。' }}</span>
         <span class="foot-gap"></span>
-        <button type="button" class="normal" @click="emit('close')">取消</button>
-        <button type="button" class="primary" :disabled="mode === 'flow' && !flowFileName" @click="submit">{{ okText }}</button>
+        <BoeButton   @click="emit('close')">取消</BoeButton>
+        <BoeButton  type="primary" :disabled="mode === 'flow' && !flowFileName" @click="submit">{{ okText }}</BoeButton>
       </footer>
     </section>
   </div>

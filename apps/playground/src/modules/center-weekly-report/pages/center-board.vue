@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { ref } from 'vue'
 import { IconLeftWardArrow } from '@opentiny/vue-icon'
 import {
@@ -85,10 +86,10 @@ const endResize = () => {
         <p>{{ centerOwner }}</p>
       </div>
       <div class="center-tools">
-        <button type="button" class="tool-btn is-disabled" disabled>健康度雷达</button>
-        <button v-for="label in filterLabels" :key="label" type="button" class="tool-btn">{{ label }}</button>
-        <button type="button" class="tool-btn">搜索</button>
-        <button type="button" class="tool-btn is-primary">图谱</button>
+        <BoeButton   disabled>健康度雷达</BoeButton>
+        <BoeButton v-for="label in filterLabels" :key="label"  >{{ label }}</BoeButton>
+        <BoeButton  >搜索</BoeButton>
+        <BoeButton  type="primary">图谱</BoeButton>
       </div>
     </header>
 
@@ -120,8 +121,8 @@ const endResize = () => {
           :aria-selected="tab === contentTabs[0]"
         >{{ tab }}</span>
         <div class="table-actions">
-          <button type="button" class="tool-btn">编辑</button>
-          <button type="button" class="tool-btn">全屏</button>
+          <BoeButton  >编辑</BoeButton>
+          <BoeButton  >全屏</BoeButton>
         </div>
       </div>
       <div class="table-scroll">

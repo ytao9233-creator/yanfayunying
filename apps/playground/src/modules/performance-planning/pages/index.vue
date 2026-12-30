@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import SpecSelect from '#/components/SpecSelect.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { Tag as TinyTag } from '@opentiny/vue'
@@ -1073,11 +1074,11 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <template v-if="isEditing">
-          <button type="button" class="task-bar-btn" @click="restoreSample">恢复示例</button>
-          <button type="button" class="task-bar-btn" @click="cancelEdit">取消</button>
-          <button type="button" class="task-bar-btn task-bar-btn--primary" @click="saveEdit">保存</button>
+          <BoeButton   @click="restoreSample">恢复示例</BoeButton>
+          <BoeButton   @click="cancelEdit">取消</BoeButton>
+          <BoeButton  type="primary" @click="saveEdit">保存</BoeButton>
           <div class="feature-settings">
-            <button type="button" class="task-bar-btn" :aria-expanded="featureSettingsOpen" aria-controls="feature-settings-panel" @click="featureSettingsOpen = !featureSettingsOpen">页面设置</button>
+            <BoeButton   :aria-expanded="featureSettingsOpen" aria-controls="feature-settings-panel" @click="featureSettingsOpen = !featureSettingsOpen">页面设置</BoeButton>
             <div v-if="featureSettingsOpen" id="feature-settings-panel" class="feature-settings-panel">
               <h3>当前页面设置</h3>
               <template v-if="isManagementTask">
@@ -1106,10 +1107,10 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </template>
-        <button v-else type="button" class="task-bar-btn task-bar-btn--primary" @click="startEdit">编辑</button>
-        <button v-if="!isEditing" type="button" class="task-bar-btn" @click="toggleFullscreen">
+        <BoeButton v-else  type="primary" @click="startEdit">编辑</BoeButton>
+        <BoeButton v-if="!isEditing"   @click="toggleFullscreen">
           {{ isFullscreen ? '退出全屏' : '全屏' }}
-        </button>
+        </BoeButton>
       </div>
     </div>
 
@@ -1118,9 +1119,9 @@ onBeforeUnmount(() => {
       <section v-else-if="isManagementTask" class="management-panel" aria-labelledby="management-title">
         <header class="management-head">
           <h2 id="management-title" class="panel-title">管理事项</h2>
-          <button v-if="isEditing" type="button" class="task-bar-btn task-bar-btn--primary management-add" @click="addManagementRow">
+          <BoeButton v-if="isEditing"  type="primary" @click="addManagementRow">
             + 新增行
-          </button>
+          </BoeButton>
         </header>
         <div v-if="showManagementEmpty" class="management-empty">
           <svg class="management-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1236,7 +1237,7 @@ onBeforeUnmount(() => {
                 <button v-if="isEditing" type="button" class="file-del" @click="removeStoredFile('mgt', index)">×</button>
               </p>
               <p v-if="isEditing" class="upload-hint">{{ ATTACHMENT_HINT }}</p>
-              <button v-if="isEditing" type="button" class="task-bar-btn" @click="openFilePicker('mgt')">上传文件</button>
+              <BoeButton v-if="isEditing"   @click="openFilePicker('mgt')">上传文件</BoeButton>
               <p v-if="attachmentError && isManagementTask" class="attachment-error">{{ attachmentError }}</p>
             </div>
           </div>
@@ -1570,8 +1571,8 @@ onBeforeUnmount(() => {
       </div>
       <div ref="noteBody" class="rich-body" contenteditable="true" data-placeholder="请输入备注内容"></div>
       <div class="note-actions">
-        <button type="button" class="task-bar-btn" @click="noteDialogOpen = false">取消</button>
-        <button type="button" class="task-bar-btn task-bar-btn--primary" @click="saveNoteDialog">保存</button>
+        <BoeButton   @click="noteDialogOpen = false">取消</BoeButton>
+        <BoeButton  type="primary" @click="saveNoteDialog">保存</BoeButton>
       </div>
     </section>
   </div>
@@ -1596,8 +1597,8 @@ onBeforeUnmount(() => {
       <label class="rich-field">摘要<div ref="targetSum" class="rich-body rich-body--short" contenteditable="true" data-placeholder="请输入摘要"></div></label>
       <label class="rich-field">更多信息<div ref="targetMore" class="rich-body rich-body--short" contenteditable="true" data-placeholder="请输入更多信息"></div></label>
       <div class="note-actions">
-        <button type="button" class="task-bar-btn" @click="targetDialogOpen = false">取消</button>
-        <button type="button" class="task-bar-btn task-bar-btn--primary" @click="saveTargetDialog">保存</button>
+        <BoeButton   @click="targetDialogOpen = false">取消</BoeButton>
+        <BoeButton  type="primary" @click="saveTargetDialog">保存</BoeButton>
       </div>
     </section>
   </div>

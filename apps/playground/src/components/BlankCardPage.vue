@@ -2,6 +2,7 @@
 withDefaults(
   defineProps<{
     showGuide?: boolean
+    filterLabel?: string
   }>(),
   {
     showGuide: false,
@@ -18,9 +19,17 @@ const guideSteps = [
 </script>
 
 <template>
-  <div class="page-container">
-    <div class="blank-action-bar card-container boe-content-surface boe-content-surface--filter"><slot name="actions" /></div>
-    <div class="page-content card-container boe-content-surface boe-content-surface--content blank-content-card">
+  <div class="page-container card-module-details boe-content-surface-stack">
+    <div
+      :role="filterLabel ? 'region' : undefined"
+      :aria-label="filterLabel"
+      class="blank-action-bar boe-card boe-content-surface boe-content-surface--filter"
+    >
+      <slot name="actions" />
+    </div>
+    <div
+      class="page-content boe-card boe-content-surface boe-content-surface--content blank-content-card"
+    >
       <slot />
       <div v-if="showGuide" class="blank-content-layout">
         <nav class="step-guide" aria-label="目标规划步骤">
@@ -45,10 +54,37 @@ const guideSteps = [
 </template>
 
 <style scoped>
+.boe-content-surface-stack > .boe-card {
+  width: 100%;
+}
+.boe-content-surface-stack {
+  gap: 16px;
+  min-width: 0;
+}
+.boe-content-surface-stack.list-view {
+  overflow: auto;
+  container-type: inline-size;
+}
+.list-view .blank-action-bar {
+  padding: 0;
+}
+.list-view .blank-content-card {
+  padding: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 322px;
+}
+
+@container (max-width:510px) {
+  .list-view .blank-content-card {
+    min-height: 440px;
+  }
+}
+
 .blank-action-bar {
   flex: 0 0 auto;
   min-height: 60px;
-  margin-bottom: 16px;
+
   box-sizing: border-box;
 }
 
@@ -215,4 +251,3 @@ const guideSteps = [
   }
 }
 </style>
-

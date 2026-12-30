@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import {
   CALC_DIM_LABEL,
@@ -640,8 +641,8 @@ function itemOf(key: string) {
           <template v-else>每个系统独立填写计算维度与公式，合计所有系统的金额作为该月填报值。</template>
         </div>
         <div class="foot-actions">
-          <button type="button" class="normal" @click="emit('close')">取消</button>
-          <button type="button" class="primary" @click="submit">确定</button>
+          <BoeButton   @click="emit('close')">取消</BoeButton>
+          <BoeButton  type="primary" @click="submit">确定</BoeButton>
         </div>
       </footer>
     </section>

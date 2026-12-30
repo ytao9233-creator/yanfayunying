@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, reactive, ref } from 'vue'
 import { personnelContacts, personnelRules as rows, type PersonnelRule as Config } from './personnel-rules'
 import { vStickyShadow } from './sticky-shadow'
@@ -45,10 +47,10 @@ function remove() {
   <section class="personnel" aria-label="人员配置">
     <div class="personnel-header">
       <h2>人员配置</h2>
-      <button class="personnel-primary" type="button" @click="openEditor()">＋ 添加AI+接口人</button>
+      <BoeButton    @click="openEditor()" type="primary">＋ 添加AI+接口人</BoeButton>
     </div>
-    <div v-sticky-shadow class="personnel-table-wrap">
-      <table class="personnel-table">
+    <div v-sticky-shadow v-boe-table class="personnel-table-wrap table-module-details">
+      <table class="boe-table personnel-table" data-boe-table="basic">
         <thead><tr><th>AI+方向</th><th>AI+细分方向</th><th>业务领域</th><th>接口人</th><th>操作</th></tr></thead>
         <tbody>
           <tr v-for="row in rows" :key="row.id"><td>{{ row.direction }}</td><td :class="{ 'staff-all': row.subdivision === '全选' }">{{ row.subdivision }}</td><td :class="{ 'staff-all': row.domain === '全选' }">{{ row.domain }}</td><td>{{ row.contact }}</td><td><button class="personnel-link" @click="openEditor(row)">编辑</button><button class="personnel-link danger" @click="deleting = row">删除</button></td></tr>
@@ -66,14 +68,14 @@ function remove() {
             <label><span>业务领域</span><SpecSelect v-model="form.domain" :values="domainOptions" /></label>
             <label class="is-required"><span>接口人</span><SpecSelect v-model="form.contact" placeholder="请选择接口人" :values="contactOptions" /></label>
             <p v-if="error" class="personnel-error" role="alert">{{ error }}</p>
-            <footer><button type="button" class="personnel-secondary" @click="dialogOpen = false">取消</button><button type="submit" class="personnel-primary">保存</button></footer>
+            <footer><BoeButton    @click="dialogOpen = false">取消</BoeButton><BoeButton  native-type="submit"  type="primary">保存</BoeButton></footer>
           </form>
         </section>
       </div>
       <div v-if="deleting" class="personnel-overlay" @click.self="deleting = null" @keydown.esc="deleting = null">
         <section class="personnel-dialog personnel-confirm" role="dialog" aria-modal="true" aria-label="删除配置">
           <header><h3>删除配置</h3><button aria-label="关闭" @click="deleting = null">×</button></header>
-          <p>确定删除 {{ deleting.direction }} 的接口人配置吗？</p><footer><button class="personnel-secondary" @click="deleting = null">取消</button><button class="personnel-primary" @click="remove">确认删除</button></footer>
+          <p>确定删除 {{ deleting.direction }} 的接口人配置吗？</p><footer><BoeButton   @click="deleting = null">取消</BoeButton><BoeButton   @click="remove" type="primary">确认删除</BoeButton></footer>
         </section>
       </div>
     </Teleport>

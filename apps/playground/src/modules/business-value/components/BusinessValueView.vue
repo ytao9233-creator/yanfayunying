@@ -119,7 +119,7 @@ watchEffect(() => {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px;
+
   box-sizing: border-box;
   /* 页面保持透明，露出布局层连续背景图；深色模式仍使用独立深色底。 */
   background: transparent;
@@ -128,7 +128,7 @@ watchEffect(() => {
   background: #212938;
 }
 .value-content { flex: 1; min-height: 0; overflow: auto; }
-@media (max-width: 700px) { .value-page { padding: 16px; } }
+
 
 /*
  * 演示脚手架：右下角悬浮的角色切换。
@@ -136,7 +136,7 @@ watchEffect(() => {
  * 一眼能看出它不是页面功能；z-index 压在所有弹窗（1000 起）之下，开弹窗时自动被盖住。
  * 位置贴着视口右下角、落在页面 24px 内边距那条空白带上，只压到卡片底边的圆角处。
  */
-.role-float { position:fixed; right:16px; bottom:6px; z-index:900; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.role-float { position:fixed; right:76px; bottom:6px; z-index:900; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 .role-float-trigger { display:flex; align-items:center; gap:8px; height:30px; padding:0 10px 0 6px; border:1px dashed var(--color-primary-hue-3,#99caff); border-radius:999px; background:var(--bg-elevated,#fff); box-shadow:0 6px 18px rgba(15,23,42,.12); color:var(--text-hue-2,#606266); font-size:12px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
 .role-float-trigger:hover { border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 8px 22px rgba(15,23,42,.16); }
 .role-float-trigger:focus-visible { outline:none; border-color:var(--color-primary-hue-6,#0081ff); box-shadow:0 0 0 2px var(--input-focus-shadow-color,var(--color-primary-hue-1,#e6f2ff)); }

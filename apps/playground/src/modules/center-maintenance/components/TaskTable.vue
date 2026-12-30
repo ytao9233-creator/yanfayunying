@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import {
-  Button as TinyButton,
-  Input as TinyInput,
-  Option as TinyOption,
-  Select as TinySelect,
-  Tag as TinyTag,
-} from '@opentiny/vue'
+import BoeSelect from '../../../components/BoeSelect.vue'
+import BoeButton from '../../../components/BoeButton.vue'
+import { Input as TinyInput, Tag as TinyTag } from '@opentiny/vue'
 import SortHandle from './SortHandle.vue'
 import {
   newDescription,
@@ -151,12 +147,12 @@ function addYear(sub: TaskDescription) {
                 ×
               </button>
             </div>
-            <TinyButton
+            <BoeButton
               v-if="editing && row.sub === row.task.subtasks.at(-1)"
               class="cm-add"
               size="mini"
               @click="row.task.subtasks.push(newDescription())"
-              >＋ 添加</TinyButton
+              >＋ 添加</BoeButton
             >
           </td>
           <td
@@ -193,27 +189,21 @@ function addYear(sub: TaskDescription) {
               </button>
             </div>
             <span v-else class="cm-muted">暂无年度目标详情</span>
-            <TinyButton
+            <BoeButton
               v-if="editing && (!row.annual || row.annual === row.sub.years.at(-1))"
               size="mini"
               class="cm-add"
               @click="addYear(row.sub)"
-              >＋ 添加年度目标</TinyButton
+              >＋ 添加年度目标</BoeButton
             >
           </td>
           <td>
-            <TinySelect
+            <BoeSelect
               v-if="editing && row.annual"
               v-model="row.annual.level"
               aria-label="年度目标级别"
-            >
-              <TinyOption
-                v-for="level in ['CTO级', '中心级', 'PM级']"
-                :key="level"
-                :label="level"
-                :value="level"
-              />
-            </TinySelect>
+              :options="['CTO级', '中心级', 'PM级'].map((value) => ({ value, label: value }))"
+            />
             <TinyTag
               v-else-if="row.annual"
               class="cm-tag"
@@ -253,17 +243,17 @@ function addYear(sub: TaskDescription) {
               </div>
               <span v-if="!row.task.projects.length" class="cm-muted">暂无关联项目</span>
             </div>
-            <TinyButton v-if="editing" size="mini" class="cm-add" @click="emit('bind', row.task)"
-              >＋ 绑定项目</TinyButton
+            <BoeButton v-if="editing" size="mini" class="cm-add" @click="emit('bind', row.task)"
+              >＋ 绑定项目</BoeButton
             >
           </td>
           <td v-if="row.firstTask" :rowspan="row.taskRows">
-            <TinyButton
+            <BoeButton
               v-if="editing"
               size="mini"
               class="cm-danger"
               @click="emit('remove', '该任务', () => goal.tasks.splice(row.taskIndex, 1))"
-              >删除</TinyButton
+              >删除</BoeButton
             >
           </td>
         </tr>
@@ -273,11 +263,11 @@ function addYear(sub: TaskDescription) {
       </tbody>
     </table>
   </div>
-  <TinyButton
+  <BoeButton
     v-if="editing"
     size="mini"
     class="cm-add cm-add-task"
     @click="goal.tasks.push(newTask())"
-    >＋ 添加任务</TinyButton
+    >＋ 添加任务</BoeButton
   >
 </template>

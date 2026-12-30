@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
+import BoeButton from '../../../components/BoeButton.vue'
 import { computed, ref } from 'vue'
 import ValueStatusTag from './ValueStatusTag.vue'
 import SpecSelect from '#/components/SpecSelect.vue'
@@ -77,7 +79,7 @@ function exportOverview() {
 
 <template>
   <div class="value-dashboard">
-    <div class="dashboard-heading"><h2>价值看板</h2><button class="dashboard-button" type="button" @click="exportOverview">导出总览</button></div>
+    <div class="dashboard-heading"><h2>价值看板</h2><BoeButton   @click="exportOverview">导出总览</BoeButton></div>
     <section class="metrics" aria-label="价值总览">
       <div v-for="item in metrics" :key="item.title" class="metric"><div class="muted">{{ item.title }}</div><div class="metric-number">{{ item.value }} <span>{{ item.unit }}</span></div><div class="muted note"><span v-if="item.trend" :class="`trend-${item.trend.direction}`">{{ item.trend.label }}</span><span v-if="item.trend">　</span><span v-for="(part, index) in item.note" :key="index" :class="{ 'note-emphasis': part.emphasis }">{{ part.text }}</span></div></div>
     </section>
@@ -87,10 +89,10 @@ function exportOverview() {
     </section>
     <section class="panel ranking">
       <header class="panel-heading ranking-heading"><div><h3>项目确认价值排行</h3><span class="muted">截至 10 月 · 点击行查看明细</span></div><div class="filters"><input v-model="query" aria-label="搜索项目、方向或领域" placeholder="搜索项目 / 方向 / 领域" /><SpecSelect v-model="type" aria-label="价值类型" :values="typeOptions" /></div></header>
-      <div class="table-scroll"><table><thead><tr><th>AI+业务方向</th><th>落地组织</th><th>项目</th><th>价值类型</th><th>确认价值(万元)</th><th>量级</th><th>达成率</th><th>状态</th><th>方向</th></tr></thead><tbody><tr v-for="p in filtered" :key="p.name" tabindex="0" @click="selected = p" @keydown.enter="selected = p"><td>{{ p.aiDir }}</td><td>{{ p.org }}</td><td><strong>{{ p.name }}</strong><small>{{ p.dir }} · {{ p.domain }}</small></td><td>{{ p.type }}</td><td>{{ p.value.toLocaleString() }}</td><td>{{ p.level }}</td><td><div class="progress"><i :style="{ width: Math.min(p.rate, 100) + '%' }"></i></div>{{ p.rate }}%</td><td><ValueStatusTag :status="p.status" /></td><td>{{ p.dir }}</td></tr><tr v-if="!filtered.length"><td colspan="9" class="empty">暂无符合条件的项目</td></tr></tbody></table></div>
+      <div v-boe-table class="table-scroll table-module-details"><table class="boe-table " data-boe-table="basic"><thead><tr><th>AI+业务方向</th><th>落地组织</th><th>项目</th><th>价值类型</th><th>确认价值(万元)</th><th>量级</th><th>达成率</th><th>状态</th><th>方向</th></tr></thead><tbody><tr v-for="p in filtered" :key="p.name" tabindex="0" @click="selected = p" @keydown.enter="selected = p"><td>{{ p.aiDir }}</td><td>{{ p.org }}</td><td><strong>{{ p.name }}</strong><small>{{ p.dir }} · {{ p.domain }}</small></td><td>{{ p.type }}</td><td>{{ p.value.toLocaleString() }}</td><td>{{ p.level }}</td><td><div class="progress"><i :style="{ width: Math.min(p.rate, 100) + '%' }"></i></div>{{ p.rate }}%</td><td><ValueStatusTag :status="p.status" /></td><td>{{ p.dir }}</td></tr><tr v-if="!filtered.length"><td colspan="9" class="empty">暂无符合条件的项目</td></tr></tbody></table></div>
       <footer class="muted">共 {{ roleRows.length }} 个项目 · 确认价值 {{ roleTotal.toLocaleString() }} 万元 · 整体达成率 {{ roleAvgRate }}%<span class="updated">更新于 2026-10-31 · 已结账</span></footer>
     </section>
-    <div v-if="selected" class="modal-overlay" @click.self="selected = null"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="project-detail-title"><header><h3 id="project-detail-title">项目价值明细</h3><button type="button" aria-label="关闭" @click="selected = null">×</button></header><dl><dt>项目</dt><dd>{{ selected.name }}</dd><dt>AI+业务方向</dt><dd>{{ selected.aiDir }}</dd><dt>落地组织</dt><dd>{{ selected.org }}</dd><dt>业务领域</dt><dd>{{ selected.dir }} · {{ selected.domain }}</dd><dt>价值类型</dt><dd>{{ selected.type }}</dd><dt>确认价值</dt><dd>{{ selected.value.toLocaleString() }} 万元</dd><dt>达成率</dt><dd>{{ selected.rate }}%</dd><dt>状态</dt><dd>{{ selected.status }}</dd></dl><button type="button" class="dashboard-button" @click="selected = null">关闭</button></section></div>
+    <div v-if="selected" class="modal-overlay" @click.self="selected = null"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="project-detail-title"><header><h3 id="project-detail-title">项目价值明细</h3><button type="button" aria-label="关闭" @click="selected = null">×</button></header><dl><dt>项目</dt><dd>{{ selected.name }}</dd><dt>AI+业务方向</dt><dd>{{ selected.aiDir }}</dd><dt>落地组织</dt><dd>{{ selected.org }}</dd><dt>业务领域</dt><dd>{{ selected.dir }} · {{ selected.domain }}</dd><dt>价值类型</dt><dd>{{ selected.type }}</dd><dt>确认价值</dt><dd>{{ selected.value.toLocaleString() }} 万元</dd><dt>达成率</dt><dd>{{ selected.rate }}%</dd><dt>状态</dt><dd>{{ selected.status }}</dd></dl><BoeButton   @click="selected = null">关闭</BoeButton></section></div>
   </div>
 </template>
 

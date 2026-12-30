@@ -1,0 +1,35 @@
+{
+  "name": "sea-salt-assistant",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "海盐蓝鲸鱼悬浮助手 Vue 3 组件",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vue": "3.5.34",
+    "vite": "8.0.13",
+    "@vitejs/plugin-vue": "6.0.7",
+    "vue-tsc": "3.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.json"
+  }
+}

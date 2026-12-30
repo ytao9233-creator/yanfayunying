@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import {vBoeTable} from '../../../components/boeTable'
+import BoeButton from '../../../components/BoeButton.vue'
+import BoeTabs from '../../../components/BoeTabs.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import ProjectValueDetail from './ProjectValueDetail.vue'
 import ProjectValueTable from './ProjectValueTable.vue'
@@ -1130,9 +1133,9 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
       @finish-revise="finishRevise"
     />
     <div v-show="!projectDetail && !fillTarget">
-    <div v-if="!taskDetail" class="subnav" role="tablist" aria-label="业务价值管理">
-      <button v-for="s in visibleSections" :key="s" role="tab" :aria-selected="section===s" :class="{ active: section===s }" @click="switchSection(s)">{{ s }}</button>
-    </div>
+    <BoeTabs v-if="!taskDetail" aria-label="业务价值管理">
+      <button v-for="s in visibleSections" :key="s" role="tab" class="boe-line-tab" :aria-selected="section===s" :class="{ 'boe-tab-active': section===s }" @click="switchSection(s)">{{ s }}</button>
+    </BoeTabs>
     <template v-if="taskDetail">
       <button class="detail-back-link" type="button" @click="taskDetail=null">‹ 返回价值收集</button>
       <div class="detail-card">
@@ -1145,19 +1148,19 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </div>
         <div class="detail-actions">
           <!-- 照原型 viewTaskDetail() 的 headActions：导出明细常驻；草稿有导入/编辑/删除；进行中才有催办与终止；知会常驻 -->
-          <button class="normal" @click="exportTask">导出明细</button>
+          <BoeButton  @click="exportTask">导出明细</BoeButton>
           <template v-if="taskDetail.status==='草稿'">
             <label class="normal file-trigger">
               导入数据
               <input type="file" accept=".xlsx,.xls,.csv" aria-label="选择要导入的任务数据文件" @change="onTaskImportPick" />
             </label>
-            <button class="normal" @click="openWizard(taskDetail)">编辑</button>
-            <button class="normal" @click="removeTask(taskDetail)">删除</button>
+            <BoeButton  @click="openWizard(taskDetail)">编辑</BoeButton>
+            <BoeButton  @click="removeTask(taskDetail)">删除</BoeButton>
           </template>
-          <button v-if="taskDetail.status==='进行中'" class="normal" @click="openAction('urge', [taskDetail.name], [], taskDetail)">催办</button>
-          <button class="normal" @click="openAction('notify', [taskDetail.name], [], taskDetail)">知会</button>
+          <BoeButton v-if="taskDetail.status==='进行中'"  @click="openAction('urge', [taskDetail.name], [], taskDetail)">催办</BoeButton>
+          <BoeButton  @click="openAction('notify', [taskDetail.name], [], taskDetail)">知会</BoeButton>
           <span v-if="taskDetail.importFile" class="import-badge" :title="taskDetail.importFile">已导入数据</span>
-          <button v-if="taskDetail.status==='进行中'" class="normal" @click="dialog='stop'">终止任务</button>
+          <BoeButton v-if="taskDetail.status==='进行中'"  @click="dialog='stop'">终止任务</BoeButton>
         </div>
       </header>
       <div class="value-summary"><section v-for="(group,index) in ['已填报','已审核（通过）','待审核']" :key="group" :class="'summary-group summary-group-'+index"><h3>{{ group }}</h3><div v-for="directionName in ['AI+制造','AI+显示','AI+创新','AI+运营']" :key="directionName" class="summary-row"><b>{{ directionName }}</b><span>营收支撑 <strong>150</strong>万元</span><span>降本增效 <strong>80</strong>万元</span></div></section></div>
@@ -1221,12 +1224,12 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </button>
         </div>
         <div v-if="section === '价值审核'" class="status-actions">
-          <button class="normal" :disabled="!projectList.length" @click="exportAudit">导出</button>
-          <button
-            class="primary"
+          <BoeButton  :disabled="!projectList.length" @click="exportAudit">导出</BoeButton>
+          <BoeButton
+            type="primary"
             :disabled="!selectedIds.length"
             @click="batchAudit()"
-          >批量审核</button>
+          >批量审核</BoeButton>
         </div>
       </div>
       <div class="filter-bar">
@@ -1300,18 +1303,18 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           >{{ filtersExpanded ? '收起筛选' : '更多筛选' }}<span class="caret" :class="{ up: filtersExpanded }" aria-hidden="true">
             <svg viewBox="0 0 16 16"><path d="M4 6 8 10l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </span></button>
-          <button v-if="showReset" type="button" class="normal" @click="resetFilters">重置</button>
-          <button v-if="section === '价值收集'" type="button" class="primary" @click="openWizard()">＋ 发起新任务</button>
+          <BoeButton v-if="showReset"   @click="resetFilters">重置</BoeButton>
+          <BoeButton v-if="section === '价值收集'"  type="primary" @click="openWizard()">＋ 发起新任务</BoeButton>
         </div>
       </div>
-      <div class="table-wrap" v-sticky-shadow v-if="section==='价值收集'"><table><thead><tr><th class="col-name">任务名称</th><th>填报周期</th><th>项目</th><th>填报进度</th><th>开始时间</th><th>结束时间</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="t in pagedTasks" :key="t.id"><td class="col-name">{{ t.name }}</td><td>{{ t.period }}</td><td>{{ t.count }}</td><td>{{ t.done }}/{{ t.count }}</td><td>{{ t.start }}</td><td>{{ t.end }}</td><td><ValueStatusTag :status="t.status" /></td><td class="col-actions"><button class="link" @click="openTaskDetail(t)">详情</button><button v-if="t.status==='草稿'" class="link" @click="openWizard(t)">编辑</button><button v-if="t.status==='草稿'" class="link" @click="removeTask(t)">删除</button></td></tr><tr v-if="!pagedTasks.length"><td colspan="8" class="empty">没有匹配的任务</td></tr></tbody></table></div>
+      <div v-boe-table class="table-wrap table-module-details" v-sticky-shadow v-if="section==='价值收集'"><table class="boe-table " data-boe-table="basic"><thead><tr><th class="col-name">任务名称</th><th>填报周期</th><th>项目</th><th>填报进度</th><th>开始时间</th><th>结束时间</th><th>状态</th><th class="col-actions">操作</th></tr></thead><tbody><tr v-for="t in pagedTasks" :key="t.id"><td class="col-name">{{ t.name }}</td><td>{{ t.period }}</td><td>{{ t.count }}</td><td>{{ t.done }}/{{ t.count }}</td><td>{{ t.start }}</td><td>{{ t.end }}</td><td><ValueStatusTag :status="t.status" /></td><td class="col-actions"><button class="link" @click="openTaskDetail(t)">详情</button><button v-if="t.status==='草稿'" class="link" @click="openWizard(t)">编辑</button><button v-if="t.status==='草稿'" class="link" @click="removeTask(t)">删除</button></td></tr><tr v-if="!pagedTasks.length"><td colspan="8" class="empty">没有匹配的任务</td></tr></tbody></table></div>
       <template v-else-if="section === '价值填报'">
         <div v-if="filter === '待分发'" class="fill-toolbar">
           <span class="fill-selected">已选 <b>{{ selectedFills.length }}</b> 个项目</span>
-          <button class="primary" :disabled="!selectedFills.length" @click="distributeSelected">批量分发（{{ selectedFills.length }}）</button>
+          <BoeButton type="primary" :disabled="!selectedFills.length" @click="distributeSelected">批量分发（{{ selectedFills.length }}）</BoeButton>
         </div>
-        <div class="table-wrap" v-sticky-shadow>
-          <table>
+        <div v-boe-table class="table-wrap table-module-details" v-sticky-shadow>
+          <table class="boe-table " data-boe-table="basic">
             <thead>
               <tr>
                 <th v-if="filter === '待分发'" class="col-select"><input type="checkbox" aria-label="全选本页可分发项目" :checked="selectableFills.length > 0 && selectableFills.every(p => selectedFills.includes(p.id))" @change="toggleFillAll(($event.target as HTMLInputElement).checked)" /></th>
@@ -1367,8 +1370,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
           </table>
         </div>
       </template>
-      <div v-else class="table-wrap" v-sticky-shadow>
-<table>
+      <div v-else v-boe-table class="table-wrap table-module-details" v-sticky-shadow>
+<table class="boe-table " data-boe-table="basic">
 <thead>
 <!--
   表头照原型分两种：
@@ -1586,8 +1589,8 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </div>
         <footer>
           <span class="import-hint">导入后可在任务详情中核对项目清单</span>
-          <button type="button" class="normal" @click="taskImportFile = null">取消</button>
-          <button type="button" class="primary" @click="confirmTaskImport">确认导入</button>
+          <BoeButton   @click="taskImportFile = null">取消</BoeButton>
+          <BoeButton  type="primary" @click="confirmTaskImport">确认导入</BoeButton>
         </footer>
       </section>
     </div>
@@ -1601,7 +1604,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
         </header>
         <p>{{ dialog==='delete' ? '删除后任务下所有待办同步失效，已填报的内容仍保留在项目履历中。' : '终止后填报人无法再提交，已提交的内容按现状进入审核。' }}</p>
         <footer>
-          <button class="normal" @click="dialog=''">取消</button>
+          <BoeButton  @click="dialog=''">取消</BoeButton>
           <button class="primary" @click="dialog==='delete' ? (tasks=tasks.filter(t=>t.id!==selectedTask?.id),dialog='') : (taskDetail && (taskDetail.status='已终止'),dialog='')">确定</button>
         </footer>
       </section>
@@ -1611,7 +1614,7 @@ function downloadCsv(fileName: string, rows: (string | number)[][]) {
 </template>
 
 <style scoped>
-.value-management{color:var(--text-hue-1,#303133);font-size:14px}.subnav{display:flex;gap:24px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);overflow:auto}.subnav button{border:0;background:none;padding:12px 2px;color:var(--text-hue-2,#606266);white-space:nowrap;cursor:pointer}.subnav button.active{color:var(--color-primary-hue-6,#0081ff);font-weight:600;box-shadow:inset 0 -2px var(--color-primary-hue-6,#0081ff)}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:var(--bg-elevated,#fff)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
+.value-management{color:var(--text-hue-1,#303133);font-size:14px}.toolbar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.spacer{flex:1}.normal,.primary,.pager button{height:32px;border:1px solid var(--input-border-hue-1,#d7dae0);border-radius:4px;padding:0 14px;background:var(--input-bg-hue-1,#fff);color:var(--text-hue-1,#303133);cursor:pointer}.primary{background:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);color:white}.normal:disabled,.primary:disabled,.pager button:disabled{opacity:.45;cursor:not-allowed}.link{border:0;background:transparent;color:var(--color-primary-hue-6,#0081ff);cursor:pointer;padding:4px 6px;white-space:nowrap}.link.is-disabled,.link:disabled{color:var(--text-hue-3,#909399);cursor:not-allowed}/* 表单控件外观统一定义在 pages/business-value.vue 的全局样式里，这里只保留筛选/弹窗的布局 */.filters label{display:flex;align-items:center;gap:8px;color:var(--text-hue-2,#606266)}.table-wrap{width:100%;overflow:auto;border:1px solid var(--divider-hue-2,#e1e4eb);border-radius:4px;background:var(--bg-elevated,#fff)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--divider-hue-1,#f0f2f5);font-size:13px}th{background:var(--bg-card-hue-1,#f5f7fa);font-weight:600}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px;color:var(--text-hue-3,#909399)}.pager{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:16px -20px -20px;padding:10px 20px;border-top:1px solid var(--divider-hue-2,#e1e4eb);background:var(--bg-hue-1,#fcfcfc);color:var(--text-hue-2,#606266);font-size:12px}
 /* sticky 只吸附到内容盒底部，卡片 20px 内边距会留一条空白，用同色块补齐到卡片边缘 */
 .pager::after{content:'';position:absolute;left:0;right:0;top:100%;height:20px;background:var(--bg-hue-1,#fcfcfc)}.pager-info{margin-right:4px;color:var(--text-hue-3,#909399)}.pager button{min-width:28px;height:28px;padding:0 8px}.pager .page-active{color:var(--color-primary-hue-6,#0081ff);border-color:var(--color-primary-hue-6,#0081ff);font-weight:600}.muted{color:var(--text-hue-3,#909399)}.summary{display:flex;gap:16px;margin:20px 0}.summary div{flex:1;padding:16px;background:var(--bg-card-hue-1,#f5f7fa);border-radius:4px}.summary b{display:block;font-size:24px;color:var(--color-primary-hue-6,#0081ff);margin-top:8px}.modal-backdrop{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--bg-elevated,#fff);color:var(--text-hue-1,#303133);border-radius:8px;padding:20px 24px;box-shadow:var(--box-shadow-base,0 4px 16px #0002)}.modal header{display:flex;align-items:center;justify-content:space-between;font-size:16px;border-bottom:1px solid var(--divider-hue-2,#e1e4eb);padding-bottom:14px}.close{border:0;background:none;font-size:24px;cursor:pointer;color:#909399}.steps{padding:18px 0;color:var(--color-primary-hue-6,#0081ff);font-weight:600}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid label,.modal>label{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}.choices,.project-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.choices label,.project-options label{display:flex;flex-direction:row;align-items:center;gap:4px}.project-options{display:grid;grid-template-columns:1fr 1fr;max-height:300px;overflow:auto}textarea{height:80px;resize:vertical;padding:8px}.modal footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--divider-hue-2,#e1e4eb);margin-top:24px;padding-top:16px}@media(max-width:700px){.form-grid,.project-options{grid-template-columns:1fr}.wide{grid-column:auto}.summary{flex-wrap:wrap}.summary div{min-width:120px}}
 
