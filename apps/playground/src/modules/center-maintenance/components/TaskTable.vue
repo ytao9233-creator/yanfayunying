@@ -3,6 +3,7 @@ import BoeSelect from '../../../components/BoeSelect.vue'
 import BoeButton from '../../../components/BoeButton.vue'
 import { Input as TinyInput, Tag as TinyTag } from '@opentiny/vue'
 import SortHandle from './SortHandle.vue'
+import ProjectStatus from './ProjectStatus.vue'
 import {
   newDescription,
   newId,
@@ -207,7 +208,11 @@ function addYear(sub: TaskDescription) {
             <TinyTag
               v-else-if="row.annual"
               class="cm-tag"
-              :class="{ 'cm-tag-brand': row.annual.level === 'CTO级' }"
+              :class="{
+                'cm-tag-brand': row.annual.level === 'CTO级',
+                'cm-tag-center': row.annual.level === '中心级',
+                'cm-tag-pm': row.annual.level === 'PM级',
+              }"
               >{{ row.annual.level }}</TinyTag
             >
             <span v-else class="cm-muted">—</span>
@@ -217,18 +222,16 @@ function addYear(sub: TaskDescription) {
               <div v-for="project in row.task.projects" :key="project.id" class="cm-project-chip">
                 <strong>{{ project.name }}</strong>
                 <div class="cm-project-tags">
+                  <ProjectStatus :status="project.status" />
                   <TinyTag
                     class="cm-tag"
-                    :class="
-                      project.status === '正常'
-                        ? 'cm-tag-success'
-                        : project.status === '预警'
-                          ? 'cm-tag-warning'
-                          : 'cm-tag-danger'
-                    "
-                    >{{ project.status }}</TinyTag
+                    :class="{
+                      'cm-tag-phase-planning': project.tag === '企划',
+                      'cm-tag-phase-active': project.tag === '在研',
+                      'cm-tag-phase-complete': ['结项', '结题'].includes(project.tag),
+                    }"
+                    >{{ project.tag }}</TinyTag
                   >
-                  <TinyTag class="cm-tag">{{ project.tag }}</TinyTag>
                 </div>
                 <span class="cm-muted">{{ project.code }}</span>
                 <button
