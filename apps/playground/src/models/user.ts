@@ -14,6 +14,14 @@ const DEV_USER = {
   roles: ['admin'],
 }
 
+interface UserProfileResponse {
+  name?: string
+  username?: string
+  account?: string
+  userName?: string
+  roles?: string[]
+}
+
 export default function user() {
   const state = reactive({
     name: '' as string,
@@ -85,10 +93,13 @@ export default function user() {
     }
     if (!state.token) return
     try {
-      const data = await authRequestClient.request('/authAPI/auth/account/profile', {
-        method: 'GET',
-        params: { token: state.token },
-      })
+      const data = await authRequestClient.request<UserProfileResponse>(
+        '/authAPI/auth/account/profile',
+        {
+          method: 'GET',
+          params: { token: state.token },
+        }
+      )
 
       // If data is null or undefined, or return null explicitly, trigger logout/redirect
       if (!data) {
