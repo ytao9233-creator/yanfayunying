@@ -367,7 +367,7 @@ import * as UserConfigModule from '#/main';
 import routes from './routes';
 ${hasLayouts ? "import * as layouts from '#/layout';" : ''}
 
-const plugins = [${pluginArray}];
+const plugins = [${pluginArray}] as unknown as import('@boe/runtime').PluginModule[];
 
 const compileConfig = ${serializeRuntimeConfig(api.config)};
 
@@ -384,10 +384,13 @@ delete userConfig.default;
 // 深合并配置层，保证嵌套对象（如 login）中编译期注入的字段（如 login.providerId）
 // 不会被仅提供部分字段的用户配置（main.ts 的 login）整体覆盖。后者优先级更高，
 // 仅同名标量与数组被替换，其余键递归合并。
-function __isPlainObject(v) {
+function __isPlainObject(v: unknown): v is Record<string, unknown> {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
-function __deepMerge(target, source) {
+function __deepMerge(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+): Record<string, unknown> {
   for (const key of Object.keys(source)) {
     const sv = source[key];
     const tv = target[key];
