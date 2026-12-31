@@ -173,9 +173,10 @@ function buildMenuFromRoutes(): IMenuNode[] {
   const result: IMenuNode[] = []
   for (const [groupKey, items] of groupMap) {
     const groupPath = `/${groupKey}`
-    const children = items.some((item) => item.path === groupPath) && items.length > 1
-      ? items.filter((item) => item.path !== groupPath)
-      : items
+    const children =
+      items.some((item) => item.path === groupPath) && items.length > 1
+        ? items.filter((item) => item.path !== groupPath)
+        : items
 
     result.push({
       name: getTopLevelLabel(groupPath),
@@ -198,7 +199,8 @@ function buildMenuFromRoutes(): IMenuNode[] {
       name: '组织管理',
       path: '/organization-management',
       visible: 1,
-      svgIcon: '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="8" r="1.5" stroke="currentColor"/><circle cx="13" cy="3" r="1.5" stroke="currentColor"/><circle cx="13" cy="13" r="1.5" stroke="currentColor"/><path d="M4.5 8h3V3H11.5M7.5 8v5H11.5" stroke="currentColor" stroke-linecap="round"/></svg>',
+      svgIcon:
+        '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="8" r="1.5" stroke="currentColor"/><circle cx="13" cy="3" r="1.5" stroke="currentColor"/><circle cx="13" cy="13" r="1.5" stroke="currentColor"/><path d="M4.5 8h3V3H11.5M7.5 8v5H11.5" stroke="currentColor" stroke-linecap="round"/></svg>',
       children: organizationItems.map((node) => ({
         name: node.name,
         path: node.path,
@@ -208,23 +210,71 @@ function buildMenuFromRoutes(): IMenuNode[] {
   }
 
   const menuTemplate: Array<{ name: string; path: string; children: string[] }> = [
-    { name: '门户', path: '/portal', children: ['个人门户', '部门门户', '组织门户', '组织看板', '成果管理'] },
+    {
+      name: '门户',
+      path: '/portal',
+      children: ['个人门户', '部门门户', '组织门户', '组织看板', '成果管理'],
+    },
     { name: '技术管理', path: '/technical-management', children: ['技术列表'] },
     {
       name: '业务价值',
       path: '/business-value',
       children: ['业务价值看板', '业务价值管理', '人员配置'],
     },
-    { name: '组织管理', path: '/organization-management', children: ['组织周报', '中心周报', '中心维护'] },
+    {
+      name: '组织管理',
+      path: '/organization-management',
+      children: ['组织周报', '中心周报', '中心维护'],
+    },
     { name: '人员管理', path: '/personnel-management', children: ['人员绩效', '激励金发放'] },
-    { name: '项目管理', path: '/project-management', children: ['项目清单', '项目任务', '项目待办', '成员与权限', '数据字典'] },
+    {
+      name: '项目管理',
+      path: '/project-management',
+      children: ['项目清单', '项目任务', '项目待办', '成员与权限', '数据字典'],
+    },
     { name: '待办管理', path: '/todo-management', children: ['待办管理'] },
     { name: '专题汇报', path: '/special-report', children: ['专题汇报'] },
-    { name: '组织文件管理', path: '/organization-files', children: ['周度总结', '目标管理', '项目管理', '成果管理', '战略管理', '技术规划', '运营管理', 'AIoT及AI+申报材料', '专题汇报', '创新提案'] },
+    {
+      name: '组织文件管理',
+      path: '/organization-files',
+      children: [
+        '周度总结',
+        '目标管理',
+        '项目管理',
+        '成果管理',
+        '战略管理',
+        '技术规划',
+        '运营管理',
+        'AIoT及AI+申报材料',
+        '专题汇报',
+        '创新提案',
+      ],
+    },
     { name: 'AI+项目PM考核评价', path: '/pm-evaluation', children: ['AI+项目PM考核评价'] },
     { name: '报表制作', path: '/report-making', children: ['报表制作'] },
-    { name: '系统管理', path: '/system-management', children: ['字典管理', 'CHAI BI历史对话管理', '项目卡导入', '测试', '数据同步', '工作台', '业务系统管理', '知识公告管理', '指标库管理', '数据维护', '用户职位管理', '系统角色管理'] },
-    { name: '会议材料管理', path: '/meeting-materials', children: ['运营会', '中心长周会', '双周冲刺', '成果管理', '业务价值', '制造覆盖'] },
+    {
+      name: '系统管理',
+      path: '/system-management',
+      children: [
+        '字典管理',
+        'CHAI BI历史对话管理',
+        '项目卡导入',
+        '测试',
+        '数据同步',
+        '工作台',
+        '业务系统管理',
+        '知识公告管理',
+        '指标库管理',
+        '数据维护',
+        '用户职位管理',
+        '系统角色管理',
+      ],
+    },
+    {
+      name: '会议材料管理',
+      path: '/meeting-materials',
+      children: ['运营会', '中心长周会', '双周冲刺', '成果管理', '业务价值', '制造覆盖'],
+    },
   ]
 
   const routeByLabel = new Map<string, string>([
@@ -315,7 +365,9 @@ function flattenSingleChildGroups(nodes: IMenuNode[]): IMenuNode[] {
 function applyTemplateLabels(nodes: IMenuNode[], depth = 0): IMenuNode[] {
   return nodes.map((node) => ({
     ...node,
-    ...(depth === 0 && node.path === '/technical-management' ? { svgIcon: technicalManagementIcon } : {}),
+    ...(depth === 0 && node.path === '/technical-management'
+      ? { svgIcon: technicalManagementIcon }
+      : {}),
     name: depth === 0 ? getTopLevelLabel(node.path) : node.name || getRouteLabel(node.path),
     ...(node.children?.length ? { children: applyTemplateLabels(node.children, depth + 1) } : {}),
   }))
@@ -345,9 +397,7 @@ function filterHiddenGroups(nodes: IMenuNode[]): IMenuNode[] {
 
 function normalizeMenu(nodes: IMenuNode[]): IMenuNode[] {
   return sortMenuTree(
-    applyTemplateLabels(
-      flattenSingleChildGroups(filterHiddenChildren(filterHiddenGroups(nodes)))
-    )
+    applyTemplateLabels(flattenSingleChildGroups(filterHiddenChildren(filterHiddenGroups(nodes))))
   )
 }
 
@@ -391,7 +441,9 @@ export default function menu() {
       const node = items.find((item) => item.path === '/technical-management')
       if (node) {
         Object.assign(node, {
-          svgIcon: path.startsWith('/technical-management/') ? technicalManagementActiveIcon : technicalManagementIcon,
+          svgIcon: path.startsWith('/technical-management/')
+            ? technicalManagementActiveIcon
+            : technicalManagementIcon,
         })
       }
     },
@@ -413,7 +465,12 @@ export default function menu() {
     const fallbackMenu = buildMenuFromRoutes()
 
     // 本地预览时不依赖不可用的内网菜单服务
-    const env = (import.meta as ImportMeta & { readonly env: { readonly DEV: boolean; readonly VITE_APP_ID?: string } }).env
+    const env = (
+      import.meta as ImportMeta & {
+        readonly env: { readonly DEV: boolean; readonly VITE_APP_ID?: string }
+      }
+    ).env
+
     if (env.DEV) {
       baseMenuList = normalizeMenu(fallbackMenu)
       applyMenuByRole()
