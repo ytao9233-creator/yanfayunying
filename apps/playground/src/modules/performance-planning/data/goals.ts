@@ -42,17 +42,17 @@ export const QUARTER_MONTHS: Record<Quarter, number[]> = {
   Q4: [9, 10, 11, 12],
 }
 
-export const MANAGEMENT_CATEGORIES = {
+export type ManagementMajor = '阶段任务' | '业务规划' | '其他'
+
+export const MANAGEMENT_CATEGORIES: Record<ManagementMajor, string[]> = {
   阶段任务: ['CXO交办', '集团任务'],
   业务规划: ['行业动向', '业务联动', '业务提案', '需求决策'],
   其他: ['外部合作', '配合协同', '建言献策', '其他'],
-} as const
-
-export type ManagementMajor = keyof typeof MANAGEMENT_CATEGORIES
+}
 
 export const MANAGEMENT_MAJORS = Object.keys(MANAGEMENT_CATEGORIES) as ManagementMajor[]
 
-export const MANAGEMENT_DECISIONS = ['知悉', '决策'] as const
+export const MANAGEMENT_DECISIONS: string[] = ['知悉', '决策']
 
 export const MANAGEMENT_NOTE =
   '① 数量：没有可不报，只汇报重要事项，建议不超过 3 条；② 范围：非项目类事项，每个业务方向 1 页；③ 分类：大类下拉选择，分类随大类联动；④ 保密：遵循 “充分且必要” 原则，不在集体会议上披露尚处保密阶段的敏感信息，包括不限于产品定价、成本预估、供应商信息等。'

@@ -1,6 +1,6 @@
 # LED-004b 存量类型债分批清理方案（草案）
 
-状态：批次 1、2 的类型诊断已清零；批次 2 保留并记录 3 条文件内既存 warning（按用户确认不扩大范围）；批次 3–5 未开始。
+状态：批次 1–3 的类型诊断已清零；批次 2 保留并记录 3 条文件内既存 warning；批次 3 两个改动文件的 683 条既存 lint warning 与修复前基线一致、没有新增，按用户已确认的范围偏好保留；批次 4–5 未开始。
 
 ## 盘点口径
 
@@ -24,9 +24,10 @@
 |---|---:|---|---:|
 | 1. 入口与启动链路 | 9 | 目标 9 条已清零；另因 `vite/client` 声明消除 3 条 `models/user.ts` 的 `ImportMeta.env` 与 1 条静态资源声明诊断。生成器只增加类型声明/断言模板，不改变运行时逻辑。 | 0 |
 | 2. 用户模型 | 原计 8；当前 5 | 当前 5 条用户资料属性诊断已清零；原计 8 条中的 3 条 `ImportMeta.env` 已由批次 1 提前清除。请求响应按解包后的现有字段声明类型，无新增诊断。Build 通过、预览 console error 0；文件 lint 仍有 3 条既存 warning。 | 0 |
-| 3–5. 其余模块 | 116（实际余量） | 未开始 | 116 |
+| 3. 业务页面 | 8 | 已完成；8 条清零，typecheck 116 → 108、removed 8 / added 0。Build 通过，两个页面预览 console error 0。改动文件 lint 0 error、683 条 warning，改动前基线同为 683，无新增。 | 0 |
+| 4–5. 其余模块 | 108（实际余量） | 未开始 | 108 |
 
-当前剩余 116 条分布：项目管理 99、playground 组件与布局 9、业务价值 4、业绩目标规划 4。用户模型与 BOE 入口当前均无 typecheck 诊断。批次 2 前后 121 → 116，无新增诊断。
+当前剩余 108 条分布：项目管理 99、playground 组件与布局 9。业务价值、业绩目标规划、用户模型与 BOE 入口当前均无 typecheck 诊断。批次 3 前后 116 → 108，无新增诊断。
 
 ## 建议批次
 
@@ -34,7 +35,7 @@
 |---|---|---|---|
 | 1. 入口与启动链路 | BOE 入口、应用启动；9 条 | `src/.boe/entry.ts`、`src/boe-entry.ts`、`src/main.ts`；检查生成文件纳入 tsconfig 的方式、虚拟模块声明和回调参数类型 | **已完成。** 生成器单独提交类型模板修复；playground 声明虚拟模块并引入 `vite/client`，tsconfig 纳入 `src/.boe/**/*.ts` 并允许生成模型的 `.ts` 导入。目标 9 条清零，实际诊断总数 134→121，无新增。 |
 | 2. 用户模型 | 5 条实际剩余（基线 8 条，其中 3 条已由批次 1 提前清除） | `src/models/user.ts`；基于 `/authAPI/auth/account/profile` 当前响应拦截器解包结构，为实际读取的 profile 字段定义类型并传入 request 泛型 | **类型修复已完成。** 仅为现有 `name`、`username`、`account`、`userName`、`roles` 字段定型；没有调整共享包或响应运行逻辑。Build 通过，typecheck 从 121 降至 116，预览 console error 0。Lint 有 3 条原有 `no-explicit-any` warning，均不在本批诊断代码范围。 |
-| 3. 业务页面 | 业务价值 4 条、业绩目标规划 4 条；合计 8 条 | `ValueManagement.vue`、`performance-planning/pages/index.vue` 及局部数据映射 | 中。可能涉及表单、列表和聚合值的联合类型。先为接口/mock 边界补类型，再处理模板表达式；检查筛选、编辑、保存和统计展示。 |
+| 3. 业务页面 | 业务价值 4 条、业绩目标规划 4 条；合计 8 条 | `ValueManagement.vue`、`performance-planning/data/goals.ts` | **已完成。** ValueManagement 的 NodeList 循环改用 `Array.from(...)`，消除迭代与内层 DOM 查询类型诊断；goals.ts 的类别映射和决策选项改为可变 `string[]`，满足消费组件 prop 类型。只改这两个源码文件，没有共享包或运行时逻辑改动。全量 typecheck 116→108，removed 8 / added 0；build 通过；业务价值管理和业绩目标规划预览 console error 0。Lint 0 errors、683 warnings，与改动前文件基线相同（ValueManagement 680、goals.ts 3），未新增 warning。 |
 | 4. playground 组件与布局 | 10 条 | `src/components/BoeListTable.vue`、`BoeButton.vue`、`BoeSelect.vue`、`BoeTabs.vue`、`SpecSelect.vue`、`boeTable.ts`、SeaSalt 组件和 `MainLayout.vue` | 中高。组件复用面较大，可能影响多个存量页面。按组件逐个修，检查属性、事件和插槽契约；回归至少覆盖项目清单、技术列表和业务价值页面。 |
 | 5. 项目管理重点清理 | 99 条 | `ProjectBoardDialog.vue`（98）和 `boardSnapshot.ts`（1）；先把诊断按数据行、快照、表单字段和模板表达式归类，补模型边界后分小 PR 修，不按 99 条逐条改 | 高。集中在大组件，可能牵涉项目数据、快照、编辑表单与列表字段。每个子批次记录根因数和诊断变化，覆盖列表/详情、新增/编辑、保存刷新、分页与快照展示。 |
 
@@ -44,4 +45,4 @@
 - 每批开始前保存诊断基线和文件分布；完成后重跑 typecheck，记录总数与该批文件数，确认没有新增诊断。
 - 每批单独 lint 改动文件；涉及共享 playground 组件或数据模型时补对应页面操作回归。
 - 先处理根因和类型边界，再看诊断是否级联消退；如果单批改动面明显超出表中范围，拆成更小批次。
-- 批次 1 已完成；批次 2 类型诊断已完成并记录 3 条既存 lint warning；批次 3–5 仍需单独排期和确认后实施。
+- 批次 1 已完成；批次 2 类型诊断已完成并记录 3 条既存 lint warning；批次 3 已完成并记录 683 条同基线 lint warning；批次 4–5 仍需单独排期和确认后实施。

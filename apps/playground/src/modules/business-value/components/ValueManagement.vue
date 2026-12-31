@@ -396,9 +396,9 @@ function refreshFilterLabelWidths() {
   if (!labelCanvas) labelCanvas = document.createElement('canvas')
   const context = labelCanvas.getContext('2d')
   if (!context) return
-  for (const bar of root.querySelectorAll<HTMLElement>('.filter-bar')) {
+  for (const bar of Array.from(root.querySelectorAll<HTMLElement>('.filter-bar'))) {
     let max = 0
-    for (const span of bar.querySelectorAll<HTMLElement>('.filter-grid label > span')) {
+    for (const span of Array.from(bar.querySelectorAll<HTMLElement>('.filter-grid label > span'))) {
       const style = getComputedStyle(span)
       context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
       const width = context.measureText((span.textContent || '').trim()).width
@@ -418,7 +418,7 @@ function refreshFilterLabelWidths() {
 function syncTableStickyOffset() {
   const root = management.value
   if (!root) return
-  for (const wrap of root.querySelectorAll<HTMLElement>('.table-wrap')) {
+  for (const wrap of Array.from(root.querySelectorAll<HTMLElement>('.table-wrap'))) {
     const action = wrap.querySelector<HTMLElement>('thead th.col-actions')
     if (!action) continue
     wrap.style.setProperty('--sticky-action', `${Math.round(action.getBoundingClientRect().width)}px`)
