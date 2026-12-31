@@ -7,8 +7,8 @@
 - P1 功能不可用：5
 - P2 体验样式/工程质量：4
 - 按模块统计：业务价值看板 1；业务价值组件 2；项目清单 2；工程质量 4
-- 已解决：7；待解决/挂起：2
-- 基线：分支 `feature/rd-operations-project`；checkpoint `4392c04`（WIP，未 push）
+- 已关闭：8；待解决/挂起：1
+- 基线：分支 `feature/rd-operations-project`；checkpoint `fb486b3`（已同步到 GitHub；本地原 checkpoint 为 `4392c04`）
 - 范围：仅修 `apps/playground`。未修改 `plugin-tiny-ui`、BoeDialog 实现或公共样式。
 - typecheck 对照：`4392c04^` 与 `8cff488` 是同一提交；相同 `vue-tsc 3.3.0`、同步相同生成文件后，两处均为 143 条，当前修复前也是 143 条，规范化诊断签名相同，新增诊断数为 0。
 - 本轮 typecheck 分档：A 运行时影响 3 条（2 个根因）；B 本轮改动文件 6 条；C 存量类型债 134 条。A、B 已清零；C 挂起。
@@ -21,11 +21,11 @@
 | LED-002 | 工程质量 / typecheck 命令 | [package.json:10](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/package.json:10) | playground 已提供 `pnpm --filter playground typecheck`，脚本为 `vue-tsc --noEmit -p tsconfig.json`。命令可运行；全量仍因 LED-004b 的 134 条存量诊断非零退出。 | P2 体验样式/工程质量 | — | 已解决 |
 | LED-003 | 工程质量 / ESLint | [menu.ts:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/menu.ts:1)；[TaskWizard.vue:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:1)；[OrgSystemPanels.vue:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:1) | Q3 基线全仓 5,378 warnings。对本轮改动的 7 个源文件单独 lint 后为 0 errors / 0 warnings；全仓不做清理。 | P2 体验样式/工程质量 | — | 已解决 |
 | LED-004a | 工程质量 / 本轮可处理 typecheck 项 | [menu.ts:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/menu.ts:1)；[TaskWizard.vue:157](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:157)；[OrgSystemPanels.vue:72](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:72)；[index.vue:112](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/center-maintenance/pages/index.vue:112) | 对照基线没有发现净新增诊断（0 条）。原 143 条中，A 3 条运行时影响和 B 6 条改动文件诊断本轮已清零：菜单 SVG / `ImportMeta.env` 与缺失引用声明、BoeDialog vendor JS 声明、中心维护年份回调类型；TaskWizard 复选数组传 Ref 类型、OrgSystemPanels 将字符串事件值当 Event 的诊断也已处理。 | P2 体验样式/工程质量 | — | 已解决 |
-| LED-004b | 工程质量 / 存量类型债 | [ProjectBoardDialog.vue:45](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/components/ProjectBoardDialog.vue:45)；[user.ts:7](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/user.ts:7) | 修复 A+B 后 typecheck 仍有 134 条；均在基线中存在，未确认会导致运行时缺陷。本轮不修。前五个诊断聚集文件：ProjectBoardDialog.vue 98；models/user.ts 8；src/.boe/entry.ts 5；ValueManagement.vue 4；performance-planning/pages/index.vue 4。代表项：动态项目行被推成 `{}`；`ImportMeta.env` 缺声明；生成的 `virtual:boe-icon/runtime` 无模块声明；NodeList 不可迭代；`includes` 参数推为 `never`。 | P2 体验样式/工程质量 | 作为类型债另排期；按模块建立类型收敛计划。 | 挂起 |
+| LED-004b | 工程质量 / 存量类型债 | [ProjectBoardDialog.vue:45](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/components/ProjectBoardDialog.vue:45)；[user.ts:7](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/user.ts:7) | 修复 A+B 后 typecheck 仍有 134 条；均在基线中存在，未确认会导致运行时缺陷。本轮不修。前五个诊断聚集文件：ProjectBoardDialog.vue 98；models/user.ts 8；src/.boe/entry.ts 5；ValueManagement.vue 4；performance-planning/pages/index.vue 4。代表项：动态项目行被推成 `{}`；`ImportMeta.env` 缺声明；生成的 `virtual:boe-icon/runtime` 无模块声明；NodeList 不可迭代；`includes` 参数推为 `never`。 | P2 体验样式/工程质量 | 作为类型债另排期；分批草案见 [led-004b-cleanup-plan.md](</Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/docs/quality/led-004b-cleanup-plan.md>)。 | 挂起 |
 | LED-005 | 业务价值 / TaskWizard 项目选择 | [TaskWizard.vue:157](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:157) | 两个复选框传入模板解包后的 `number[]`，原 helper 却按 Ref 读取/写入 `.value`，点击可能崩溃。改成直接操作数组并通过 `splice` 更新；构建通过。 | P1 功能不可用 | — | 已解决 |
 | LED-006 | 业务价值 / 组织系统名称编辑 | [OrgSystemPanels.vue:72](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:72) | `SpecSelect` 发出 string，原处理器把第二参当 DOM Event 并读取 `target.value`。改为接收 string/number 并规范化为 string；构建通过。 | P1 功能不可用 | — | 已解决 |
-| LED-007 | 项目管理 / 项目清单 | [project-list.vue:337](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:337) | 操作列只有“详情”入口。13 张截图展示了侧边栏和其他看板，没有项目清单表格；仓库也没有项目清单删除原型或规格，因此不能据此确认设计没有删除功能。未擅自加入口，等待设计口径。 | P1 功能不可用 | 由用户确认是否应补项目删除入口；确认前保持挂起。 | 挂起 |
-| LED-008 | 项目管理 / 项目清单 | [technical-management.ts:278](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/technical-management/data/technical-management.ts:278)；[project-list.vue:126](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:126) | 根因：`managementState.projects` 只从 seed 初始化；`addProject` 和详情保存改的是内存响应式对象，列表没有持久化。现已用 playground localStorage mock（`rd.technical-management.projects.v1`）读写项目数组。隔离 localhost 复测：新增后刷新仍在；编辑名称后刷新保留编辑值；11 条记录刷新后仍在，第二页正常显示第 11 条。由于 LED-007 删除入口缺设计依据，未验证项目删除。 | P1 功能不可用 | — | 已解决 |
+| LED-007 | 项目管理 / 项目清单 | [project-list.vue:337](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:337) | 按用户确认的现有设计范围（13 张截图 + 仓库原型）核对，项目清单不需要删除功能；操作列保留“详情”，不补删除入口。后续若设计确认需要删除，另开需求。 | P1 功能不可用 | — | 已关闭——设计确认无此功能 |
+| LED-008 | 项目管理 / 项目清单 | [technical-management.ts:278](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/technical-management/data/technical-management.ts:278)；[project-list.vue:126](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:126) | 根因：`managementState.projects` 只从 seed 初始化；`addProject` 和详情保存改的是内存响应式对象，列表没有持久化。现已用 playground localStorage mock（`rd.technical-management.projects.v1`）读写项目数组。隔离 localhost 复测：新增后刷新仍在；编辑名称后刷新保留编辑值；11 条记录刷新后仍在，第二页正常显示第 11 条。删除功能按 LED-007 设计确认不适用。 | P1 功能不可用 | — | 已解决 |
 
 ## 检查结果
 
@@ -73,7 +73,7 @@
 
 - 使用独立 `http://localhost:3000` 浏览器 origin 做测试；用户预览 `127.0.0.1:3000` 的数据未触碰。
 - 中心维护：新建任务名称、编辑名称、删除并确认、保存后刷新；刷新后任务名称仍已删除。新增、编辑、删除、持久化刷新流程通过。
-- 项目清单：新增后刷新仍在；在详情页编辑名称后刷新，清单仍显示编辑名。另造 6 条分页记录，刷新后 11 条记录保留，切换到第 2 页正常显示最后 1 条。未找到项目行删除操作，LED-007 等设计确认，因此没有伪造删除行为。
+- 项目清单：新增后刷新仍在；在详情页编辑名称后刷新，清单仍显示编辑名。另造 6 条分页记录，刷新后 11 条记录保留，切换到第 2 页正常显示最后 1 条。删除功能经 LED-007 确认不在设计范围，因此不做删除操作。
 - 受检查页面 console error/warn 为 0；资源资产清单记录 250 项。当前浏览器检查接口仅给资源清单，不暴露 HTTP response/status，因此未能独立确认每条 Network 请求的状态码。没有把“未见 console 网络报错”写成请求全部成功。
 
 ### Mock 与共享影响面
@@ -89,9 +89,10 @@
 - Q2：选择 A。增加 `vue-tsc --noEmit` 并作为验收命令；已完成。全项目存量诊断单独记 LED-004b。
 - Q3：选择 A+C。本轮改动文件 lint warnings 清零；全仓 5,378 只记录基线。本轮 7 个改动源文件为 0 warnings。
 - Q4：选择 A。使用独立干净数据抽查 CRUD、跨页和 Network；已完成可用工具范围内的 UI/console/资产检查，Network 状态码读取限制见上文。
+- LED-007：用户确认现有设计范围内项目清单不需要删除功能；已关闭。后续若设计确认需要删除，另开需求。
 
 ## 第 2 轮修复结论
 
-- 已关闭：LED-001、LED-002、LED-003、LED-004a、LED-005、LED-006、LED-008。
-- 待处理：LED-004b（134 条存量类型债，挂起待排期）、LED-007（等待项目清单删除功能的设计确认）。
+- 已关闭：LED-001、LED-002、LED-003、LED-004a、LED-005、LED-006、LED-007、LED-008。
+- 待处理：LED-004b（134 条存量类型债，挂起待排期）。
 - 本轮新增编号：LED-004a / LED-004b（拆分旧 LED-004）、LED-005、LED-006、LED-007、LED-008。
