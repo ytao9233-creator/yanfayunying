@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const BASE_URL = 'http://localhost:3006'
+const BASE_URL = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:3000'
 
 test.describe('B20 应用端到端测试', () => {
   // 捕获控制台日志
