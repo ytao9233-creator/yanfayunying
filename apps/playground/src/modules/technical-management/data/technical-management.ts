@@ -1,4 +1,4 @@
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 
 export type ProjectStatus = '在研' | '企划' | '结题' | '取消'
 export type TechnicalStatus = '开发' | '试用' | '交付'
@@ -274,10 +274,55 @@ const technologiesSeed: CoreTechnology[] = [
   },
 ]
 
+const PROJECTS_STORAGE_KEY = 'rd.technical-management.projects.v1'
+
+function isProject(value: unknown): value is Project {
+  if (!value || typeof value !== 'object') return false
+  const project = value as Partial<Project>
+  return (
+    typeof project.id === 'string' &&
+    typeof project.name === 'string' &&
+    typeof project.code === 'string' &&
+    typeof project.status === 'string'
+  )
+}
+
+function loadProjects(): Project[] {
+  const fallback = projectsSeed.map((project) => ({
+    ...project,
+    modules: [...project.modules],
+    indicators: project.indicators.map((indicator) => ({ ...indicator })),
+  }))
+
+  if (typeof window === 'undefined') return fallback
+
+  try {
+    const saved = window.localStorage.getItem(PROJECTS_STORAGE_KEY)
+    if (!saved) return fallback
+    const parsed: unknown = JSON.parse(saved)
+    return Array.isArray(parsed) && parsed.every(isProject) ? parsed : fallback
+  } catch {
+    return fallback
+  }
+}
+
 export const managementState = reactive({
-  projects: projectsSeed,
+  projects: loadProjects(),
   technologies: technologiesSeed,
 })
+
+watch(
+  () => managementState.projects,
+  (projects) => {
+    if (typeof window === 'undefined') return
+    try {
+      window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects))
+    } catch {
+      // Keep the in-memory mock usable if browser storage is unavailable.
+    }
+  },
+  { deep: true }
+)
 
 export function projectById(id?: string) {
   return managementState.projects.find((item) => item.id === id)

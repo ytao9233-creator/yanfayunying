@@ -153,8 +153,9 @@ function buildMenuFromRoutes(): IMenuNode[] {
       path.includes(':pathMatch')
     )
       continue
-    const meta = route.meta as Record<string, any> | undefined
-    if (!meta?.title) continue
+    const meta = route.meta as Record<string, unknown> | undefined
+    const title = meta?.title
+    if (typeof title !== 'string' || !title) continue
 
     const segments = path.split('/').filter(Boolean)
     const groupKey = segments[0] || 'other'
@@ -162,7 +163,7 @@ function buildMenuFromRoutes(): IMenuNode[] {
       groupMap.set(groupKey, [])
     }
     groupMap.get(groupKey)!.push({
-      name: meta.title || getRouteLabel(path),
+      name: title || getRouteLabel(path),
       path,
       code: MENU_CODES[path] || '',
       visible: 1,
@@ -209,7 +210,11 @@ function buildMenuFromRoutes(): IMenuNode[] {
   const menuTemplate: Array<{ name: string; path: string; children: string[] }> = [
     { name: '门户', path: '/portal', children: ['个人门户', '部门门户', '组织门户', '组织看板', '成果管理'] },
     { name: '技术管理', path: '/technical-management', children: ['技术列表'] },
-    { name: '业务价值', path: '/business-value', children: ['业务价值管理', '人员配置'] },
+    {
+      name: '业务价值',
+      path: '/business-value',
+      children: ['业务价值看板', '业务价值管理', '人员配置'],
+    },
     { name: '组织管理', path: '/organization-management', children: ['组织周报', '中心周报', '中心维护'] },
     { name: '人员管理', path: '/personnel-management', children: ['人员绩效', '激励金发放'] },
     { name: '项目管理', path: '/project-management', children: ['项目清单', '项目任务', '项目待办', '成员与权限', '数据字典'] },
@@ -225,6 +230,7 @@ function buildMenuFromRoutes(): IMenuNode[] {
   const routeByLabel = new Map<string, string>([
     ['成果管理', '/performance-planning'],
     ['技术列表', '/technical-management/technical-list'],
+    ['业务价值看板', '/business-value/dashboard'],
     ['业务价值管理', '/business-value/management'],
     ['人员配置', '/business-value/personnel'],
     ['组织周报', '/center-weekly-report'],
@@ -396,33 +402,6 @@ export default function menu() {
     state.isMenuCollapsed = !state.isMenuCollapsed
   }
 
-  /**
-   * 根据用户权限过滤菜单
-   * 无 code 的节点默认可见；有 code 的节点通过 access.hasAccess(code) 判断
-   */
-  function filterMenuByAccess(nodes: IMenuNode[]): IMenuNode[] {
-    const accessModel: any = getModel('access')
-    if (!accessModel) return nodes
-
-    const filterNode = (node: IMenuNode): IMenuNode | null => {
-      if (!node.code) {
-        if (node.children) {
-          node.children = filterMenuByAccess(node.children)
-        }
-        return node
-      }
-      if (accessModel.hasAccess(node.code)) {
-        if (node.children) {
-          node.children = filterMenuByAccess(node.children)
-        }
-        return node
-      }
-      return null
-    }
-
-    return nodes.map(filterNode).filter((n): n is IMenuNode => n !== null)
-  }
-
   /* 菜单全量（已过权限），按角色收窄的结果才是真正渲染用的 menuList */
   let baseMenuList: IMenuNode[] = []
   const applyMenuByRole = () => {
@@ -434,7 +413,8 @@ export default function menu() {
     const fallbackMenu = buildMenuFromRoutes()
 
     // 本地预览时不依赖不可用的内网菜单服务
-    if (import.meta.env.DEV) {
+    const env = (import.meta as ImportMeta & { readonly env: { readonly DEV: boolean; readonly VITE_APP_ID?: string } }).env
+    if (env.DEV) {
       baseMenuList = normalizeMenu(fallbackMenu)
       applyMenuByRole()
       return
@@ -445,7 +425,7 @@ export default function menu() {
         method: 'GET',
         params: {
           type: 'tree',
-          app_id: (import.meta as any).env.VITE_APP_ID || 'b20-fps',
+          app_id: env.VITE_APP_ID || 'b20-fps',
         },
       })
 

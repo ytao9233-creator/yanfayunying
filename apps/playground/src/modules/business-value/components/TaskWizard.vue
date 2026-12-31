@@ -128,11 +128,12 @@ const leftPool = computed(() => candidates.value.filter(p => !scopeIds.value.inc
 /** 右侧已选：不受筛选影响，避免筛完看不到已选内容 */
 const rightPool = computed(() => props.projects.filter(p => scopeIds.value.includes(p.id)))
 
-function toggle(list: typeof leftChecked, id: number, on: boolean) {
+function toggle(list: number[], id: number, on: boolean) {
   if (on) {
-    if (!list.value.includes(id)) list.value.push(id)
+    if (!list.includes(id)) list.push(id)
   } else {
-    list.value = list.value.filter(item => item !== id)
+    const index = list.indexOf(id)
+    if (index >= 0) list.splice(index, 1)
   }
 }
 
@@ -208,6 +209,11 @@ function payload(): WizardPayload {
     fillers: fillerMap,
     notifiers: notifyMap,
   }
+}
+
+function confirmSubmit() {
+  confirmOpen.value = false
+  emit('submit', payload())
 }
 
 function exportPreview() {
@@ -449,7 +455,7 @@ function exportPreview() {
           <p class="hint">点击「确定」后完成发送，任务进入进行中状态，填报人会收到待办。</p>
           <footer>
             <BoeButton   @click="confirmOpen = false">取消</BoeButton>
-            <BoeButton  type="primary" @click="confirmOpen = false; emit('submit', payload())">确定</BoeButton>
+            <BoeButton  type="primary" @click="confirmSubmit">确定</BoeButton>
           </footer>
         </section>
       </div>

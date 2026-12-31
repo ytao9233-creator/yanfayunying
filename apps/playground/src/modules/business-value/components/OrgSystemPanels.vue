@@ -64,8 +64,8 @@ function runtimeOf(system: OrgSystemItem) {
 function onRename(index: number, event: Event) {
   emit('renameOrg', index, (event.target as HTMLInputElement).value)
 }
-function onRenameSystem(index: number, event: Event) {
-  emit('renameSystem', index, (event.target as HTMLSelectElement).value)
+function onRenameSystem(index: number, value: string | number) {
+  emit('renameSystem', index, String(value))
 }
 function onChangeOnline(index: number, event: Event) {
   emit('changeOnline', index, (event.target as HTMLInputElement).value)

@@ -1,0 +1,97 @@
+# 存量模块质量问题总账
+
+## 汇总
+
+- 问题数：9
+- P0 阻断：0
+- P1 功能不可用：5
+- P2 体验样式/工程质量：4
+- 按模块统计：业务价值看板 1；业务价值组件 2；项目清单 2；工程质量 4
+- 已解决：7；待解决/挂起：2
+- 基线：分支 `feature/rd-operations-project`；checkpoint `4392c04`（WIP，未 push）
+- 范围：仅修 `apps/playground`。未修改 `plugin-tiny-ui`、BoeDialog 实现或公共样式。
+- typecheck 对照：`4392c04^` 与 `8cff488` 是同一提交；相同 `vue-tsc 3.3.0`、同步相同生成文件后，两处均为 143 条，当前修复前也是 143 条，规范化诊断签名相同，新增诊断数为 0。
+- 本轮 typecheck 分档：A 运行时影响 3 条（2 个根因）；B 本轮改动文件 6 条；C 存量类型债 134 条。A、B 已清零；C 挂起。
+
+## 问题条目
+
+| 编号 | 模块/页面 | 文件:行 | 现象 + 证据 | 级别 | 建议修复 | 状态 |
+|---|---|---|---|---|---|---|
+| LED-001 | 业务价值 / 业务价值看板 | [menu.ts:222](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/menu.ts:222)；[business-value-dashboard.vue:10](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/center-weekly-report/pages/business-value-dashboard.vue:10) | 原有 `/business-value/dashboard` 有真实组件但侧边栏无入口。已在“业务价值”组增加“业务价值看板”，映射到既有路由；隔离浏览器中点击后看板标题和内容正常显示。 | P1 功能不可用 | — | 已解决 |
+| LED-002 | 工程质量 / typecheck 命令 | [package.json:10](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/package.json:10) | playground 已提供 `pnpm --filter playground typecheck`，脚本为 `vue-tsc --noEmit -p tsconfig.json`。命令可运行；全量仍因 LED-004b 的 134 条存量诊断非零退出。 | P2 体验样式/工程质量 | — | 已解决 |
+| LED-003 | 工程质量 / ESLint | [menu.ts:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/menu.ts:1)；[TaskWizard.vue:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:1)；[OrgSystemPanels.vue:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:1) | Q3 基线全仓 5,378 warnings。对本轮改动的 7 个源文件单独 lint 后为 0 errors / 0 warnings；全仓不做清理。 | P2 体验样式/工程质量 | — | 已解决 |
+| LED-004a | 工程质量 / 本轮可处理 typecheck 项 | [menu.ts:1](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/menu.ts:1)；[TaskWizard.vue:157](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:157)；[OrgSystemPanels.vue:72](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:72)；[index.vue:112](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/center-maintenance/pages/index.vue:112) | 对照基线没有发现净新增诊断（0 条）。原 143 条中，A 3 条运行时影响和 B 6 条改动文件诊断本轮已清零：菜单 SVG / `ImportMeta.env` 与缺失引用声明、BoeDialog vendor JS 声明、中心维护年份回调类型；TaskWizard 复选数组传 Ref 类型、OrgSystemPanels 将字符串事件值当 Event 的诊断也已处理。 | P2 体验样式/工程质量 | — | 已解决 |
+| LED-004b | 工程质量 / 存量类型债 | [ProjectBoardDialog.vue:45](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/components/ProjectBoardDialog.vue:45)；[user.ts:7](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/models/user.ts:7) | 修复 A+B 后 typecheck 仍有 134 条；均在基线中存在，未确认会导致运行时缺陷。本轮不修。前五个诊断聚集文件：ProjectBoardDialog.vue 98；models/user.ts 8；src/.boe/entry.ts 5；ValueManagement.vue 4；performance-planning/pages/index.vue 4。代表项：动态项目行被推成 `{}`；`ImportMeta.env` 缺声明；生成的 `virtual:boe-icon/runtime` 无模块声明；NodeList 不可迭代；`includes` 参数推为 `never`。 | P2 体验样式/工程质量 | 作为类型债另排期；按模块建立类型收敛计划。 | 挂起 |
+| LED-005 | 业务价值 / TaskWizard 项目选择 | [TaskWizard.vue:157](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/TaskWizard.vue:157) | 两个复选框传入模板解包后的 `number[]`，原 helper 却按 Ref 读取/写入 `.value`，点击可能崩溃。改成直接操作数组并通过 `splice` 更新；构建通过。 | P1 功能不可用 | — | 已解决 |
+| LED-006 | 业务价值 / 组织系统名称编辑 | [OrgSystemPanels.vue:72](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/business-value/components/OrgSystemPanels.vue:72) | `SpecSelect` 发出 string，原处理器把第二参当 DOM Event 并读取 `target.value`。改为接收 string/number 并规范化为 string；构建通过。 | P1 功能不可用 | — | 已解决 |
+| LED-007 | 项目管理 / 项目清单 | [project-list.vue:337](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:337) | 操作列只有“详情”入口。13 张截图展示了侧边栏和其他看板，没有项目清单表格；仓库也没有项目清单删除原型或规格，因此不能据此确认设计没有删除功能。未擅自加入口，等待设计口径。 | P1 功能不可用 | 由用户确认是否应补项目删除入口；确认前保持挂起。 | 挂起 |
+| LED-008 | 项目管理 / 项目清单 | [technical-management.ts:278](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/technical-management/data/technical-management.ts:278)；[project-list.vue:126](/Users/quyuanli/Documents/ChatGPT/研发运营一体化-PC/yanfayunying/apps/playground/src/modules/project-management/pages/project-list.vue:126) | 根因：`managementState.projects` 只从 seed 初始化；`addProject` 和详情保存改的是内存响应式对象，列表没有持久化。现已用 playground localStorage mock（`rd.technical-management.projects.v1`）读写项目数组。隔离 localhost 复测：新增后刷新仍在；编辑名称后刷新保留编辑值；11 条记录刷新后仍在，第二页正常显示第 11 条。由于 LED-007 删除入口缺设计依据，未验证项目删除。 | P1 功能不可用 | — | 已解决 |
+
+## 检查结果
+
+### 命令
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| Build | `pnpm build` | 通过；18/18 workspace build tasks 成功。 |
+| Typecheck | `pnpm --filter playground typecheck` | 未通过；134 条 LED-004b 存量诊断；本轮改动文件诊断 0。 |
+| Changed-file lint | `pnpm exec eslint <7 个本轮改动源文件>` | 通过；0 errors、0 warnings。 |
+| Full-repository lint baseline | `pnpm exec eslint .`（只读） | 0 errors、5,378 warnings；未清理全仓。 |
+
+### LED-004 基线对照与分档
+
+- 版本：`vue-tsc 3.3.0`。工作树 `4392c04^` 和 `8cff488` 均为 143 条；本工作树修复前为 143 条。三份诊断签名一致，新增类型诊断为 0。
+- A / 运行时影响：3 条诊断、2 个根因。TaskWizard 复选数组与 Ref 不匹配 2 条；OrgSystemPanels 字符串值与 Event 不匹配 1 条。两处均已修复。
+- B / 当前改动文件类型诊断：6 条。menu.ts 4 条（两个 `*.svg?raw`、缺失 `getModel` 引用、`ImportMeta.env`）；BoeDialog.vue 1 条（vendor JS 缺声明）；中心维护页面 1 条（年份回调允许 `undefined`）。已在 `apps/playground` 内处理，BoeDialog 实现和共享包未改。
+- C / 类型噪音：134 条，留作 LED-004b 类型债。前五样例见 LED-004b；其余诊断也都与基线相同，本轮不处理。
+
+分档样例（均为修复前的诊断）：
+
+| 分档 | 数量 | 前五条样例 |
+|---|---:|---|
+| A / 影响运行 | 3 | `TaskWizard.vue:342` 和 `:364`：模板 checkbox 解包后传入 `number[]`，helper 参数却是 `Ref<number[]>`；`OrgSystemPanels.vue:144`：发出的 `string` 被当作 DOM `Event`。共 3 条、2 个根因，已关闭。 |
+| B / 本轮改动文件 | 6 | `menu.ts:1` 两个 SVG raw module 缺声明；`menu.ts:404` 找不到 `getModel`；`menu.ts:437` `ImportMeta.env` 缺声明；`BoeDialog.vue:3` vendor JS 缺声明；`center-maintenance/pages/index.vue:276` 回调参数允许 `undefined`。已清零。 |
+| C / 纯类型噪音 | 134 | `ProjectBoardDialog.vue:45`：`{}[][]` 不能赋给 `string[][]`；`models/user.ts:7`：`ImportMeta.env`；`.boe/entry.ts:5`：虚拟 icon runtime 模块缺声明；`ValueManagement.vue:399`：NodeList 不可迭代；`performance-planning/pages/index.vue:360`：union 值不能传给 `never` 参数。作为类型债挂起。 |
+
+### 存量菜单、路由与组件对照
+
+| 存量菜单/页面 | 路由 | 页面组件 | 运行时结果 |
+|---|---|---|---|
+| 门户 / 成果管理 | `/performance-planning` | `modules/performance-planning/pages/index.vue` | 页面可打开，console error/warn 0。 |
+| 技术管理 / 技术列表 | `/technical-management/technical-list` | `modules/technical-management/pages/technical-list.vue` | 页面可打开，console error/warn 0。 |
+| 业务价值 / 业务价值看板 | `/business-value/dashboard` | `modules/center-weekly-report/pages/business-value-dashboard.vue` → `BusinessValueView` | 已从侧边栏打开，标题和内容可见，console error/warn 0。 |
+| 业务价值 / 业务价值管理 | `/business-value/management` | `modules/center-weekly-report/pages/business-value-management.vue` → `BusinessValueView` | 页面可打开，console error/warn 0。 |
+| 业务价值 / 人员配置 | `/business-value/personnel` | `modules/center-weekly-report/pages/business-value-personnel.vue` → `BusinessValueView` | 页面可打开，console error/warn 0。 |
+| 组织管理 / 组织周报 | `/center-weekly-report` | `modules/center-weekly-report/pages/index.vue` | 页面可打开，console error/warn 0。 |
+| 组织管理 / 中心周报 | `/center-weekly-report-2` | `modules/center-weekly-report/pages/project-2.vue` | 页面可打开，console error/warn 0。 |
+| 组织管理 / 中心维护 | `/center-maintenance` | `modules/center-maintenance/pages/index.vue` | 页面可打开，console error/warn 0。 |
+| 项目管理 / 项目清单 | `/project-management/project-list` | `modules/project-management/pages/project-list.vue` | 页面可打开，console error/warn 0；搜索、筛选、详情弹窗、表单校验、分页已抽查。 |
+
+以上存量页面均找到路由和组件，没有观察到空白页或 404。非菜单动态详情路由未作逐条访问。
+
+### Q4 写入型 CRUD、分页与 Network
+
+- 使用独立 `http://localhost:3000` 浏览器 origin 做测试；用户预览 `127.0.0.1:3000` 的数据未触碰。
+- 中心维护：新建任务名称、编辑名称、删除并确认、保存后刷新；刷新后任务名称仍已删除。新增、编辑、删除、持久化刷新流程通过。
+- 项目清单：新增后刷新仍在；在详情页编辑名称后刷新，清单仍显示编辑名。另造 6 条分页记录，刷新后 11 条记录保留，切换到第 2 页正常显示最后 1 条。未找到项目行删除操作，LED-007 等设计确认，因此没有伪造删除行为。
+- 受检查页面 console error/warn 为 0；资源资产清单记录 250 项。当前浏览器检查接口仅给资源清单，不暴露 HTTP response/status，因此未能独立确认每条 Network 请求的状态码。没有把“未见 console 网络报错”写成请求全部成功。
+
+### Mock 与共享影响面
+
+- 中心维护演示数据通过页面本地持久化状态保存；隔离 CRUD 验证确认刷新后保留结果。
+- 项目清单现从 playground localStorage mock 加载并持久化项目数组；相关实现与存储键见 LED-008。
+- 本轮修改仅在 `apps/playground`，其中两个新增声明文件用于本地类型检查。没有修改 `packages/plugin-tiny-ui`、`BoeDialog.vue` 实现或公共样式。
+- 源码扫描未发现新增 TODO/FIXME、未实现按钮或空操作函数。菜单中未使用的权限过滤函数已移除。
+
+## 已确认事项
+
+- Q1：选择 A。业务价值看板加回“业务价值”二级菜单，映射原路由；已完成，LED-001 关闭。
+- Q2：选择 A。增加 `vue-tsc --noEmit` 并作为验收命令；已完成。全项目存量诊断单独记 LED-004b。
+- Q3：选择 A+C。本轮改动文件 lint warnings 清零；全仓 5,378 只记录基线。本轮 7 个改动源文件为 0 warnings。
+- Q4：选择 A。使用独立干净数据抽查 CRUD、跨页和 Network；已完成可用工具范围内的 UI/console/资产检查，Network 状态码读取限制见上文。
+
+## 第 2 轮修复结论
+
+- 已关闭：LED-001、LED-002、LED-003、LED-004a、LED-005、LED-006、LED-008。
+- 待处理：LED-004b（134 条存量类型债，挂起待排期）、LED-007（等待项目清单删除功能的设计确认）。
+- 本轮新增编号：LED-004a / LED-004b（拆分旧 LED-004）、LED-005、LED-006、LED-007、LED-008。

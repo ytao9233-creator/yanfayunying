@@ -109,7 +109,8 @@ function save() {
     notice('保存失败，浏览器存储不可用或空间已满。请导出备份后重试。', true)
   }
 }
-async function changeYear(value: string | number) {
+async function changeYear(value: string | number | undefined) {
+  if (value === undefined) return
   if (editing.value && !(await ask('切换年度将放弃本次未保存的修改，是否继续？'))) return
   year.value = Number(value)
   const loaded = loadData(year.value)
