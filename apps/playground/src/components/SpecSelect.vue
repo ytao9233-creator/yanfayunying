@@ -39,8 +39,8 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [string | number]
-  change: [string | number]
+  'update:modelValue': [string | number | undefined]
+  change: [string | number | undefined]
 }>()
 
 const normalized = computed<SpecOption[]>(() => {
@@ -53,7 +53,7 @@ const normalized = computed<SpecOption[]>(() => {
   return list
 })
 
-function select(value: string | number) {
+function select(value: string | number | undefined) {
   emit('update:modelValue', value)
   emit('change', value)
 }

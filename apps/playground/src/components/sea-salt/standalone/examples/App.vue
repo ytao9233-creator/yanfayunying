@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import SeaSaltAssistant from 'sea-salt-assistant'
-import 'sea-salt-assistant/style.css'
+import SeaSaltAssistant from '../index'
 const dark = ref(false)
 const search = ref(false)
 const message = ref('')
