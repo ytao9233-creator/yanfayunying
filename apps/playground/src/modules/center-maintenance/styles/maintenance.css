@@ -527,6 +527,10 @@
   padding-top: 0;
   border-top: 0;
 }
+.cm-confirm-modal-content {
+  gap: 0;
+  padding: 0;
+}
 .cm-modal-content p {
   margin: 0;
   line-height: 1.7;
@@ -853,14 +857,17 @@
 .cm-editing .cm-board-actions .cm-fold-all.tiny-button {
   height: 34px;
 }
-.cm-edit-task {
+.cm-edit-task-group {
   border: 1px solid #e5eaf1;
   border-radius: 8px;
   overflow: hidden;
-  margin-bottom: 16px;
+  background: #fcfcfc;
 }
-.cm-edit-task:last-child {
-  margin-bottom: 0;
+.cm-edit-task {
+  overflow: hidden;
+}
+.cm-edit-task + .cm-edit-task {
+  border-top: 1px solid var(--cm-line);
 }
 .cm-edit-task-head {
   display: flex;

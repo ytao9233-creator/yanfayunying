@@ -17,6 +17,7 @@ interface IMenuNode {
   code?: string
   path?: string
   visible?: number | boolean
+  disabled?: boolean
   children?: IMenuNode[] | null
   [key: string]: unknown
 }
@@ -40,10 +41,20 @@ const HIDDEN_CHILD_ROUTES = new Set([
 ])
 
 const TOP_LEVEL_LABELS: Record<string, string> = {
+  portal: '门户',
+  'personnel-management': '人员管理',
+  'todo-management': '待办管理',
+  'special-report': '专题汇报',
+  'organization-files': '组织文件管理',
+  'pm-evaluation': 'AI+项目PM考核评价',
+  'report-making': '报表制作',
+  'system-management': '系统管理',
+  'meeting-materials': '会议材料管理',
   'performance-planning': '业绩目标规划',
   'center-weekly-report': '中心周报',
   'center-weekly-report-2': '中心周报 2',
   'center-maintenance': '中心维护',
+  'organization-management': '组织管理',
   'business-value': '业务价值',
   'production-data': '生产数据',
   'project-management': '项目管理',
@@ -59,14 +70,19 @@ const getRouteLabel = (path?: string) => path?.split('/').filter(Boolean).pop() 
 
 /** 一级菜单分组排序：未列出的按默认顺序追加 */
 const GROUP_ORDER: string[] = [
-  '/performance-planning',
-  '/center-weekly-report',
-  '/center-weekly-report-2',
-  '/center-maintenance',
-  '/business-value',
-  '/production-data',
-  '/project-management',
+  '/portal',
   '/technical-management',
+  '/business-value',
+  '/organization-management',
+  '/personnel-management',
+  '/project-management',
+  '/todo-management',
+  '/special-report',
+  '/organization-files',
+  '/pm-evaluation',
+  '/report-making',
+  '/system-management',
+  '/meeting-materials',
 ]
 
 /** 二级菜单顺序按业务流程固定，不依赖路由文件扫描顺序或后端返回顺序。 */
@@ -88,6 +104,11 @@ const CHILD_ORDER: Record<string, string[]> = {
   ],
   '/project-management': ['/project-management/project-list'],
   '/technical-management': ['/technical-management/technical-list'],
+  '/organization-management': [
+    '/center-weekly-report',
+    '/center-weekly-report-2',
+    '/center-maintenance',
+  ],
 }
 
 function sortNodesByOrder(nodes: IMenuNode[], order: string[]): IMenuNode[] {
@@ -164,7 +185,64 @@ function buildMenuFromRoutes(): IMenuNode[] {
     })
   }
 
-  return result
+  const organizationPaths = new Set([
+    '/center-weekly-report',
+    '/center-weekly-report-2',
+    '/center-maintenance',
+  ])
+  const organizationItems = result.filter((node) => organizationPaths.has(node.path || ''))
+  const remainingItems = result.filter((node) => !organizationPaths.has(node.path || ''))
+  if (organizationItems.length) {
+    remainingItems.push({
+      name: '组织管理',
+      path: '/organization-management',
+      visible: 1,
+      svgIcon: '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="8" r="1.5" stroke="currentColor"/><circle cx="13" cy="3" r="1.5" stroke="currentColor"/><circle cx="13" cy="13" r="1.5" stroke="currentColor"/><path d="M4.5 8h3V3H11.5M7.5 8v5H11.5" stroke="currentColor" stroke-linecap="round"/></svg>',
+      children: organizationItems.map((node) => ({
+        name: node.name,
+        path: node.path,
+        visible: node.visible,
+      })),
+    })
+  }
+
+  const menuTemplate: Array<{ name: string; path: string; children: string[] }> = [
+    { name: '门户', path: '/portal', children: ['个人门户', '部门门户', '组织门户', '组织看板', '成果管理'] },
+    { name: '技术管理', path: '/technical-management', children: ['技术列表'] },
+    { name: '业务价值', path: '/business-value', children: ['业务价值管理', '人员配置'] },
+    { name: '组织管理', path: '/organization-management', children: ['组织周报', '中心周报', '中心维护'] },
+    { name: '人员管理', path: '/personnel-management', children: ['人员绩效', '激励金发放'] },
+    { name: '项目管理', path: '/project-management', children: ['项目清单', '项目任务', '项目待办', '成员与权限', '数据字典'] },
+    { name: '待办管理', path: '/todo-management', children: ['待办管理'] },
+    { name: '专题汇报', path: '/special-report', children: ['专题汇报'] },
+    { name: '组织文件管理', path: '/organization-files', children: ['周度总结', '目标管理', '项目管理', '成果管理', '战略管理', '技术规划', '运营管理', 'AIoT及AI+申报材料', '专题汇报', '创新提案'] },
+    { name: 'AI+项目PM考核评价', path: '/pm-evaluation', children: ['AI+项目PM考核评价'] },
+    { name: '报表制作', path: '/report-making', children: ['报表制作'] },
+    { name: '系统管理', path: '/system-management', children: ['字典管理', 'CHAI BI历史对话管理', '项目卡导入', '测试', '数据同步', '工作台', '业务系统管理', '知识公告管理', '指标库管理', '数据维护', '用户职位管理', '系统角色管理'] },
+    { name: '会议材料管理', path: '/meeting-materials', children: ['运营会', '中心长周会', '双周冲刺', '成果管理', '业务价值', '制造覆盖'] },
+  ]
+
+  const routeByLabel = new Map<string, string>([
+    ['成果管理', '/performance-planning'],
+    ['技术列表', '/technical-management/technical-list'],
+    ['业务价值管理', '/business-value/management'],
+    ['人员配置', '/business-value/personnel'],
+    ['组织周报', '/center-weekly-report'],
+    ['中心周报', '/center-weekly-report-2'],
+    ['中心维护', '/center-maintenance'],
+    ['项目清单', '/project-management/project-list'],
+  ])
+  return menuTemplate.map((group) => ({
+    name: group.name,
+    path: group.path,
+    visible: 1,
+    children: group.children.map((name, index) => ({
+      name,
+      path: routeByLabel.get(name) || `/menu-preview${group.path}/${index}`,
+      visible: 1,
+      disabled: !routeByLabel.has(name),
+    })),
+  }))
 }
 
 /**

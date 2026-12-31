@@ -29,13 +29,16 @@
             :title="isCollapsed ? label : undefined"
             :aria-label="isCollapsed ? label : undefined"
           >
-            <img
+            <svg
               v-if="isBusinessValueNode(data)"
-              :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
-              class="menu-icon mr-4 align-middle"
-              alt=""
+              class="menu-root-icon mr-4 align-middle"
+              viewBox="0 0 16 16"
+              fill="none"
               aria-hidden="true"
-            />
+            >
+              <rect x="2.5" y="1.5" width="11" height="13" rx="1" />
+              <path d="M5 5h6M5 8h6M5 11h4" />
+            </svg>
             <component
               :is="getRootMenuIcon(data)"
               v-else-if="getRootMenuIcon(data)"
@@ -97,13 +100,16 @@
           :title="isCollapsed ? label : undefined"
           :aria-label="isCollapsed ? label : undefined"
         >
-          <img
+          <svg
             v-if="isBusinessValueNode(data)"
-            :src="isNodeActive(data) ? businessValueActiveIcon : businessValueInactiveIcon"
-            class="menu-icon mr-4 align-middle"
-            alt=""
+            class="menu-root-icon mr-4 align-middle"
+            viewBox="0 0 16 16"
+            fill="none"
             aria-hidden="true"
-          />
+          >
+            <rect x="2.5" y="1.5" width="11" height="13" rx="1" />
+            <path d="M5 5h6M5 8h6M5 11h4" />
+          </svg>
           <component
             :is="getRootMenuIcon(data)"
             v-else-if="getRootMenuIcon(data)"
@@ -160,8 +166,6 @@ import {
 import ChartLineIcon from './icons/ChartLineIcon.vue'
 import PivotTableIcon from './icons/PivotTableIcon.vue'
 import CenterMaintenanceIcon from './icons/CenterMaintenanceIcon.vue'
-import businessValueActiveIcon from './icons/business-value-active.svg'
-import businessValueInactiveIcon from './icons/business-value-inactive.svg'
 import { IconRichTextTaskList, IconStatistics } from '@opentiny/vue-icon'
 import { useStore } from '@boe/plugin-model'
 
@@ -201,6 +205,7 @@ const getRootMenuIcon = (data: any) =>
   data?.path && ROOT_MENU_ICONS[data.path] ? ROOT_MENU_ICONS[data.path] : null
 
 const handleSubmenuClick = (item: any) => {
+  if (item.disabled) return
   let targetPath = item.path
   if (targetPath) {
     router.push(targetPath).catch((err) => {
@@ -325,7 +330,7 @@ const getNodeKey = (data: any): string => data.path || data.id || data.code
 const findFirstNavigableChild = (children: any[] | null | undefined): any | null => {
   if (!children?.length) return null
   for (const child of children) {
-    if (child.path) return child
+    if (child.path && !child.disabled) return child
     const nestedChild = findFirstNavigableChild(child.children)
     if (nestedChild) return nestedChild
   }
@@ -381,6 +386,7 @@ const toggleMenuGroup = (data: any) => {
 }
 
 const handleMenuNodeClick = (data: any) => {
+  if (data.disabled) return
   if (data.children && data.children.length > 0) {
     toggleMenuGroup(data)
     return

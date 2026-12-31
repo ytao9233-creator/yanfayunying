@@ -524,14 +524,26 @@ function bindProject() {
         </div>
       </div>
     </BoeDialog>
-    <BoeDialog v-if="confirmOpen" title="请确认" @close="answer(false)">
-      <div class="cm-modal-content">
+    <BoeDialog v-if="confirmOpen" title="请确认" :divider="false" @close="answer(false)">
+      <div class="cm-modal-content cm-confirm-modal-content">
         <p>{{ confirmMessage }}</p>
-        <div class="cm-modal-actions">
-          <BoeButton @click="answer(false)">取消</BoeButton
-          ><BoeButton type="primary" @click="answer(true)">确认</BoeButton>
-        </div>
       </div>
+      <template #footer>
+        <button
+          type="button"
+          class="boe-dialog__button boe-dialog__button--cancel"
+          @click="answer(false)"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          class="boe-dialog__button boe-dialog__button--confirm"
+          @click="answer(true)"
+        >
+          确认
+        </button>
+      </template>
     </BoeDialog>
   </section>
 </template>

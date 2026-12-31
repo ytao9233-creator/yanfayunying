@@ -2,7 +2,7 @@
 import { onMounted, onBeforeUnmount, ref, useId } from 'vue'
 import { installDialog } from '../vendor/boe/dialog-module-runtime.js'
 import '../vendor/boe/dialog-module.css'
-defineProps<{ title: string }>()
+withDefaults(defineProps<{ title: string; divider?: boolean }>(), { divider: true })
 const emit = defineEmits<{ close: [] }>()
 const titleId = useId()
 const root = ref<HTMLElement>()
@@ -22,7 +22,8 @@ onBeforeUnmount(() => {
     <div ref="root" class="dialog-module-details">
       <div data-dialog-layer class="boe-dialog-backdrop">
         <section
-          class="boe-dialog boe-dialog--divider"
+          class="boe-dialog"
+          :class="{ 'boe-dialog--divider': divider }"
           data-dialog="form"
           role="dialog"
           aria-modal="true"
