@@ -1,3 +1,10 @@
+/// <reference types="vite/client" />
+
+declare module 'virtual:boe-icon/runtime' {
+  const plugin: () => import('@boe/runtime').RuntimePlugin
+  export default plugin
+}
+
 declare module 'virtual:boe-startup' {
   import type { Component } from 'vue'
   import type { RuntimeConfig } from '@boe/runtime'
