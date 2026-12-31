@@ -25,6 +25,7 @@ const props = defineProps<{
 const emit = defineEmits<{ close: []; openTechnology: [id: string]; openWeekly: [] }>()
 
 import { boardProfileByName, boardSnapshot, boardTechnicalProfiles } from './boardSnapshot'
+import type { BoardResource, BoardSample } from './boardSnapshot'
 const snapshot = computed(() => boardSnapshot(props.project.id, props.technologies))
 const entry = (id: string) => snapshot.value?.entries.find((x) => x.id === id)
 const technologies = computed(() => snapshot.value?.technologies ?? props.technologies)
@@ -88,7 +89,7 @@ const indicators = computed(() =>
     }))
   )
 )
-const samples = computed(
+const samples = computed<BoardSample[]>(
   () =>
     snapshot.value?.entries.map((x) => x.sample) ??
     props.technologies
@@ -115,7 +116,7 @@ const samples = computed(
         }
       })
 )
-const resources = computed(() => {
+const resources = computed<BoardResource[]>(() => {
   if (snapshot.value) return snapshot.value.resources
   const result = new Map<
     string,
@@ -180,7 +181,7 @@ const pools = computed(() => [
   resources.value.map((r) => {
     const tag = 'tag' in r && r.tag ? r.tag : r.name.includes('边缘') ? '边缘' : 'GPU'
     return {
-      key: 'key' in r && r.key ? r.key : r.name,
+      key: resourceKey(r),
       label: r.name,
       group: tag,
       hint: tag,
@@ -973,7 +974,7 @@ onBeforeUnmount(() => {
                             <span class="pb-progress-value">{{
                               sampleByKey(slotKey)!.progress === null
                                 ? '—'
-                                : sampleByKey(slotKey)!.progress.toFixed(1) + '%'
+                                : sampleByKey(slotKey)!.progress!.toFixed(1) + '%'
                             }}</span>
                           </span>
                           <TinyProgress
@@ -995,7 +996,7 @@ onBeforeUnmount(() => {
                         ><small>{{ label }}</small
                         >{{
                           'amounts' in sampleByKey(slotKey)!
-                            ? sampleByKey(slotKey)!.amounts[index]
+                            ? sampleByKey(slotKey)!.amounts![index]
                             : sampleByKey(slotKey)!.status === label
                               ? sampleByKey(slotKey)!.count + sampleByKey(slotKey)!.unit
                               : '—'
@@ -1061,7 +1062,7 @@ onBeforeUnmount(() => {
                           >{{ resourceByKey(slotKey)!.pflops }}<small>PFLOPS</small></span
                         ></span
                       ><span v-else-if="'main' in resourceByKey(slotKey)!" class="pb-model">{{
-                        resourceByKey(slotKey)!.main.join(' · ')
+                        resourceByKey(slotKey)!.main!.join(' · ')
                       }}</span
                       ><span v-else class="pb-value"
                         >{{ resourceByKey(slotKey)!.train + resourceByKey(slotKey)!.infer
@@ -1442,13 +1443,7 @@ onBeforeUnmount(() => {
             </div>
             <p class="drill-summary">{{ selected.metric.name }} · 所属模块 {{ selected.module }}</p>
             <p class="drill-status">
-              {{
-                selected.health === '健康'
-                  ? '正常'
-                  : selected.health === '风险'
-                    ? '异常'
-                    : selected.health
-              }}
+              {{ selected.health }}
               · {{ selected.result }} · 当前 {{ selected.metric.current }}{{ selected.unit }} / 目标
               {{ selected.metric.targetText }}
             </p>

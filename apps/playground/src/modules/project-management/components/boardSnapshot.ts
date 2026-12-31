@@ -1,6 +1,61 @@
 import source from './board-data.json'
 import type { CoreTechnology } from '../../technical-management/data/technical-management'
 
+export interface BoardSample {
+  id: string
+  tag: string
+  name: string
+  count: string
+  unit: string
+  status: string
+  progress?: number | null
+  alert?: boolean
+  amounts?: string[]
+}
+
+export interface BoardResource {
+  key?: string
+  id: string
+  name: string
+  tag?: string
+  cards?: string
+  pflops?: string
+  usage?: string
+  usageUnit?: string
+  main?: string[]
+  detail?: string
+  train: number
+  infer: number
+  techs: string[]
+}
+
+export interface BoardProfile {
+  metric: {
+    name: string
+    dir: string
+    target: number
+    targetText: string
+    bench: string
+    current: string
+    prev: string
+    date: string
+    unit?: string
+  }
+  algo: { model: string; badge: string; src: string; params: string; points: string }
+  data: { format: string; source: string; collected: string }
+  power: {
+    trainCard: string
+    trainCount: string
+    inferCard: string
+    inferCount: string
+    scale: string
+    deploy: string
+  }
+  risk: { problem: string; reason: string; solution: string; plan: string[] }
+}
+
+const profiles: Record<string, BoardProfile> = source.profiles
+
 const { indicator, tech, data, compute } = source.pools
 // 按指标关联技术、数据集及风险，技术卡片的展示顺序独立。
 const links = [
@@ -99,14 +154,14 @@ export function boardSnapshot(projectId: string, technologies: CoreTechnology[])
 
 export function boardTechnicalProfiles(projectId: string) {
   const prefix = `${projectId}|`
-  return Object.entries(source.profiles)
+  return Object.entries(profiles)
     .filter(([key]) => key.startsWith(prefix))
     .map(([key, profile]) => ({ name: key.slice(prefix.length), ...profile }))
 }
 
 export function boardProfileByName(name: string, projectId?: string) {
-  const preferred = projectId ? source.profiles[`${projectId}|${name}`] : undefined
+  const preferred = projectId ? profiles[`${projectId}|${name}`] : undefined
   if (preferred) return { name, ...preferred }
-  const hit = Object.entries(source.profiles).find(([key]) => key.endsWith(`|${name}`))
+  const hit = Object.entries(profiles).find(([key]) => key.endsWith(`|${name}`))
   return hit ? { name, ...hit[1] } : null
 }
