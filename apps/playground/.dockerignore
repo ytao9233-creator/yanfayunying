@@ -1,0 +1,28 @@
+# Dependencies — reinstalled inside the image via `pnpm install --frozen-lockfile`
+node_modules
+**/node_modules
+
+# Build artifacts — produced inside the image by `pnpm run build`
+dist
+**/dist
+
+# VCS / CI
+.git
+.gitignore
+.github
+
+# ctl control plane — not needed at build time
+.ctl
+.claude
+AGENTS.md
+
+# Editor / OS cruft
+.vscode
+.idea
+.DS_Store
+*.log
+
+# Local env / secrets — never ship into the image
+.env
+.env.*
+!.env.example

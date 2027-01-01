@@ -1,0 +1,50 @@
+{
+  "name": "@boe/cli",
+  "version": "0.3.2",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "bin": {
+    "boe": "lib/cli.js"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@boe/compiler": "workspace:*",
+    "cac": "catalog:",
+    "fs-extra": "catalog:",
+    "@vitejs/plugin-vue-jsx": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "catalog:",
+    "@types/node": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}

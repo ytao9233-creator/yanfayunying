@@ -1,0 +1,102 @@
+/**
+ * BOE UIKIT v3.1 — Typography Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:4113 (文字)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/typography-tokens.css';
+ *   .title { font-size: var(--font-size-t03); line-height: var(--line-height-t03); }
+ *
+ * 规则：
+ *   - 原始 token（primitive）：T01–T09 字号阶 + 字重 + 字体族
+ *   - 语义 token（semantic）：组件梳理完成后补充
+ *   - 字重仅保留 Regular(400) 与 Medium(500) 两档
+ */
+
+:root {
+
+  /* ============================================================
+     PRIMITIVE — Font Family / 字体族
+     ============================================================
+     字体回退序列说明：
+       - 简体中文优先 PingFang SC（Mac）→ Microsoft YaHei（Win）
+       - 西文使用 Helvetica Neue / Arial
+       - 兜底为系统 sans-serif
+  -------------------------------------------------------------- */
+  --font-family-base:
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    "ST Heiti",
+    SimSun,
+    Arial,
+    sans-serif;
+
+  /* 等宽字体（代码、表格数字等场景） */
+  --font-family-code:
+    "SF Mono",
+    Menlo,
+    Monaco,
+    Consolas,
+    "Courier New",
+    monospace;
+
+
+  /* ============================================================
+     PRIMITIVE — Font Weight / 字重
+     ============================================================
+     BOE UIKIT v3.1 仅启用两档字重：
+       - Regular  400  正文 / 辅助 / 默认
+       - Medium   500  标题 / 强调 / 高亮
+  -------------------------------------------------------------- */
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+
+
+  /* ============================================================
+     PRIMITIVE — Type Scale / 字号阶（T01 – T09）
+     ============================================================
+     共 9 级；每一级包含 font-size 与 line-height。
+     行高倍数已收敛于 1.5 / 1.6 / 1.7 三档。
+
+     | Token | size | line-height | 倍数 |
+     |-------|------|-------------|------|
+     | T01   | 56   | 84          | 1.5  |
+     | T02   | 48   | 72          | 1.5  |
+     | T03   | 34   | 54          | 1.6  |
+     | T04   | 28   | 44          | 1.6  |
+     | T05   | 24   | 38          | 1.6  |
+     | T06   | 20   | 32          | 1.6  |
+     | T07   | 18   | 28          | 1.6  |
+     | T08   | 16   | 26          | 1.7  |
+     | T09   | 12   | 20          | 1.7  |
+  -------------------------------------------------------------- */
+  --font-size-t01:   56px;  --line-height-t01:  84px;
+  --font-size-t02:   48px;  --line-height-t02:  72px;
+  --font-size-t03:   34px;  --line-height-t03:  54px;
+  --font-size-t04:   28px;  --line-height-t04:  44px;
+  --font-size-t05:   24px;  --line-height-t05:  38px;
+  --font-size-t06:   20px;  --line-height-t06:  32px;
+  --font-size-t07:   18px;  --line-height-t07:  28px;
+  --font-size-t08:   16px;  --line-height-t08:  26px;
+  --font-size-t09:   12px;  --line-height-t09:  20px;
+
+
+  /* ============================================================
+     SEMANTIC TOKENS — 语义 Token
+     ============================================================
+     说明：
+       语义级 token（标题/正文/辅助/链接 等的字号映射）
+       将在各组件规范梳理完成后统一补全，保持与组件实际用法一致。
+
+     占位示例（待替换为实际值）：
+       --font-size-display:    var(--font-size-t01);
+       --font-size-heading-1:  var(--font-size-t03);
+       --font-size-heading-2:  var(--font-size-t04);
+       --font-size-body:       var(--font-size-t08);
+       --font-size-caption:    var(--font-size-t09);
+  -------------------------------------------------------------- */
+  /* TODO: 组件梳理完成后补充语义 Token */
+}

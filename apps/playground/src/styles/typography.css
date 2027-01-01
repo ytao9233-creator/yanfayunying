@@ -1,0 +1,5 @@
+body {
+  --boe-body-size: 14px;
+  --boe-caption-size: 12px;
+  font-size: var(--boe-body-size);
+}

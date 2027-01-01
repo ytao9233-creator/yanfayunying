@@ -1,0 +1,74 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --boe-component-input-height-default: 32px;
+  --boe-component-input-height-large: 40px;
+  --boe-component-input-height-medium: 36px;
+  --boe-component-input-height-mini: 24px;
+  --boe-component-input-font-size-default: 14px;
+  --boe-component-input-font-size-addon: 14px;
+  --boe-component-input-font-size-textarea: 14px;
+  --boe-component-input-padding-x-default: 12px;
+  --boe-component-input-padding-x-large: 14px;
+  --boe-component-input-padding-x-mini: 8px;
+  --boe-component-input-width-default: 240px;
+  --boe-component-input-width-group: 280px;
+  --boe-component-input-width-textarea: 280px;
+  --boe-component-input-width-autocomplete: 240px;
+  --boe-component-input-width-form-item: 240px;
+  --boe-component-input-accessory-inset: 10px;
+  --boe-component-input-accessory-padding: 32px;
+  --boe-component-input-clear-size: 16px;
+  --boe-component-input-clear-icon-size: 10px;
+  --boe-component-input-clear-offset: 8px;
+  --boe-component-input-addon-padding-x: 12px;
+  --boe-component-input-textarea-padding-x: 12px;
+  --boe-component-input-textarea-padding-y: 8px;
+  --boe-component-input-textarea-min-height: 80px;
+  --boe-component-input-textarea-line-height: 1.6;
+  --boe-component-input-char-count-bottom: 8px;
+  --boe-component-input-char-count-right: 10px;
+  --boe-component-input-char-count-font-size: 11px;
+  --boe-component-input-split-min-width: 40px;
+  --boe-component-input-split-separator-padding-x: 2px;
+  --boe-component-input-autocomplete-offset: 4px;
+  --boe-component-input-autocomplete-item-padding-x: 12px;
+  --boe-component-input-autocomplete-item-padding-y: 6px;
+  --boe-component-input-autocomplete-empty-padding-x: 12px;
+  --boe-component-input-autocomplete-empty-padding-y: 16px;
+  --boe-component-input-autocomplete-empty-font-size: 13px;
+  --boe-component-input-form-gap: 4px;
+  --boe-component-input-feedback-gap: 4px;
+  --boe-component-input-feedback-offset: 2px;
+  --boe-component-input-feedback-icon-size: 13px;
+  --boe-component-input-transition-duration: 150ms;
+  --boe-component-input-border-default: var(--boe-primitive-color-neutral-3);
+  --boe-component-input-border-hover: var(--boe-primitive-color-neutral-5);
+  --boe-component-input-text-disabled: var(--boe-primitive-color-neutral-5);
+  --boe-component-input-placeholder: var(--boe-primitive-color-neutral-5);
+  --boe-component-input-accessory-default: var(--boe-primitive-color-neutral-6);
+  --boe-component-input-accessory-hover: var(--boe-primitive-color-neutral-8);
+  --boe-component-input-clear-background: var(--boe-primitive-color-neutral-5);
+  --boe-component-input-addon-border: var(--boe-primitive-color-neutral-3);
+  --boe-component-input-addon-text: var(--boe-primitive-color-neutral-7);
+  --boe-component-input-split-border: var(--boe-primitive-color-neutral-3);
+  --boe-component-input-autocomplete-border: var(--boe-primitive-color-neutral-3);
+  --boe-component-input-autocomplete-empty-text: var(--boe-primitive-color-neutral-6);
+  --boe-component-input-feedback-hint: var(--boe-primitive-color-neutral-6);
+  --boe-component-input-border-focus: var(--boe-semantic-color-primary-default);
+  --boe-component-input-border-error: var(--boe-semantic-color-danger-default);
+  --boe-component-input-border-success: var(--boe-semantic-color-success-default);
+  --boe-component-input-background-default: var(--boe-semantic-color-surface-white);
+  --boe-component-input-background-disabled: var(--boe-semantic-color-surface-muted);
+  --boe-component-input-text-default: var(--boe-semantic-color-text-default);
+  --boe-component-input-clear-icon: var(--boe-semantic-color-text-inverse);
+  --boe-component-input-addon-background: var(--boe-semantic-color-surface-muted);
+  --boe-component-input-split-background: var(--boe-semantic-color-surface-white);
+  --boe-component-input-autocomplete-background: var(--boe-semantic-color-surface-white);
+  --boe-component-input-autocomplete-text: var(--boe-semantic-color-text-default);
+  --boe-component-input-autocomplete-item-hover: var(--boe-semantic-color-surface-muted);
+  --boe-component-input-feedback-error: var(--boe-semantic-color-danger-default);
+  --boe-component-input-feedback-success: var(--boe-semantic-color-success-default);
+}

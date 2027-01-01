@@ -1,0 +1,76 @@
+/**
+ * BOE UIKIT v3.1 — Shadow Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:4614 (投影/Shadow)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/shadow-tokens.css';
+ *   .card { box-shadow: var(--shadow-base); }
+ *   .modal { box-shadow: var(--shadow-elevation-3); }
+ *
+ * 规则：
+ *   - 投影按 Z 轴层级分为 0–3 共 4 级
+ *   - 投影大小分 3 档：基础 / 中 / 大，每档由 3 层 box-shadow 叠加
+ *   - 同档投影内的 3 层不可单独使用，必须整体引用
+ */
+
+:root {
+
+  /* ============================================================
+     PRIMITIVE — 投影大小（3 档）
+     ============================================================
+     每档由 3 层叠加：
+       Layer 1 — 顶部反向高光（消除生硬感）
+       Layer 2 — 主投影（决定立体感）
+       Layer 3 — 环境光晕（外扩柔化）
+
+     Figma 原始记法（透明度为整数百分比）：
+       基础: rgba(0,0,0,1) / rgba(0,0,0,4) / rgba(0,0,0,4)
+       中:   rgba(0,0,0,2) / rgba(0,0,0,6) / rgba(0,0,0,5)
+       大:   rgba(0,0,0,2) / rgba(0,0,0,3) / rgba(0,0,0,8)
+  -------------------------------------------------------------- */
+
+  /* 基础投影 / Base Shadow — 用于背景之上最底层卡片 */
+  --shadow-base:
+    0px -2px 4px  0px  rgba(0, 0, 0, 0.01),
+    0px  4px 4px  0px  rgba(0, 0, 0, 0.04),
+    0px  1px 10px 2px  rgba(0, 0, 0, 0.04);
+
+  /* 中投影 / Medium Shadow — 用于浮于卡片之上的二级浮层（下拉、悬浮卡） */
+  --shadow-medium:
+    0px -2px 8px  0px  rgba(0, 0, 0, 0.02),
+    0px  8px 14px 2px  rgba(0, 0, 0, 0.06),
+    0px  5px 5px  -3px rgba(0, 0, 0, 0.05);
+
+  /* 大投影 / Large Shadow — 用于最高层级浮层（弹窗、对话框、抽屉） */
+  --shadow-large:
+    0px -2px 10px 0px  rgba(0, 0, 0, 0.02),
+    0px 16px 24px 2px  rgba(0, 0, 0, 0.03),
+    0px  8px 32px -5px rgba(0, 0, 0, 0.08);
+
+
+  /* ============================================================
+     SEMANTIC — 高度层级（Elevation 0–3）
+     ============================================================
+     Z 轴层级与投影大小的映射关系：
+       0 → 无投影      （紧贴地面，如输入框）
+       1 → 基础投影    （低层级，如背景卡片）
+       2 → 中投影      （中层级，如下拉、悬浮卡）
+       3 → 大投影      （高层级，如弹窗、对话框）
+  -------------------------------------------------------------- */
+  --shadow-elevation-0: none;
+  --shadow-elevation-1: var(--shadow-base);
+  --shadow-elevation-2: var(--shadow-medium);
+  --shadow-elevation-3: var(--shadow-large);
+
+
+  /* ============================================================
+     SEMANTIC — 组件维度别名
+     ============================================================
+     按使用场景命名的便捷别名，便于 AI Agent 直接按组件类型引用。
+  -------------------------------------------------------------- */
+  --shadow-card:    var(--shadow-elevation-1);  /* 卡片 Card */
+  --shadow-popup:   var(--shadow-elevation-2);  /* 下拉、悬浮、Tooltip 等 */
+  --shadow-modal:   var(--shadow-elevation-3);  /* 弹窗、对话框、抽屉 */
+}

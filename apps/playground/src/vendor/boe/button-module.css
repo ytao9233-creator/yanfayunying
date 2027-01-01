@@ -1,0 +1,318 @@
+/* Button skin references the shared Token files through button-token-scope.js. */
+#demo-component-button {
+  /* Page-level fallback remains for module chrome; component scopes override it with system Token sources. */
+  --color-blue-1: #e6f2ff;
+  --color-blue-2: #b8dbff;
+  --color-blue-5: #2e98ff;
+  --color-blue-6: #0081ff;
+  --color-blue-7: #0070de;
+  --color-neutral-white: #fff;
+  --color-neutral-1: #f5f7fa;
+  --color-neutral-2: #f0f2f5;
+  --color-neutral-4: #d7dae0;
+  --color-neutral-5: #c0c4cc;
+  --color-neutral-6: #909399;
+  --color-neutral-7: #606266;
+  --color-neutral-8: #303133;
+  --color-primary-default: var(--color-blue-6);
+  --color-primary-hover: var(--color-blue-5);
+  --color-primary-active: var(--color-blue-7);
+  --color-primary-bg: var(--color-blue-1);
+  --color-text-primary: var(--color-neutral-8);
+  --color-text-secondary: var(--color-neutral-7);
+  --color-text-tertiary: var(--color-neutral-6);
+  --color-text-placeholder: var(--color-neutral-5);
+  --color-text-inverse: var(--color-neutral-white);
+  --color-bg-page: var(--color-neutral-white);
+  --color-bg-container: var(--color-neutral-1);
+  --color-border-light: var(--color-neutral-4);
+  --radius-2: 4px;
+  --radius-4: 8px;
+  --color-border-base: #e1e4eb;
+  --radius-control: 4px;
+  --radius-full: 9999px;
+  --shadow-popup:
+    0px -2px 8px 0px rgba(0, 0, 0, 0.02),
+    0px 8px 14px 2px rgba(0, 0, 0, 0.06),
+    0px 5px 5px -3px rgba(0, 0, 0, 0.05);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+}
+
+:is(#demo-component-button, .documentation-code-example) {
+  --font-family-base: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+#demo-component-button .btn, .button-component-token-scope.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--boe-component-button-content-gap);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  border-radius: var(--boe-component-button-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+}
+
+#demo-component-button .btn:focus-visible,
+.button-component-token-scope.btn:focus-visible,
+#demo-component-button .btn.is-focus-visible,
+.button-component-token-scope.btn.is-focus-visible,
+#demo-component-button .btn-float:focus-visible,
+#demo-component-button .btn-split-main:focus-visible,
+#demo-component-button .btn-split-arrow:focus-visible {
+  outline: var(--boe-component-button-focus-ring-width) solid var(--boe-component-button-focus-ring-color);
+  outline-offset: var(--boe-component-button-focus-ring-offset);
+}
+
+#demo-component-button .btn-sm, .button-component-token-scope.btn-sm { height: var(--boe-component-button-size-sm-height); padding: 0 var(--boe-component-button-size-sm-padding-x); font-size: var(--boe-component-button-size-sm-font-size); }
+#demo-component-button .btn-md, .button-component-token-scope.btn-md { height: var(--boe-component-button-size-md-height); padding: 0 var(--boe-component-button-size-md-padding-x); font-size: var(--boe-component-button-size-md-font-size); }
+#demo-component-button .btn-medium, .button-component-token-scope.btn-medium {
+  box-sizing: border-box;
+  min-width: var(--boe-component-button-size-medium-min-width);
+  height: var(--boe-component-button-size-medium-height);
+  padding: 0 var(--boe-component-button-size-medium-padding-x);
+  font-size: var(--boe-component-button-size-medium-font-size);
+}
+#demo-component-button .btn-lg, .button-component-token-scope.btn-lg { height: var(--boe-component-button-size-lg-height); padding: 0 var(--boe-component-button-size-lg-padding-x); font-size: var(--boe-component-button-size-lg-font-size); }
+
+#demo-component-button .btn-primary, .button-component-token-scope.btn-primary { background: var(--boe-component-button-primary-background-default); color: var(--boe-component-button-primary-text-default); border-color: var(--boe-component-button-primary-border-default); }
+#demo-component-button .btn-primary:hover, .button-component-token-scope.btn-primary:hover { background: var(--boe-component-button-primary-background-hover); border-color: var(--boe-component-button-primary-border-hover);  color: var(--boe-component-button-primary-text-hover); }
+#demo-component-button .btn-primary:active, .button-component-token-scope.btn-primary:active { background: var(--boe-component-button-primary-background-active); border-color: var(--boe-component-button-primary-border-active);  color: var(--boe-component-button-primary-text-active); }
+#demo-component-button .btn-primary.disabled, .button-component-token-scope.btn-primary.disabled { background: var(--boe-component-button-primary-background-disabled); border-color: var(--boe-component-button-primary-border-disabled); color: var(--boe-component-button-primary-text-disabled); cursor: not-allowed; pointer-events: none; }
+
+:is(html[data-theme="dark"], [data-boe-theme="dark"]) .button-component-token-scope {
+  --boe-semantic-color-surface-white: var(--semantic-surface-dark-card-default, var(--primitive-color-darknight-blue-9));
+  --boe-semantic-color-surface-muted: var(--semantic-surface-dark-card-hover, var(--primitive-color-darknight-blue-8));
+  --boe-semantic-color-surface-pressed: var(--semantic-surface-dark-page-muted, var(--primitive-color-darknight-blue-8));
+  --boe-semantic-color-surface-primary-muted: var(--semantic-color-dark-primary-subtle, color-mix(in srgb, var(--primitive-color-blue-5) 20%, transparent));
+  --boe-semantic-color-border-default: var(--semantic-border-dark-subtle, var(--primitive-color-darknight-blue-6));
+  --boe-semantic-color-text-default: var(--semantic-text-dark-default, var(--primitive-color-neutral-2));
+  --boe-semantic-color-text-disabled: var(--semantic-text-dark-disabled, var(--primitive-color-darknight-blue-5));
+  --boe-semantic-color-text-inverse: var(--semantic-text-dark-inverse, var(--primitive-color-darknight-blue-10));
+  --boe-semantic-color-primary-default: var(--semantic-color-dark-primary-default, var(--primitive-color-blue-5));
+  --boe-semantic-color-primary-hover: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+  --boe-semantic-color-primary-active: var(--semantic-color-dark-primary-active, var(--primitive-color-blue-6));
+  --boe-semantic-color-primary-disabled: var(--semantic-border-dark-subtle, var(--primitive-color-darknight-blue-6));
+  --boe-semantic-color-success-default: var(--semantic-color-dark-success-default, var(--primitive-color-green-5));
+  --boe-semantic-color-success-hover: var(--semantic-color-dark-success-hover, var(--primitive-color-green-4));
+  --boe-semantic-color-success-active: var(--semantic-color-dark-success-default, var(--primitive-color-green-5));
+  --boe-semantic-color-success-disabled: var(--semantic-color-dark-success-subtle, color-mix(in srgb, var(--primitive-color-green-5) 20%, transparent));
+  --boe-semantic-color-danger-default: var(--semantic-color-dark-danger-default, var(--primitive-color-red-5));
+  --boe-semantic-color-danger-hover: var(--semantic-color-dark-danger-hover, var(--primitive-color-red-4));
+  --boe-semantic-color-danger-active: var(--semantic-color-dark-danger-default, var(--primitive-color-red-5));
+  --boe-semantic-color-danger-disabled: var(--semantic-color-dark-danger-subtle, color-mix(in srgb, var(--primitive-color-red-5) 20%, transparent));
+  --boe-component-button-primary-text-disabled: var(--semantic-text-dark-disabled, var(--primitive-color-darknight-blue-5));
+  --boe-component-button-success-text-disabled: var(--semantic-text-dark-disabled, var(--primitive-color-darknight-blue-5));
+  --boe-component-button-danger-text-disabled: var(--semantic-text-dark-disabled, var(--primitive-color-darknight-blue-5));
+  --boe-component-button-focus-ring-color: var(--semantic-border-dark-focus, var(--primitive-color-blue-5));
+  --color-bg-page: var(--semantic-surface-dark-card-default, var(--primitive-color-darknight-blue-9));
+  --color-neutral-4: var(--semantic-border-dark-subtle, var(--primitive-color-darknight-blue-6));
+  --color-text-primary: var(--semantic-text-dark-default, var(--primitive-color-neutral-2));
+  --color-text-inverse: var(--semantic-text-dark-inverse, var(--primitive-color-darknight-blue-10));
+  --color-primary-default: var(--semantic-color-dark-primary-default, var(--primitive-color-blue-5));
+  --color-primary-hover: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+  --color-primary-active: var(--semantic-color-dark-primary-active, var(--primitive-color-blue-6));
+  --color-primary-bg: var(--semantic-color-dark-primary-subtle, color-mix(in srgb, var(--primitive-color-blue-5) 20%, transparent));
+}
+
+:is(html[data-theme="dark"], [data-boe-theme="dark"]) .btn-secondary:is(.button-component-token-scope, #demo-component-button .btn-secondary) {
+  --boe-component-button-secondary-background-default: var(--semantic-surface-dark-card-default, var(--primitive-color-darknight-blue-9));
+  --boe-component-button-secondary-background-hover: var(--semantic-surface-dark-card-hover, var(--primitive-color-darknight-blue-8));
+  --boe-component-button-secondary-background-active: var(--semantic-color-dark-primary-subtle, color-mix(in srgb, var(--primitive-color-blue-5) 20%, transparent));
+  --boe-component-button-secondary-background-disabled: var(--semantic-surface-dark-card-default, var(--primitive-color-darknight-blue-9));
+  --boe-component-button-secondary-text-default: var(--semantic-color-dark-primary-default, var(--primitive-color-blue-5));
+  --boe-component-button-secondary-text-hover: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+  --boe-component-button-secondary-text-active: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+  --boe-component-button-secondary-text-disabled: var(--semantic-text-dark-disabled, var(--primitive-color-darknight-blue-5));
+  --boe-component-button-secondary-border-default: var(--semantic-color-dark-primary-default, var(--primitive-color-blue-5));
+  --boe-component-button-secondary-border-hover: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+  --boe-component-button-secondary-border-active: var(--semantic-color-dark-primary-active, var(--primitive-color-blue-6));
+  --boe-component-button-secondary-border-disabled: var(--semantic-border-dark-subtle, var(--primitive-color-darknight-blue-6));
+  --boe-component-button-focus-ring-color: var(--semantic-color-dark-primary-hover, var(--primitive-color-blue-4));
+}
+
+#demo-component-button .btn-secondary, .button-component-token-scope.btn-secondary { background: var(--boe-component-button-secondary-background-default); color: var(--boe-component-button-secondary-text-default); border-color: var(--boe-component-button-secondary-border-default); }
+#demo-component-button .btn-secondary:hover, .button-component-token-scope.btn-secondary:hover { background: var(--boe-component-button-secondary-background-hover); color: var(--boe-component-button-secondary-text-hover); border-color: var(--boe-component-button-secondary-border-hover); }
+#demo-component-button .btn-secondary:active, .button-component-token-scope.btn-secondary:active { background: var(--boe-component-button-secondary-background-active); color: var(--boe-component-button-secondary-text-active); border-color: var(--boe-component-button-secondary-border-active); }
+#demo-component-button .btn-secondary.disabled, .button-component-token-scope.btn-secondary.disabled { background: var(--boe-component-button-secondary-background-disabled); color: var(--boe-component-button-secondary-text-disabled); border-color: var(--boe-component-button-secondary-border-disabled); cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-dashed, .button-component-token-scope.btn-dashed { background: var(--boe-component-button-dashed-background-default); color: var(--boe-component-button-dashed-text-default); border-color: var(--boe-component-button-dashed-border-default); border-style: dashed; }
+#demo-component-button .btn-dashed:hover, .button-component-token-scope.btn-dashed:hover { background: var(--boe-component-button-dashed-background-hover); color: var(--boe-component-button-dashed-text-hover); border-color: var(--boe-component-button-dashed-border-hover); }
+#demo-component-button .btn-dashed:active, .button-component-token-scope.btn-dashed:active { background: var(--boe-component-button-dashed-background-active); color: var(--boe-component-button-dashed-text-active); border-color: var(--boe-component-button-dashed-border-active); }
+#demo-component-button .btn-dashed.disabled, .button-component-token-scope.btn-dashed.disabled { background: var(--boe-component-button-dashed-background-disabled); color: var(--boe-component-button-dashed-text-disabled); border-color: var(--boe-component-button-dashed-border-disabled); cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-default, .button-component-token-scope.btn-default { background: var(--boe-component-button-default-background-default); color: var(--boe-component-button-default-text-default); border-color: var(--boe-component-button-default-border-default); }
+#demo-component-button .btn-default:hover, .button-component-token-scope.btn-default:hover { background: var(--boe-component-button-default-background-hover); color: var(--boe-component-button-default-text-hover); border-color: var(--boe-component-button-default-border-hover); }
+#demo-component-button .btn-default:active, .button-component-token-scope.btn-default:active { background: var(--boe-component-button-default-background-active); color: var(--boe-component-button-default-text-active); border-color: var(--boe-component-button-default-border-active); }
+#demo-component-button .btn-default.disabled, .button-component-token-scope.btn-default.disabled { background: var(--boe-component-button-default-background-disabled); color: var(--boe-component-button-default-text-disabled); border-color: var(--boe-component-button-default-border-disabled); cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-text, .button-component-token-scope.btn-text { background: var(--boe-component-button-text-background-default); color: var(--boe-component-button-text-text-default); border-color: var(--boe-component-button-text-border-default); padding-left: 4px; padding-right: 4px; }
+#demo-component-button .btn-text:hover, .button-component-token-scope.btn-text:hover { background: var(--boe-component-button-text-background-hover); color: var(--boe-component-button-text-text-hover); border-radius: var(--radius-control);  border-color: var(--boe-component-button-text-border-hover); }
+#demo-component-button .btn-text:active, .button-component-token-scope.btn-text:active { background: var(--boe-component-button-text-background-active); color: var(--boe-component-button-text-text-active); border-radius: var(--radius-control);  border-color: var(--boe-component-button-text-border-active); }
+#demo-component-button .btn-text.disabled, .button-component-token-scope.btn-text.disabled { color: var(--boe-component-button-text-text-disabled); cursor: not-allowed; pointer-events: none;  background: var(--boe-component-button-text-background-disabled); border-color: var(--boe-component-button-text-border-disabled); }
+
+#demo-component-button .btn-success, .button-component-token-scope.btn-success { background: var(--boe-component-button-success-background-default); color: var(--boe-component-button-success-text-default); border-color: var(--boe-component-button-success-border-default); }
+#demo-component-button .btn-success:hover, .button-component-token-scope.btn-success:hover { background: var(--boe-component-button-success-background-hover); border-color: var(--boe-component-button-success-border-hover);  color: var(--boe-component-button-success-text-hover); }
+#demo-component-button .btn-success:active, .button-component-token-scope.btn-success:active { background: var(--boe-component-button-success-background-active); border-color: var(--boe-component-button-success-border-active);  color: var(--boe-component-button-success-text-active); }
+#demo-component-button .btn-success.disabled, .button-component-token-scope.btn-success.disabled { background: var(--boe-component-button-success-background-disabled); border-color: var(--boe-component-button-success-border-disabled); color: var(--boe-component-button-success-text-disabled); cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-danger, .button-component-token-scope.btn-danger { background: var(--boe-component-button-danger-background-default); color: var(--boe-component-button-danger-text-default); border-color: var(--boe-component-button-danger-border-default); }
+#demo-component-button .btn-danger:hover, .button-component-token-scope.btn-danger:hover { background: var(--boe-component-button-danger-background-hover); border-color: var(--boe-component-button-danger-border-hover);  color: var(--boe-component-button-danger-text-hover); }
+#demo-component-button .btn-danger:active, .button-component-token-scope.btn-danger:active { background: var(--boe-component-button-danger-background-active); border-color: var(--boe-component-button-danger-border-active);  color: var(--boe-component-button-danger-text-active); }
+#demo-component-button .btn-danger.disabled, .button-component-token-scope.btn-danger.disabled { background: var(--boe-component-button-danger-background-disabled); border-color: var(--boe-component-button-danger-border-disabled); color: var(--boe-component-button-danger-text-disabled); cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-block, .button-component-token-scope.btn-block { width: 100%; }
+
+#demo-component-button .btn-float {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-page);
+  color: var(--color-primary-default);
+  border: none;
+  box-shadow: var(--shadow-popup);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+}
+#demo-component-button .btn-float:hover { box-shadow: var(--shadow-large); }
+#demo-component-button .demo-button-details__fab-sample .btn-float { position: static; }
+
+#demo-component-button .btn-icon-circle, .button-component-token-scope.btn-icon-circle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-neutral-4);
+  font-size: 15px;
+}
+#demo-component-button .btn-icon-circle.btn-sm, .button-component-token-scope.btn-icon-circle.btn-sm { width: 24px; height: 24px; font-size: var(--font-size-t09); }
+#demo-component-button .btn-icon-circle.btn-md, .button-component-token-scope.btn-icon-circle.btn-md { width: 32px; height: 32px; font-size: 15px; }
+#demo-component-button .btn-icon-circle.btn-lg, .button-component-token-scope.btn-icon-circle.btn-lg { width: 40px; height: 40px; font-size: var(--font-size-t07); }
+#demo-component-button .btn-icon-circle:hover, .button-component-token-scope.btn-icon-circle:hover { border-color: var(--color-primary-default); color: var(--color-primary-default); background: var(--color-primary-bg); }
+#demo-component-button .btn-icon-circle.btn-icon-primary, .button-component-token-scope.btn-icon-circle.btn-icon-primary { background: var(--color-primary-default); color: var(--color-text-inverse); border-color: var(--color-primary-default); }
+#demo-component-button .btn-icon-circle.btn-icon-primary:hover, .button-component-token-scope.btn-icon-circle.btn-icon-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-text-inverse); }
+#demo-component-button .btn-icon-circle.btn-icon-primary:active, .button-component-token-scope.btn-icon-circle.btn-icon-primary:active { background: var(--color-primary-active); border-color: var(--color-primary-active); color: var(--color-text-inverse); }
+
+#demo-component-button .spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: var(--color-text-inverse);
+  border-radius: var(--radius-full);
+  animation: button-module-spin 0.7s linear infinite;
+  display: inline-block;
+}
+#demo-component-button .spinner-blue { border: 2px solid color-mix(in srgb, var(--color-primary-default) 20%, transparent); border-top-color: var(--color-primary-default); }
+@keyframes button-module-spin { to { transform: rotate(360deg); } }
+#demo-component-button .loading { cursor: not-allowed; pointer-events: none; }
+
+#demo-component-button .btn-split {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--color-primary-default);
+}
+#demo-component-button .btn-split-main {
+  background: var(--color-primary-default);
+  color: var(--color-text-inverse);
+  height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-base);
+  transition: background 0.15s;
+}
+#demo-component-button .btn-split-main:hover { background: var(--color-primary-hover); }
+#demo-component-button .btn-split-main:active { background: var(--color-primary-active); }
+#demo-component-button .btn-split-divider { width: 1px; height: 32px; background: rgba(255,255,255,.4); flex-shrink: 0; }
+#demo-component-button .btn-split-arrow {
+  background: var(--color-primary-default);
+  color: var(--color-text-inverse);
+  width: 28px;
+  height: 32px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+#demo-component-button .btn-split-arrow:hover { background: var(--color-primary-hover); }
+#demo-component-button .btn-split-arrow:active { background: var(--color-primary-active); }
+#demo-component-button .btn-split-arrow svg { stroke: var(--color-text-inverse); }
+#demo-component-button .button-component-token-scope svg[stroke="#fff"] { stroke: var(--color-text-inverse); }
+#demo-component-button .button-component-token-scope.btn-float svg[stroke="#0081FF"] { stroke: var(--color-primary-default); }
+
+#demo-component-button .contract-split-wrap { position: relative; display: inline-flex; }
+#demo-component-button .contract-split-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  min-width: 120px;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--color-neutral-4);
+  border-radius: var(--radius-nested);
+  background: var(--color-bg-page);
+  box-shadow: 0 8px 20px rgba(48,49,51,.12);
+}
+#demo-component-button .contract-split-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  font: var(--font-weight-regular) var(--font-size-t09)/1.4 var(--font-family-base);
+}
+#demo-component-button .contract-split-menu button:hover { background: var(--color-primary-bg); color: var(--color-primary-default); }
+
+/* Content parts shared by the native and React Button entries. */
+.button-component-token-scope .boe-button-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.button-component-token-scope .boe-button-spinner {
+  box-sizing: border-box;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-full);
+  animation: button-module-spin 0.7s linear infinite;
+}
+
+.button-component-token-scope.btn.loading {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-component-token-scope .boe-button-spinner { animation: none; }
+}

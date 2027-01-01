@@ -1,0 +1,30 @@
+{
+  "gates": [
+    "cargo_test"
+  ],
+  "id": "merge-publish-to-main",
+  "is_archived": false,
+  "is_held": false,
+  "last_event_seq": 7,
+  "objective": "合并 feat/npm-publish-setup 框架发版主线(0.2.0~0.2.5/changesets/ctl/CSS@layer)到 main,保持 apps 已解耦状态",
+  "phase": "completed",
+  "read_scope": [
+    ".gitmodules",
+    "apps",
+    "package.json",
+    "packages",
+    "plugins",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "presets"
+  ],
+  "risk_triggers": [],
+  "schema": "control.task-view.v1",
+  "write_allow": [
+    ".gitmodules",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml"
+  ],
+  "write_deny": []
+}

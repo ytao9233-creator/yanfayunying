@@ -1,0 +1,21 @@
+{
+  "gates": [
+    "cargo_test"
+  ],
+  "id": "fix-omp-hook",
+  "is_archived": false,
+  "is_held": false,
+  "last_event_seq": 8,
+  "objective": "Fix the malfunctioning OMP ctl-context hook (.omp/hooks/pre/ctl-context.ts): its execFileSync to ctl fails and fails closed, blocking all mutating tools even though ctl reports allowed. Diagnose and repair so the gate is reliable.",
+  "phase": "completed",
+  "read_scope": [
+    ".ctl",
+    ".omp"
+  ],
+  "risk_triggers": [],
+  "schema": "control.task-view.v1",
+  "write_allow": [
+    ".omp"
+  ],
+  "write_deny": []
+}

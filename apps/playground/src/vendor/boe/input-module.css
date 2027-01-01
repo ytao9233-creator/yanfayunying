@@ -1,0 +1,892 @@
+/**
+ * BOE UIKIT v3.1 — Color Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Nodes: 0:3486 (基础色板) · 0:3812 (色彩使用规范)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   import './tokens/color-tokens.css';
+ *   element { color: var(--color-blue-6); }
+ *
+ * 规则：
+ *   - 原始色板 token（primitive）以 --color-{系列}-{序号} 命名
+ *   - 语义 token（semantic）以 --color-{用途} 命名，引用原始 token
+ *   - 每个系列第 6 号为基准色（base color）
+ */
+
+/* ============================================================
+   PRIMITIVE TOKENS — 基础色板原始 Token
+   ============================================================ */
+
+.input-module-details {
+
+  /* --------------------------------------------------
+     蓝 / Blue (B)  ·  Hue: 210
+     功能色：链接 Link · 主交互色
+  -------------------------------------------------- */
+  --color-blue-1:  #E6F2FF;
+  --color-blue-2:  #B8DBFF;
+  --color-blue-3:  #8AC5FF;
+  --color-blue-4:  #5CAEFF;
+  --color-blue-5:  #2E98FF;
+  --color-blue-6:  #0081FF;   /* 基准色 base */
+  --color-blue-7:  #0070DE;
+  --color-blue-8:  #005EBA;   /* 企业深蓝 Header 渐变 */
+  --color-blue-9:  #004B94;
+  --color-blue-10: #00366B;
+
+  /* --------------------------------------------------
+     绿松石 / Turquoise (T)  ·  Hue: 184
+  -------------------------------------------------- */
+  --color-turquoise-1:  #E1F8FA;
+  --color-turquoise-2:  #AFE9ED;
+  --color-turquoise-3:  #82DAE0;
+  --color-turquoise-4:  #59CCD4;
+  --color-turquoise-5:  #34BDC7;
+  --color-turquoise-6:  #13AFBA;  /* 基准色 base */
+  --color-turquoise-7:  #078B94;
+  --color-turquoise-8:  #00676E;
+  --color-turquoise-9:  #004247;
+  --color-turquoise-10: #001F21;
+
+  /* --------------------------------------------------
+     绿 / Green (G)  ·  Hue: 148
+     功能色：成功 Success
+  -------------------------------------------------- */
+  --color-green-1:  #E6FFF2;
+  --color-green-2:  #9DF5C6;
+  --color-green-3:  #6FE8A7;
+  --color-green-4:  #46DB8C;
+  --color-green-5:  #21CF72;
+  --color-green-6:  #00C25B;   /* 基准色 base */
+  --color-green-7:  #009C49;
+  --color-green-8:  #007537;
+  --color-green-9:  #004F25;
+  --color-green-10: #002913;
+
+  /* --------------------------------------------------
+     青柠绿 / Lime (L)  ·  Hue: 78
+  -------------------------------------------------- */
+  --color-lime-1:  #F8FFE6;
+  --color-lime-2:  #EBFFBD;
+  --color-lime-3:  #D8F78F;
+  --color-lime-4:  #C2EB63;
+  --color-lime-5:  #ADDE3A;
+  --color-lime-6:  #99D115;   /* 基准色 base */
+  --color-lime-7:  #7AAB09;
+  --color-lime-8:  #5D8500;
+  --color-lime-9:  #425E00;
+  --color-lime-10: #273800;
+
+  /* --------------------------------------------------
+     黄 / Yellow (Y)  ·  Hue: 54
+  -------------------------------------------------- */
+  --color-yellow-1:  #FFFDE6;
+  --color-yellow-2:  #FFF7AD;
+  --color-yellow-3:  #FFF385;
+  --color-yellow-4:  #FFEF5C;
+  --color-yellow-5:  #FFEB33;
+  --color-yellow-6:  #FAE20A;  /* 基准色 base */
+  --color-yellow-7:  #D4BF00;
+  --color-yellow-8:  #AD9C00;
+  --color-yellow-9:  #877A00;
+  --color-yellow-10: #615700;
+
+  /* --------------------------------------------------
+     橙 / Orange (O)  ·  Hue: 40
+     功能色：警告 Warning
+  -------------------------------------------------- */
+  --color-orange-1:  #FFF7E6;
+  --color-orange-2:  #FFE0A3;
+  --color-orange-3:  #FFD37A;
+  --color-orange-4:  #FFC552;
+  --color-orange-5:  #FFB829;
+  --color-orange-6:  #FFAA00;  /* 基准色 base */
+  --color-orange-7:  #D99100;
+  --color-orange-8:  #B37700;
+  --color-orange-9:  #8C5D00;
+  --color-orange-10: #664400;
+
+  /* --------------------------------------------------
+     红 / Red (R)  ·  Hue: 6
+     功能色：错误 Error
+  -------------------------------------------------- */
+  --color-red-1:  #FFF1F0;
+  --color-red-2:  #FFDAD6;
+  --color-red-3:  #FFB5AD;
+  --color-red-4:  #FF9185;
+  --color-red-5:  #F26757;
+  --color-red-6:  #E6412E;   /* 基准色 base */
+  --color-red-7:  #BF2D1D;
+  --color-red-8:  #991D0F;
+  --color-red-9:  #731106;
+  --color-red-10: #4D0A03;
+
+  /* --------------------------------------------------
+     洋红 / Magenta (M)  ·  Hue: 328
+  -------------------------------------------------- */
+  --color-magenta-1:  #FFF0F8;
+  --color-magenta-2:  #FFD6EC;
+  --color-magenta-3:  #FFADD9;
+  --color-magenta-4:  #FF85C6;
+  --color-magenta-5:  #F759AD;
+  --color-magenta-6:  #EB2F93;  /* 基准色 base */
+  --color-magenta-7:  #C41D76;
+  --color-magenta-8:  #9E105C;
+  --color-magenta-9:  #780643;
+  --color-magenta-10: #52032D;
+
+  /* --------------------------------------------------
+     紫红 / Purple (P)  ·  Hue: 282
+  -------------------------------------------------- */
+  --color-purple-1:  #F7E6FF;
+  --color-purple-2:  #E8B3FF;
+  --color-purple-3:  #D586F7;
+  --color-purple-4:  #BF59EB;
+  --color-purple-5:  #AA31DE;
+  --color-purple-6:  #960DD1;  /* 基准色 base */
+  --color-purple-7:  #7802AB;
+  --color-purple-8:  #5D0085;
+  --color-purple-9:  #42005E;
+  --color-purple-10: #270038;
+
+  /* --------------------------------------------------
+     紫 / Violet (V)  ·  Hue: 258
+  -------------------------------------------------- */
+  --color-violet-1:  #F1EBFF;
+  --color-violet-2:  #D4C2FF;
+  --color-violet-3:  #B899FF;
+  --color-violet-4:  #9B70FF;
+  --color-violet-5:  #7A45F7;
+  --color-violet-6:  #5A1CEB;  /* 基准色 base */
+  --color-violet-7:  #450EC4;
+  --color-violet-8:  #32039E;
+  --color-violet-9:  #240078;
+  --color-violet-10: #190052;
+
+  /* --------------------------------------------------
+     创新蓝 / Creative Blue (CB)  ·  Hue: ~240
+  -------------------------------------------------- */
+  --color-creative-blue-1:  #F0F2FF;
+  --color-creative-blue-2:  #C7D0FF;
+  --color-creative-blue-3:  #9EAEFF;
+  --color-creative-blue-4:  #758CFF;
+  --color-creative-blue-5:  #4D6BFF;
+  --color-creative-blue-6:  #2245F5;  /* 基准色 base */
+  --color-creative-blue-7:  #1332CF;
+  --color-creative-blue-8:  #0722A8;
+  --color-creative-blue-9:  #001682;
+  --color-creative-blue-10: #000F5C;
+
+  /* --------------------------------------------------
+     暗夜蓝 / Darknight Blue (DB)
+  -------------------------------------------------- */
+  --color-darknight-blue-1:  #A5B0C7;
+  --color-darknight-blue-2:  #919DB5;
+  --color-darknight-blue-3:  #7E8AA3;
+  --color-darknight-blue-4:  #6B7891;
+  --color-darknight-blue-5:  #5B6780;
+  --color-darknight-blue-6:  #4B576E;  /* 基准色 base */
+  --color-darknight-blue-7:  #3C475C;
+  --color-darknight-blue-8:  #2E374A;
+  --color-darknight-blue-9:  #212938;
+  --color-darknight-blue-10: #141924;
+
+  /* --------------------------------------------------
+     中性色 / Neutral (N)
+  -------------------------------------------------- */
+  --color-neutral-white: #FFFFFF;  /* NW — 白色 */
+  --color-neutral-1:     #F5F7FA;  /* N1 — 背景色、线色 */
+  --color-neutral-2:     #F0F2F5;  /* N2 — 背景色、线色 */
+  --color-neutral-3:     #E1E4EB;  /* N3 — 边框、线色 */
+  --color-neutral-4:     #D7DAE0;  /* N4 — 边框、线色 */
+  --color-neutral-5:     #C0C4CC;  /* N5 — 失效、提示文字 */
+  --color-neutral-6:     #909399;  /* N6 — 辅助、说明文字 */
+  --color-neutral-7:     #606266;  /* N7 — 主文字2 */
+  --color-neutral-8:     #303133;  /* N8 — 主文字1 */
+  --color-neutral-black: #000000;  /* NB — 黑色 */
+
+
+  /* ============================================================
+     SEMANTIC TOKENS — 语义 Token
+     ============================================================ */
+
+  /* --------------------------------------------------
+     品牌色 / Brand
+  -------------------------------------------------- */
+  --color-brand-primary:    var(--color-blue-6);   /* #0081FF 品牌主色 */
+  --color-brand-dark:       var(--color-blue-8);   /* #005EBA 企业深蓝·Header 渐变 */
+
+  /* --------------------------------------------------
+     主色交互状态 / Primary Interactive States
+  -------------------------------------------------- */
+  --color-primary-default:  var(--color-blue-6);   /* #0081FF */
+  --color-primary-hover:    var(--color-blue-5);   /* #2E98FF */
+  --color-primary-active:   var(--color-blue-7);   /* #0070DE */
+  --color-primary-disabled: var(--color-neutral-5); /* #C0C4CC */
+  --color-primary-bg:       var(--color-blue-1);   /* #E6F2FF 浅色背景 */
+
+  /* --------------------------------------------------
+     功能色 — 成功 / Success
+  -------------------------------------------------- */
+  --color-success-default:  var(--color-green-6);  /* #00C25B 成功文本色 */
+  --color-success-hover:    var(--color-green-5);  /* #21CF72 */
+  --color-success-active:   var(--color-green-7);  /* #009C49 */
+  --color-success-border:   var(--color-green-4);  /* #46DB8C 成功边框色 */
+  --color-success-bg:       var(--color-green-1);  /* #E6FFF2 成功背景色 */
+
+  /* --------------------------------------------------
+     功能色 — 警告 / Warning
+  -------------------------------------------------- */
+  --color-warning-default:  var(--color-orange-6); /* #FFAA00 警告文本色 */
+  --color-warning-hover:    var(--color-orange-5); /* #FFB829 */
+  --color-warning-active:   var(--color-orange-7); /* #D99100 */
+  --color-warning-border:   var(--color-orange-4); /* #FFC552 警告边框色 */
+  --color-warning-bg:       var(--color-orange-1); /* #FFF7E6 警告背景色 */
+
+  /* --------------------------------------------------
+     功能色 — 错误 / Error
+  -------------------------------------------------- */
+  --color-error-default:    var(--color-red-6);    /* #E6412E 错误文本色 */
+  --color-error-hover:      var(--color-red-5);    /* #F26757 */
+  --color-error-active:     var(--color-red-7);    /* #BF2D1D */
+  --color-error-border:     var(--color-red-4);    /* #FF9185 错误边框色 */
+  --color-error-bg:         var(--color-red-1);    /* #FFF1F0 错误背景色 */
+
+  /* --------------------------------------------------
+     文字色 / Text Colors
+  -------------------------------------------------- */
+  --color-text-primary:     var(--color-neutral-8);  /* #303133 主文字1 */
+  --color-text-secondary:   var(--color-neutral-7);  /* #606266 主文字2 */
+  --color-text-tertiary:    var(--color-neutral-6);  /* #909399 辅助/说明文字 */
+  --color-text-placeholder: var(--color-neutral-5);  /* #C0C4CC 失效/提示文字 */
+  --color-text-disabled:    var(--color-neutral-5);  /* #C0C4CC 禁用文字 */
+  --color-text-inverse:     var(--color-neutral-white); /* #FFFFFF 反色文字 */
+  --color-text-link:        var(--color-blue-6);     /* #0081FF 链接文字 */
+  --color-text-link-hover:  var(--color-blue-5);     /* #2E98FF 链接悬停 */
+
+  /* --------------------------------------------------
+     背景色 / Background Colors
+  -------------------------------------------------- */
+  --color-bg-page:          var(--color-neutral-white); /* #FFFFFF 页面背景 */
+  --color-bg-container:     var(--color-neutral-1);  /* #F5F7FA 容器背景 */
+  --color-bg-app:           var(--color-neutral-1);  /* #F5F7FA 应用底色·浅色主题（系统页面画布） */
+  --color-bg-app-dark:      #121721;                 /* 应用底色·深色主题（系统页面画布） */
+  --color-bg-overlay:       var(--color-neutral-2);  /* #F0F2F5 蒙层/次级背景 */
+  --color-bg-selected-neutral: #EBEDF0;              /* 中性选中背景·新版地址选择器 */
+
+  /* --------------------------------------------------
+     边框与线条 / Border & Divider
+  -------------------------------------------------- */
+  --color-border-base:      var(--color-neutral-3);  /* #E1E4EB 基础边框 */
+  --color-border-light:     var(--color-neutral-4);  /* #D7DAE0 浅色边框 */
+  --color-border-strong:    var(--color-neutral-5);  /* #C0C4CC 强调边框 */
+
+  /* --------------------------------------------------
+     辅助设计色 / Design Accent
+  -------------------------------------------------- */
+  --color-accent-star:      var(--color-orange-6);   /* #FFAA00 评分打星等辅助 */
+}
+
+/**
+ * BOE UIKIT v3.1 — Typography Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:4113 (文字)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/typography-tokens.css';
+ *   .title { font-size: var(--font-size-t03); line-height: var(--line-height-t03); }
+ *
+ * 规则：
+ *   - 原始 token（primitive）：T01–T09 字号阶 + 字重 + 字体族
+ *   - 语义 token（semantic）：组件梳理完成后补充
+ *   - 字重仅保留 Regular(400) 与 Medium(500) 两档
+ */
+
+.input-module-details {
+
+  /* ============================================================
+     PRIMITIVE — Font Family / 字体族
+     ============================================================
+     字体回退序列说明：
+       - 简体中文优先 PingFang SC（Mac）→ Microsoft YaHei（Win）
+       - 西文使用 Helvetica Neue / Arial
+       - 兜底为系统 sans-serif
+  -------------------------------------------------------------- */
+  --font-family-base:
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    "ST Heiti",
+    SimSun,
+    Arial,
+    sans-serif;
+
+  /* 等宽字体（代码、表格数字等场景） */
+  --font-family-code:
+    "SF Mono",
+    Menlo,
+    Monaco,
+    Consolas,
+    "Courier New",
+    monospace;
+
+
+  /* ============================================================
+     PRIMITIVE — Font Weight / 字重
+     ============================================================
+     BOE UIKIT v3.1 仅启用两档字重：
+       - Regular  400  正文 / 辅助 / 默认
+       - Medium   500  标题 / 强调 / 高亮
+  -------------------------------------------------------------- */
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+
+
+  /* ============================================================
+     PRIMITIVE — Type Scale / 字号阶（T01 – T09）
+     ============================================================
+     共 9 级；每一级包含 font-size 与 line-height。
+     行高倍数已收敛于 1.5 / 1.6 / 1.7 三档。
+
+     | Token | size | line-height | 倍数 |
+     |-------|------|-------------|------|
+     | T01   | 56   | 84          | 1.5  |
+     | T02   | 48   | 72          | 1.5  |
+     | T03   | 34   | 54          | 1.6  |
+     | T04   | 28   | 44          | 1.6  |
+     | T05   | 24   | 38          | 1.6  |
+     | T06   | 20   | 32          | 1.6  |
+     | T07   | 18   | 28          | 1.6  |
+     | T08   | 16   | 26          | 1.7  |
+     | T09   | 12   | 20          | 1.7  |
+  -------------------------------------------------------------- */
+  --font-size-t01:   56px;  --line-height-t01:  84px;
+  --font-size-t02:   48px;  --line-height-t02:  72px;
+  --font-size-t03:   34px;  --line-height-t03:  54px;
+  --font-size-t04:   28px;  --line-height-t04:  44px;
+  --font-size-t05:   24px;  --line-height-t05:  38px;
+  --font-size-t06:   20px;  --line-height-t06:  32px;
+  --font-size-t07:   18px;  --line-height-t07:  28px;
+  --font-size-t08:   16px;  --line-height-t08:  26px;
+  --font-size-t09:   12px;  --line-height-t09:  20px;
+
+
+  /* ============================================================
+     SEMANTIC TOKENS — 语义 Token
+     ============================================================
+     说明：
+       语义级 token（标题/正文/辅助/链接 等的字号映射）
+       将在各组件规范梳理完成后统一补全，保持与组件实际用法一致。
+
+     占位示例（待替换为实际值）：
+       --font-size-display:    var(--font-size-t01);
+       --font-size-heading-1:  var(--font-size-t03);
+       --font-size-heading-2:  var(--font-size-t04);
+       --font-size-body:       var(--font-size-t08);
+       --font-size-caption:    var(--font-size-t09);
+  -------------------------------------------------------------- */
+  /* TODO: 组件梳理完成后补充语义 Token */
+}
+
+/**
+ * BOE UIKIT v3.1 — Border Radius Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:5271 (导角/Corner)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/radius-tokens.css';
+ *   .button { border-radius: var(--radius-control); }
+ *
+ * 规则：
+ *   - 导角共 4 阶（2 / 4 / 6 / 8 px），对应不同尺寸组件
+ *   - 禁止使用规范外的导角值（如 3px、5px、10px 等）
+ *   - 圆形头像、胶囊等场景使用 --radius-full
+ */
+
+.input-module-details {
+
+  /* ============================================================
+     PRIMITIVE — 导角 4 阶（与 Figma 编号一一对应）
+     ============================================================ */
+  --radius-1: 2px;   /* 导角1 — 小型组件，如标签、链接等 */
+  --radius-2: 4px;   /* 导角2 — 常规组件，如输入框、按钮等 */
+  --radius-3: 6px;   /* 导角3 — 中型组件及嵌套元素 */
+  --radius-4: 8px;   /* 导角4 — 大型组件及元素，如卡片、弹窗等 */
+
+
+  /* ============================================================
+     SEMANTIC — 按组件类型映射（推荐使用）
+     ============================================================ */
+  --radius-tag:     var(--radius-1);   /* 2px · 标签 Tag、链接 Link、徽标 Badge */
+  --radius-control: var(--radius-2);   /* 4px · 输入框 Input、按钮 Button、Select、Checkbox */
+  --radius-nested:  var(--radius-3);   /* 6px · 嵌套元素（4px 外侧 / 8px 内侧的中间层） */
+  --radius-card:    var(--radius-4);   /* 8px · 卡片 Card、弹窗 Modal、抽屉 Drawer */
+
+
+  /* ============================================================
+     UTILITY — 通用辅助导角（规范扩展）
+     ============================================================ */
+  --radius-none: 0;          /* 无导角 — 顶满屏 / 表头 / 表格单元 */
+  --radius-full: 9999px;     /* 完全圆角 — 头像 Avatar、胶囊 Pill、开关 Switch */
+}
+
+/**
+ * BOE UIKIT v3.1 — Shadow Design Tokens
+ * Source: Figma BOE_UIKIT_v3.1（版本发布）打组件
+ * Node: 0:4614 (投影/Shadow)
+ * Generated: 2026-04-27
+ *
+ * 使用方式：
+ *   @import './tokens/shadow-tokens.css';
+ *   .card { box-shadow: var(--shadow-base); }
+ *   .modal { box-shadow: var(--shadow-elevation-3); }
+ *
+ * 规则：
+ *   - 投影按 Z 轴层级分为 0–3 共 4 级
+ *   - 投影大小分 3 档：基础 / 中 / 大，每档由 3 层 box-shadow 叠加
+ *   - 同档投影内的 3 层不可单独使用，必须整体引用
+ */
+
+.input-module-details {
+
+  /* ============================================================
+     PRIMITIVE — 投影大小（3 档）
+     ============================================================
+     每档由 3 层叠加：
+       Layer 1 — 顶部反向高光（消除生硬感）
+       Layer 2 — 主投影（决定立体感）
+       Layer 3 — 环境光晕（外扩柔化）
+
+     Figma 原始记法（透明度为整数百分比）：
+       基础: rgba(0,0,0,1) / rgba(0,0,0,4) / rgba(0,0,0,4)
+       中:   rgba(0,0,0,2) / rgba(0,0,0,6) / rgba(0,0,0,5)
+       大:   rgba(0,0,0,2) / rgba(0,0,0,3) / rgba(0,0,0,8)
+  -------------------------------------------------------------- */
+
+  /* 基础投影 / Base Shadow — 用于背景之上最底层卡片 */
+  --shadow-base:
+    0px -2px 4px  0px  rgba(0, 0, 0, 0.01),
+    0px  4px 4px  0px  rgba(0, 0, 0, 0.04),
+    0px  1px 10px 2px  rgba(0, 0, 0, 0.04);
+
+  /* 中投影 / Medium Shadow — 用于浮于卡片之上的二级浮层（下拉、悬浮卡） */
+  --shadow-medium:
+    0px -2px 8px  0px  rgba(0, 0, 0, 0.02),
+    0px  8px 14px 2px  rgba(0, 0, 0, 0.06),
+    0px  5px 5px  -3px rgba(0, 0, 0, 0.05);
+
+  /* 大投影 / Large Shadow — 用于最高层级浮层（弹窗、对话框、抽屉） */
+  --shadow-large:
+    0px -2px 10px 0px  rgba(0, 0, 0, 0.02),
+    0px 16px 24px 2px  rgba(0, 0, 0, 0.03),
+    0px  8px 32px -5px rgba(0, 0, 0, 0.08);
+
+
+  /* ============================================================
+     SEMANTIC — 高度层级（Elevation 0–3）
+     ============================================================
+     Z 轴层级与投影大小的映射关系：
+       0 → 无投影      （紧贴地面，如输入框）
+       1 → 基础投影    （低层级，如背景卡片）
+       2 → 中投影      （中层级，如下拉、悬浮卡）
+       3 → 大投影      （高层级，如弹窗、对话框）
+  -------------------------------------------------------------- */
+  --shadow-elevation-0: none;
+  --shadow-elevation-1: var(--shadow-base);
+  --shadow-elevation-2: var(--shadow-medium);
+  --shadow-elevation-3: var(--shadow-large);
+
+
+  /* ============================================================
+     SEMANTIC — 组件维度别名
+     ============================================================
+     按使用场景命名的便捷别名，便于 AI Agent 直接按组件类型引用。
+  -------------------------------------------------------------- */
+  --shadow-card:    var(--shadow-elevation-1);  /* 卡片 Card */
+  --shadow-popup:   var(--shadow-elevation-2);  /* 下拉、悬浮、Tooltip 等 */
+  --shadow-modal:   var(--shadow-elevation-3);  /* 弹窗、对话框、抽屉 */
+}
+
+/**
+ * BOE UIKIT v3.1 — 公共页面样式（单一数据源）
+ * ─────────────────────────────────────────────
+ * 所有预览页共用：Reset / 侧边栏 / 页面骨架 / Header /
+ * Section / 卡片 / 分割线 / 代码块。
+ *
+ * 用法：<link rel="stylesheet" href="base.css">
+ *       （页面内不要再复制这些样式；页面特有样式写在自己的 <style> 里）
+ *
+ * 颜色一律引用 tokens/color-tokens.css 中的 Token，禁止硬编码 Hex。
+ */
+
+
+
+
+/* ── Reset & Base ── */
+.input-module-details *, .input-module-details *::before, .input-module-details *::after { box-sizing: border-box; }
+:where(.input-module-details) *, :where(.input-module-details) *::before, :where(.input-module-details) *::after { margin: 0; }
+:where(.input-module-details) *, :where(.input-module-details) *::before, :where(.input-module-details) *::after { padding: 0; }
+.input-module-details html { font-size: 14px; }
+.input-module-details body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: var(--color-bg-container);        /* #F5F7FA */
+  color: var(--color-text-primary);             /* #303133 */
+  line-height: 1.5;
+  display: flex;
+}
+
+/* ── Sidebar（结构由 sidebar.js 渲染）── */
+.input-module-details .sidebar {
+  width: 220px; min-height: 100vh; height: 100vh;
+  position: fixed; left: 0; top: 0;
+  background: var(--color-bg-page);             /* #FFFFFF */
+  border-right: 1px solid var(--color-border-base);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex; flex-direction: column;
+}
+.input-module-details .sidebar-logo { padding: 18px 20px 14px; border-bottom: 1px solid var(--color-neutral-1); flex-shrink: 0; }
+.input-module-details .sidebar-logo .logo-title { font-size: 13px; font-weight: 700; color: var(--color-brand-dark); letter-spacing: .3px; }
+.input-module-details .sidebar-logo .logo-sub { font-size: 11px; color: var(--color-text-placeholder); margin-top: 3px; }
+.input-module-details .sidebar-nav { padding: 8px 0 24px; flex: 1; }
+.input-module-details .nav-group { margin-bottom: 2px; }
+.input-module-details .nav-group-header {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px 4px;
+  font-size: 12px; font-weight: 600; color: var(--color-text-primary);
+  cursor: default;
+}
+.input-module-details .nav-group-header .nav-num { font-size: 11px; color: var(--color-text-tertiary); font-weight: 400; }
+.input-module-details .nav-sub { padding: 0 0 4px; }
+.input-module-details .nav-item {
+  display: block;
+  padding: 5px 12px 5px 36px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-2, 4px);
+  margin: 1px 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.input-module-details .nav-item:hover { background: var(--color-bg-container); color: var(--color-text-primary); }
+.input-module-details .nav-item.active { background: var(--color-primary-bg); color: var(--color-primary-default); font-weight: 500; }
+.input-module-details .nav-item.placeholder { color: var(--color-neutral-4); cursor: default; pointer-events: none; }
+.input-module-details .nav-item.placeholder:hover { background: none; color: var(--color-neutral-4); }
+
+/* ── 页面骨架 ── */
+.input-module-details .main-wrap { margin-left: 220px; flex: 1; min-width: 0; }
+.input-module-details .page { max-width: 1200px; margin: 0 auto; padding: 0 40px 80px; }
+
+/* ── 页面 Header（蓝色渐变）── */
+.input-module-details .header {
+  background: linear-gradient(172deg, var(--color-brand-dark) 0%, var(--color-blue-9) 100%);
+  color: var(--color-text-inverse);
+  padding: 32px 40px;
+  margin-bottom: 40px;
+}
+.input-module-details .header h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.5px; }
+.input-module-details .header p  { font-size: 12px; opacity: .7; margin-top: 6px; }
+
+/* ── Section ── */
+.input-module-details .section-title {
+  font-size: 18px; font-weight: 500;
+  color: var(--color-text-primary);
+  padding-left: 12px;
+  border-left: 4px solid var(--color-primary-default);
+  margin-bottom: 20px;
+}
+.input-module-details .section-subtitle { font-size: 13px; color: var(--color-text-tertiary); margin-bottom: 16px; padding-left: 16px; }
+
+/* ── 通用卡片 ── */
+.input-module-details .card-base {
+  background: var(--color-bg-page);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-4, 8px);
+  padding: 24px 28px;
+}
+
+/* ── 分割线 ── */
+.input-module-details .divider { border: none; border-top: 1px solid var(--color-border-base); margin: 40px 0; }
+
+/* ── 代码块 ── */
+.input-module-details .code-block {
+  background: #1e2332;   /* 代码块深色主题，独立于组件色板 */
+  color: #abb2bf;
+  border-radius: var(--radius-4, 8px);
+  padding: 20px 24px;
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+/* 语法高亮 —— 兼容两种写法：.code-block .c-xxx 与页面内直接使用 .c-xxx */
+.input-module-details .code-block .c-comment, .input-module-details .c-comment { color: #5c6370; }
+.input-module-details .code-block .c-tag, .input-module-details .c-tag     { color: #e06c75; }
+.input-module-details .code-block .c-attr, .input-module-details .c-attr    { color: #d19a66; }
+.input-module-details .code-block .c-val, .input-module-details .c-val     { color: #98c379; }
+.input-module-details .code-block .c-var, .input-module-details .c-var     { color: #61afef; }
+.input-module-details .code-block .c-kw, .input-module-details .c-kw      { color: #c678dd; }
+/* 注意：.c-prop 在 CSS 示例中表示选择器/属性名（红），在 HTML 示例中表示属性名（蓝），
+   各页语境不同，因此保留在页面内自行定义，base.css 不统一约束 */
+
+/* BOE_COMPONENT_STYLE_START: shared-control-icons */
+/* ── 数据录入控件：统一右侧操作区与图标画布 ── */
+.input-module-details .boe-control-suffix {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  line-height: 0;
+}
+.input-module-details .boe-control-suffix--passive { pointer-events: none; }
+.input-module-details .boe-control-icon { width: 16px; height: 16px; display: block; flex: 0 0 auto; transform-origin: 50% 50%; }
+.input-module-details .boe-control-icon--sm { width: 12px; height: 12px; }
+.input-module-details .boe-control-chevron-down { transition: transform 150ms ease; }
+.input-module-details .boe-control-clear { display: none; color: var(--color-text-placeholder); cursor: pointer; }
+.input-module-details .boe-control-clear:hover { color: var(--color-primary-default); }
+.input-module-details .boe-control-inline-clear {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  line-height: 0;
+  cursor: pointer;
+}
+.input-module-details .boe-control-inline-clear:hover { color: var(--color-primary-default); }
+.input-module-details .boe-control-location { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .input-module-details .boe-control-chevron-down { transition: none; } }
+/* BOE_COMPONENT_STYLE_END: shared-control-icons */
+
+
+    /* 公共样式（reset/sidebar/header/section/card-base/divider/code-block）由 base.css 提供 */
+    /* 页面特有覆盖 */
+    .input-module-details .page { padding: 40px 40px 80px; }
+    .input-module-details .header { margin-bottom: 0; }
+    .input-module-details .section-subtitle { padding-left: 0; }
+    .input-module-details .page-divider { border: none; border-top: 1px solid var(--color-border-base); margin: 40px 0; }
+    .input-module-details .card-base { padding: 20px 24px; }
+    .input-module-details .demo-block { background: #fff; border: 1px solid #e1e4eb; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+    /* 含浮层（联想下拉等绝对定位元素）的演示块：不裁切，并在画布底部预留浮层高度，
+       否则浮层会被 .demo-block 的 overflow:hidden 截断，或压住下方内容 */
+    .input-module-details .demo-block.has-overlay { overflow: visible; }
+    .input-module-details .demo-block.has-overlay .demo-canvas { padding-bottom: 124px; }
+    .input-module-details .demo-label { padding: 12px 20px 0; font-size: 11px; font-weight: 600; color: #909399; letter-spacing: .4px; text-transform: uppercase; }
+    .input-module-details .demo-canvas { padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .input-module-details .demo-col { display: flex; flex-direction: column; gap: 12px; }
+    .input-module-details .demo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .input-module-details .demo-hint { font-size: 11px; color: #909399; margin-top: 4px; }
+
+    /* BOE_COMPONENT_STYLE_START: 5-1-input */
+    /* ════════════════════════════
+       输入框核心样式
+    ════════════════════════════ */
+
+    .input-module-details .input-component-token-scope {
+      font-family: var(--font-family-base);
+      font-weight: var(--font-weight-regular);
+    }
+
+
+
+    /* ── 规格表 ── */
+    .input-module-details .spec-table { background: #fff; border: 1px solid #e1e4eb; border-radius: 8px; overflow: hidden; }
+    .input-module-details .spec-head, .input-module-details .spec-row { display: grid; align-items: center; gap: 16px; padding: 12px 20px; }
+    .input-module-details .spec-head { background: #fafbfc; border-bottom: 1px solid #e1e4eb; font-size: 11px; font-weight: 600; color: #909399; }
+    .input-module-details .spec-row { border-bottom: 1px solid #f0f2f5; font-size: 13px; color: #606266; }
+    .input-module-details .spec-row:last-child { border-bottom: none; }
+    .input-module-details .spec-token { font-family: "SF Mono", Menlo, monospace; font-size: 11.5px; color: #0081FF; background: #e6f2ff; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+    .input-module-details .spec-value { font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #303133; }
+
+    /* ── 规则列表 ── */
+    .input-module-details .rule-list { background: #fff; border: 1px solid #e1e4eb; border-radius: 8px; padding: 8px 0; }
+    .input-module-details .rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 24px; border-bottom: 1px solid #f0f2f5; font-size: 13px; color: #606266; line-height: 1.7; }
+    .input-module-details .rule-item:last-child { border-bottom: none; }
+    .input-module-details .rule-icon { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; margin-top: 2px; }
+    .input-module-details .rule-icon.ok { background: #67C23A; }
+    .input-module-details .rule-icon.no { background: #F56C6C; }
+
+    /* ── 组件封装调用 / Component Contract ── */
+
+    /* ── 代码块 ── */
+    .input-module-details .c-comment { color: #5c6370; } .input-module-details .c-tag { color: #e06c75; } .input-module-details .c-attr { color: #d19a66; } .input-module-details .c-val { color: #98c379; } .input-module-details .c-prop { color: #61afef; }
+
+    /* ── 状态标签 ── */
+    .input-module-details .state-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+    .input-module-details .chip-gray { background: #f5f7fa; color: #909399; }
+    .input-module-details .chip-blue { background: #e6f2ff; color: #0081FF; }
+  /* Match the component detail pages to the Button page layout. */
+#demo-component-input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: 92px;
+}
+#demo-component-input.demo-section--input-page {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#demo-component-input .demo-section__header { margin-bottom: 0.35rem; }
+#demo-component-input .demo-section__name { font-size: 1.5rem; line-height: 1.25; }
+#demo-component-input .demo-section__description { margin: 0 0 1rem; }
+.input-module-details {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--color-text-primary, #303133);
+  font-family: var(--font-family-base, Arial, sans-serif);
+}
+.input-module-details .page { width: 100%; max-width: none; margin: 0; padding: 0; }
+.input-module-details .section-title { scroll-margin-top: 84px; }
+.input-module-details .section-subtitle { padding-left: 2px; }
+.input-module-details .page-divider { border: 0; border-top: 1px solid var(--color-border-base); margin: 32px 0; }
+.input-module-details .card-base { padding: 20px 24px; }
+.input-module-details [hidden] { display: none !important; }
+.input-module-details .input-module-details__stepper {
+  position: fixed;
+  z-index: 30;
+  top: 82px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: clamp(172px, 14vw, 220px);
+  max-height: calc(100vh - 100px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  scrollbar-width: thin;
+}
+.input-module-details .input-module-details__stepper::before {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #e1e4eb;
+  content: "";
+}
+.input-module-details .input-module-details__stepper button {
+  position: relative;
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #606266;
+  cursor: pointer;
+  text-align: left;
+  font: 15px/1.35 var(--font-family-base, Arial, sans-serif);
+}
+.input-module-details .input-module-details__stepper button::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: transparent;
+  content: "";
+}
+.input-module-details .input-module-details__stepper button:hover { background: rgba(230,242,255,.5); color: #303133; }
+.input-module-details .input-module-details__stepper button[aria-current="location"] { color: #0081ff; font-weight: 600; }
+.input-module-details .input-module-details__stepper button[aria-current="location"]::before { background: #0081ff; }
+.input-module-details .input-module-details__stepper button:focus-visible { outline: 2px solid #0081ff; outline-offset: -2px; }
+.input-module-details .input-module-details__stepper-label { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.input-module-details .spec-table,
+.input-module-details .rule-list { max-width: 100%; }
+
+@media (max-width: 1499px) {
+  .input-module-details .input-module-details__stepper {
+    position: sticky;
+    top: 68px;
+    right: auto;
+    z-index: 40;
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    max-height: none;
+    margin: 0 0 16px;
+    padding: 0;
+    border-bottom: 1px solid #e1e4eb;
+    background: var(--semantic-surface-page-subtle, #f5f7fa);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .input-module-details .input-module-details__stepper::before { top: auto; right: 0; bottom: 0; left: 0; width: auto; height: 2px; }
+  .input-module-details .input-module-details__stepper button { flex: 0 0 auto; width: max-content; max-width: 230px; height: 42px; padding: 0 12px; font-size: 14px; }
+  .input-module-details .input-module-details__stepper button::before { top: auto; right: 0; bottom: 0; left: 0; width: auto; height: 3px; }
+}
+@media (max-width: 760px) {
+  .input-module-details .page-divider { margin: 24px 0; }
+  .input-module-details .card-base { padding: 16px; }
+  .input-module-details .demo-canvas { padding: 20px 16px; overflow-x: auto; }
+  .input-module-details .spec-table { overflow-x: auto; }
+  .input-module-details .spec-head,
+  .input-module-details .spec-row { min-width: 700px; }
+}
+html[data-theme="dark"] .input-module-details .input-module-details__stepper { border-color: var(--semantic-border-default, #5b6780); background: var(--semantic-surface-page-subtle, #2b3649); }
+html[data-theme="dark"] .input-module-details .input-module-details__stepper::before { background: var(--semantic-border-default, #5b6780); }
+html[data-theme="dark"] .input-module-details .input-module-details__stepper button { color: var(--semantic-text-default, #f0f2f5); }
+html[data-theme="dark"] .input-module-details .input-module-details__stepper button:hover { background: var(--semantic-surface-card-default, #212938); color: var(--semantic-text-default, #f0f2f5); }
+html[data-theme="dark"] .input-module-details .input-module-details__stepper button[aria-current="location"] { color: var(--color-primary-hover, #2e98ff); }
+
+#input-textarea .boe-textarea[data-character-limit][aria-invalid="true"] {
+  border-color: var(--boe-component-input-border-error, var(--color-error-default));
+}
+
+#input-textarea .boe-textarea[data-character-limit][aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--boe-component-input-border-error, var(--color-error-default)) 10%, transparent);
+}
+#input-split .boe-input-split .boe-input {
+  min-width: 0;
+  padding-inline: 2px;
+}
+
+#input-split .boe-input-split input[maxlength="16"] {
+  flex: 3;
+}
+
+#input-split .input-verification-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 48px));
+  gap: clamp(4px, 1vw, 8px);
+  width: min(100%, 328px);
+}
+
+#input-split .input-verification-slots .boe-input-wrap {
+  width: 100% !important;
+  min-width: 0;
+}
+#input-validation .documentation-comparison-card__content > .boe-form-feedback {
+  inline-size: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}

@@ -1,0 +1,21 @@
+{
+  "gates": [
+    "cargo_test"
+  ],
+  "id": "release-b8-cleanup",
+  "is_archived": false,
+  "is_held": false,
+  "last_event_seq": 9,
+  "objective": "Release B8 cleanup",
+  "phase": "completed",
+  "read_scope": [
+    "packages"
+  ],
+  "risk_triggers": [],
+  "schema": "control.task-view.v1",
+  "write_allow": [
+    ".changeset",
+    "packages"
+  ],
+  "write_deny": []
+}

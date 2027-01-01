@@ -1,0 +1,37 @@
+.navbar {
+  /* box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.06); */
+  gap: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  /* Pixso 导航容器标注 1728 × 54：顶栏高度固定 54px，页签、系统名、用户区都在其中垂直居中 */
+  height: 54px;
+  /* 导航使用白色 45% 蒙层，保留背景图渐变同时明确导航区域。 */
+  background: rgba(255, 255, 255, 0.45);
+}
+.navbar.is-presentation-mode { height: 40px; padding-inline: 8px; }
+:root[theme-mode='dark'] .navbar {
+  background: linear-gradient(90deg, rgba(33, 41, 56, 0.94) 0%, rgba(26, 31, 46, 0.78) 100%);
+}
+
+.navbar h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #000000;
+}
+
+:root[theme-mode='dark'] .navbar h2 {
+  color: var(--text-hue-1);
+}
+
+/* Tabs 容器包裹层 - 与顶栏同高，页签在 54px 内垂直居中 */
+.navbar .tabs-wrapper {
+  /* 垂直居中对齐：顶栏 54px，页签 32px，上下各 11px */
+  align-items: center;
+  overflow: visible;
+  /* 撑满顶栏，别再压成 32px——否则内层 54px 的 tabs-container 会溢出到 navbar 外 */
+  height: 54px;
+}
+.navbar.is-presentation-mode .tabs-wrapper { height: 32px; padding-inline: 8px; }
+
+.navbar-title { display: flex; align-items: center; gap: 8px; }
+.navbar-ai { display: block; flex: none; }

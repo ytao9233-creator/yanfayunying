@@ -1,0 +1,38 @@
+.ss-whale-layer {
+  --ink: #2c4366;
+  --muted: #52698b;
+  --focus: #296cfc;
+  --hover: #316cf9;
+  --soft-hover: #e3edff;
+  --rail: #4f8eff52;
+  --glow: #154ca72b;
+  --glow-active: #154ca747;
+  --panel: #ffffff;
+  --panel-edge: #dbe7fa;
+  --shadow: #18396826;
+  --input: #f3f7ff;
+  --input-edge: #dce6fa;
+  --separator: #edf2fb;
+  --action: #3677ed;
+  --close: #637b9f;
+  color: var(--ink);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+.ss-whale-layer[data-theme='dark'] {
+  --ink: #ebf2ff;
+  --muted: #a7bad4;
+  --focus: #95caff;
+  --hover: #bbdcff;
+  --soft-hover: #263f60;
+  --rail: #80c4ff96;
+  --glow: #3387ff6b;
+  --glow-active: #429cff99;
+  --panel: #192b45;
+  --panel-edge: #37506e;
+  --shadow: #02091580;
+  --input: #101d31;
+  --input-edge: #415c80;
+  --separator: #304562;
+  --action: #86bdff;
+  --close: #c1d4ec;
+}

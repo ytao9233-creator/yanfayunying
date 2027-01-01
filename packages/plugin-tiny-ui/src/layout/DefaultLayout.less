@@ -1,0 +1,176 @@
+.fade-transform-enter-active, .fade-transform-leave-active { transition: opacity .15s; }
+.fade-transform-enter-from, .fade-transform-leave-to { opacity: 0; }
+.boe-app-layout { display: flex; width: 100%; height: 100vh; height: 100dvh; min-width: 0; overflow: hidden; background: url('./components/boe-assets/page-deco-light.png') right top / 1388px 873px no-repeat, #f5f7fa; }
+:root[theme-mode='dark'] .boe-app-layout { background: url('./components/boe-assets/page-deco-dark.png') right top / 1920px 1080px no-repeat, #1a253b; }
+.boe-app-layout .tpl-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: transparent; }
+.boe-app-layout .tpl-content { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px; background: transparent; box-sizing: border-box; overflow: hidden; }
+.boe-app-layout .tpl-content.is-presentation-mode { padding: 0; }
+.boe-page-view { flex: 1; min-width: 0; min-height: 0; height: 100%; }
+.boe-content-surface { background: linear-gradient(180deg, rgba(248,249,255,.851) 0%, rgba(247,248,251,1) 100%); border: 1px solid rgba(255,255,255,.851); border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.059); }
+:root[theme-mode='dark'] .boe-content-surface { background: linear-gradient(180deg, rgba(33,41,56,.851) 0%, rgba(33,41,56,1) 100%); border-color: rgba(49,49,49,.851); }
+/* ============================================ */
+/* 自定义按钮样式 - 导入、下载、新增、编辑、上传、删除、保存按钮 */
+/* ============================================ */
+
+/* 主要操作按钮样式 */
+.btn-action-custom {
+  height: 32px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  color: var(--color-primary-hue-6) !important;
+  background-color: #fcfcfc !important;
+  border: 1px solid var(--color-primary-hue-6) !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.3s ease !important;
+  line-height: 32px;
+  font-family: MicrosoftYaHei;
+}
+
+.btn-action-custom:hover {
+  background-color: #e6f4ff !important;
+  box-shadow: 0 1px 4px rgba(0, 129, 255, 0.2) !important;
+}
+
+.btn-action-custom:active {
+  background-color: #d6ebff !important;
+  transform: translateY(1px);
+}
+
+/* 图标颜色 */
+.btn-action-custom svg,
+.btn-action-custom .tiny-svg {
+  color: var(--color-primary-hue-6) !important;
+  fill: var(--color-primary-hue-6) !important;
+}
+
+/* TinyButton 组件覆盖 */
+.btn-action-custom.tiny-button {
+  color: var(--color-primary-hue-6) !important;
+  background-color: #fcfcfc !important;
+  border: 1px solid var(--color-primary-hue-6) !important;
+  border-radius: 4px !important;
+}
+
+.btn-action-custom.tiny-button:hover {
+  background-color: #e6f4ff !important;
+  border-color: var(--color-primary-hue-6) !important;
+}
+
+.btn-action-custom.tiny-button:active {
+  background-color: #d6ebff !important;
+}
+
+.btn-action-custom .tiny-svg {
+  color: var(--color-primary-hue-6) !important;
+  fill: var(--color-primary-hue-6) !important;
+}
+
+[theme-mode='dark'] .btn-action-custom.tiny-button {
+  background-color: transparent !important;
+}
+
+[theme-mode='dark'] .btn-action-custom.tiny-button:hover {
+  background-color: var(--button-plain-primary-bg-hover-color) !important;
+}
+
+[theme-mode='dark'] .tiny-loading__mask {
+  background-color: transparent;
+}
+
+/* Arco Button 组件覆盖 */
+.btn-action-custom.arco-btn {
+  color: var(--color-primary-hue-6) !important;
+  background-color: #fcfcfc !important;
+  border: 2px solid var(--color-primary-hue-6) !important;
+  border-radius: 4px !important;
+}
+
+.btn-action-custom.arco-btn:hover {
+  background-color: #e6f4ff !important;
+  border-color: var(--color-primary-hue-6) !important;
+}
+
+.btn-action-custom.arco-btn:active {
+  background-color: #d6ebff !important;
+}
+
+/* ============================================ */
+/* 普通类型按钮样式 */
+/* ============================================ */
+
+.btn-normal-custom {
+  height: 32px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  color: #303133 !important;
+  background-color: #fcfcfc !important;
+  border: 1px solid #d7dae0 !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.3s ease !important;
+  line-height: 32px;
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.06);
+  font-family: MicrosoftYaHei;
+  font-weight: 400;
+}
+
+.btn-normal-custom:hover {
+  background-color: #f5f6f7 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-normal-custom:active {
+  background-color: #eeeff0 !important;
+  transform: translateY(1px);
+}
+
+/* 图标颜色 */
+.btn-normal-custom svg,
+.btn-normal-custom .tiny-svg {
+  color: #303133 !important;
+  fill: #303133 !important;
+}
+
+/* TinyButton 组件覆盖 */
+.btn-normal-custom.tiny-button {
+  color: #303133 !important;
+  background-color: #fcfcfc !important;
+  border: 1px solid #d7dae0 !important;
+  border-radius: 4px !important;
+}
+
+.btn-normal-custom.tiny-button:hover {
+  background-color: #f5f6f7 !important;
+  border-color: #d7dae0 !important;
+}
+
+.btn-normal-custom.tiny-button:active {
+  background-color: #eeeff0 !important;
+}
+
+.btn-normal-custom .tiny-svg {
+  color: #303133 !important;
+  fill: #303133 !important;
+}
+
+/* Arco Button 组件覆盖 */
+.btn-normal-custom.arco-btn {
+  color: #303133 !important;
+  background-color: #fcfcfc !important;
+  border: 2px solid #d7dae0 !important;
+  border-radius: 4px !important;
+}
+
+.btn-normal-custom.arco-btn:hover {
+  background-color: #f5f6f7 !important;
+  border-color: #d7dae0 !important;
+}
+
+.btn-normal-custom.arco-btn:active {
+  background-color: #eeeff0 !important;
+}

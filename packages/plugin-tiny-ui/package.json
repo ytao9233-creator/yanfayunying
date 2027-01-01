@@ -1,0 +1,127 @@
+{
+  "name": "@boe/plugin-tiny-ui",
+  "version": "0.3.6",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./plugin": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./runtime": {
+      "import": "./dist/plugin-core.js",
+      "types": "./dist/plugin-core.d.ts"
+    },
+    "./layout": {
+      "import": "./dist/layout/index.js",
+      "types": "./dist/layout/index.d.ts"
+    },
+    "./layout/style.css": {
+      "import": "./dist/layout/index.css",
+      "default": "./dist/layout/index.css"
+    },
+    "./components/a-login": {
+      "import": "./dist/components/a-login/index.js",
+      "types": "./dist/components/a-login/index.d.ts"
+    },
+    "./components/*": {
+      "import": "./dist/components/*/index.js",
+      "types": "./dist/components/*/index.d.ts"
+    },
+    "./dist/index.css": "./dist/index.css",
+    "./style": "./dist/index.css",
+    "./style.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlabcto.boe.com.cn/ai_op_app_center/ai_common/common_web/all-in-boe.git",
+    "directory": "packages/plugin-tiny-ui"
+  },
+  "license": "MIT",
+  "boe": {
+    "scope": "both",
+    "runtime": true,
+    "runtimeImport": "@boe/plugin-tiny-ui/runtime",
+    "exports": [
+      "APage",
+      "ADynamicForm",
+      "createForm",
+      "onFieldChange",
+      "onFieldReact"
+    ],
+    "exportSources": {
+      "APage": "@boe/plugin-tiny-ui/components/a-page",
+      "ADynamicForm": "@boe/plugin-tiny-ui/components/a-dynamic-form",
+      "createForm": "@formily/core",
+      "onFieldChange": "@formily/core",
+      "onFieldReact": "@formily/core"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/generate-components-style.js && tsup --format esm && node scripts/post-build.js && vue-tsc --emitDeclarationOnly --skipLibCheck"
+  },
+  "dependencies": {
+    "@boe/compiler": "workspace:*",
+    "@boe/plugin-router": "workspace:*",
+    "@boe/plugin-model": "workspace:*",
+    "@boe/plugin-request": "workspace:*",
+    "@boe/runtime": "workspace:*",
+    "jsencrypt": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@boe/build-utils": "workspace:*",
+    "@boe/cli": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "esbuild-plugin-less": "catalog:",
+    "less": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "unplugin-vue": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:",
+    "vuedraggable-es": "catalog:",
+    "@formily/core": "catalog:",
+    "@formily/reactive": "catalog:",
+    "@formily/reactive-vue": "catalog:",
+    "@formily/shared": "catalog:",
+    "@formily/vue": "catalog:",
+    "@opentiny/vue": "catalog:",
+    "@opentiny/vue-icon": "catalog:",
+    "@opentiny/vue-theme": "catalog:"
+  },
+  "peerDependencies": {
+    "@formily/core": "catalog:",
+    "@formily/json-schema": "catalog:",
+    "@formily/reactive": "catalog:",
+    "@formily/reactive-vue": "catalog:",
+    "@formily/shared": "catalog:",
+    "@formily/vue": "catalog:",
+    "@opentiny/vue": "catalog:",
+    "@opentiny/vue-icon": "catalog:",
+    "@opentiny/vue-theme": "catalog:",
+    "vuedraggable-es": "catalog:",
+    "vue": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

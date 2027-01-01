@@ -1,0 +1,150 @@
+/* Shared status-bar tabs. Tokens are injected onto each live component root. */
+[data-statusbar-tabs-mount] { display: contents; }
+.statusbar-tabs-component { display: contents; }
+.statusbar-tabs-component .sb-tabs {
+  position: relative; display: flex; flex: 1 1 280px; order: 2; align-items: center; gap: 8px;
+  min-width: 0; overflow: visible;
+}
+.statusbar-tabs-component .sb-tab-list {
+  position: relative; display: flex; flex: 1 1 auto; align-items: center; gap: 8px;
+  min-width: 0; overflow: hidden;
+}
+.statusbar-tabs-component .sb-tab-list--overflowing { justify-content: flex-end; }
+/* 侧边状态栏和 T 型独立页签行都从槽位起点排列。 */
+.boe-statusbar .statusbar-tabs-component .sb-tab-list--overflowing,
+.tpl-tabbar-wrap .statusbar-tabs-component .sb-tab-list--overflowing {
+  flex: 0 1 auto; justify-content: flex-start;
+}
+.boe-statusbar .sb-tabs:has(.sb-tab-list--overflowing):not(:has(.sb-chip:not(.sb-chip--overflowed))) {
+  gap: 0;
+}
+.boe-statusbar .tab-item {
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px;
+  width: max-content; max-inline-size: 192px; height: 32px;
+  padding-block: 0; padding-inline: var(--boe-primitive-spacing-3, 12px) var(--boe-primitive-spacing-2, 8px);
+  box-sizing: border-box; border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-text-inverse) 45%, transparent); color: var(--color-text-secondary);
+  font-size: 13px; white-space: nowrap; transition: background .15s, color .15s;
+}
+.statusbar-tabs-component .sb-chip--overflowed {
+  position: absolute; left: -100000px; visibility: hidden; pointer-events: none;
+}
+.boe-statusbar .tab-item:hover,
+.boe-statusbar .tab-item:focus-within { color: var(--color-primary-default); }
+.boe-statusbar .tab-item.tab-item-active {
+  background: color-mix(in srgb, var(--color-primary-default) 15%, transparent); color: var(--color-primary-default);
+}
+.statusbar-tabs-component .sb-chip-select,
+.boe-statusbar .tab-item .tab-close {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 24px; padding: 0; border: 0; background: transparent; color: inherit;
+  font: inherit; cursor: pointer;
+}
+.statusbar-tabs-component .sb-chip-select { flex: 1 1 auto; min-width: 0; }
+.boe-statusbar .tab-item .tab-label {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.boe-statusbar .tab-item-active .tab-label { font-weight: 700; }
+.boe-statusbar .tab-item .tab-close {
+  flex: 0 0 18px; width: 18px; height: 18px; border-radius: var(--radius-control);
+  opacity: .6; font-size: 16px; line-height: 1;
+}
+.boe-statusbar .tab-item .tab-close:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent); opacity: 1;
+}
+.statusbar-tabs-component .sb-more-trigger {
+  position: absolute; top: 50%; right: 0; display: inline-flex; align-items: center; justify-content: center;
+  gap: 4px; height: 32px; padding: 0 8px; transform: translateY(-50%); border: 0;
+  background: transparent; color: var(--color-text-secondary); font: inherit; font-size: 13px;
+  white-space: nowrap; visibility: hidden; pointer-events: none; cursor: pointer;
+}
+.statusbar-tabs-component .sb-more-trigger.is-visible {
+  position: static; flex: 0 0 auto; transform: none; visibility: visible; pointer-events: auto;
+}
+.statusbar-tabs-component .sb-more-trigger:hover,
+.statusbar-tabs-component .sb-more-trigger[aria-expanded="true"] { color: var(--color-primary-default); }
+.statusbar-tabs-component .sb-more-chevron { position: relative; top: -2px; font-size: 15px; line-height: 1; }
+.statusbar-tabs-component .sb-more-trigger:focus-visible,
+.sb-more-menu button:focus-visible { outline: 2px solid var(--color-primary-default, #0081ff); outline-offset: 2px; }
+.sb-more-menu {
+  --color-primary-default: var(--primitive-color-blue-6);
+  z-index: 10000; box-sizing: border-box; max-height: min(320px, calc(100vh - 16px)); overflow-y: auto;
+  padding: 4px; border: 1px solid var(--primitive-color-neutral-3); border-radius: 8px;
+  background: var(--primitive-color-neutral-white); color: var(--primitive-color-neutral-8);
+  box-shadow: 0 8px 24px rgba(30, 48, 76, .18); font-family: var(--font-family-base, inherit);
+}
+.sb-more-row { display: flex; align-items: center; min-width: 0; height: 40px; border-radius: 4px; }
+.sb-more-select,
+.sb-more-close {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 0; height: 100%;
+  border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.sb-more-select {
+  flex: 1 1 auto; justify-content: flex-start; overflow: hidden; padding: 0 12px;
+  text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
+}
+.sb-more-close { flex: 0 0 36px; width: 36px; border-radius: 4px; opacity: .65; font-size: 18px; line-height: 1; }
+.sb-more-close:hover { background: color-mix(in srgb, currentColor 10%, transparent); opacity: 1; }
+.sb-more-row:hover { background: color-mix(in srgb, var(--color-primary-default, #0081ff) 8%, transparent); }
+.sb-more-row.is-active { background: color-mix(in srgb, var(--color-primary-default, #0081ff) 12%, transparent); color: var(--color-primary-default, #0081ff); }
+.sb-more-row.is-active .sb-more-select { font-weight: 700; }
+.sb-more-menu--dark {
+  --color-primary-default: var(--semantic-color-dark-primary-default);
+  border-color: var(--semantic-border-dark-subtle);
+  background: var(--semantic-surface-dark-card-default);
+  color: var(--semantic-text-dark-default);
+  box-shadow: var(--semantic-shadow-lg);
+}
+.sb-more-menu--dark .sb-more-row:hover,
+.sb-more-menu--dark .sb-more-close:hover { background: var(--semantic-surface-dark-card-hover); }
+.sb-more-menu--dark .sb-more-row.is-active {
+  background: var(--semantic-color-dark-primary-subtle);
+  color: var(--semantic-color-dark-primary-default);
+}
+.statusbar-tabs-component .sb-chip-select:focus-visible,
+.boe-statusbar .tab-item .tab-close:focus-visible,
+.statusbar-tabs-component .sb-page-panel:focus-visible {
+  outline: 2px solid var(--color-primary-default); outline-offset: 2px;
+}
+.statusbar-tabs-component .sb-page-preview {
+  display: block; flex: 0 0 100%; order: 4; width: 100%; min-height: 58px;
+  padding: 16px; box-sizing: border-box; border-top: 1px solid var(--color-border-base);
+  background: var(--color-bg-page);
+}
+.statusbar-tabs-component .sb-page-panel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px;
+}
+.statusbar-tabs-component .sb-page-panel strong { color: var(--color-text-primary); }
+.statusbar-tabs-component .sb-page-panel span,
+.statusbar-tabs-component .sb-page-empty { color: var(--color-text-secondary); }
+.statusbar-tabs-component [hidden] { display: none !important; }
+
+/* The runtime injects base tokens after this stylesheet on the same node. */
+.statusbar-tabs-component.statusbar-tabs-component--dark {
+  --color-text-primary: var(--semantic-text-dark-default);
+  --color-text-secondary: var(--semantic-text-dark-default);
+  --color-bg-page: var(--semantic-surface-dark-page-default);
+  --color-border-base: var(--semantic-border-dark-subtle);
+  --color-primary-default: var(--semantic-color-dark-primary-default);
+}
+
+.statusbar-tabs-component--dark .sb-chip {
+  background: var(--semantic-surface-dark-card-hover);
+}
+
+.statusbar-tabs-component--dark .sb-chip.is-active {
+  background: var(--semantic-color-dark-primary-subtle);
+}
+
+.boe-statusbar .statusbar-tabs-component .sb-tabs {
+  flex: 1 1 0%;
+  min-width: 64px;
+}
+@media (max-width: 760px) {
+  .boe-statusbar .tab-item { height: 30px; }
+  .statusbar-tabs-component .sb-more-trigger { height: 30px; padding-inline: 6px; }
+  .statusbar-tabs-component .sb-page-preview { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boe-statusbar .tab-item { transition: none; }
+}
